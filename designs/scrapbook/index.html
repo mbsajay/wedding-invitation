@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Scrapbook · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fbf6ec;--kraft:#c8a97e;--ink:#2d2a26;--red:#d1495b;--teal:#00798c;--sun:#edae49}
+*{box-sizing:border-box;margin:0}
+body{background:#8a6f4d;background-image:repeating-linear-gradient(45deg,#0000 0 6px,#0000000a 6px 7px);color:var(--ink);font:400 1.15rem/1.45 "Patrick Hand",cursive;overflow-x:hidden}
+.page{max-width:1100px;margin:6vh auto;background:var(--paper);background-image:radial-gradient(#2d2a2622 1.2px,#0000 1.3px);background-size:22px 22px;padding:8vh 6vw;position:relative;box-shadow:0 2px 0 #e9e0cf,0 4px 0 #ddd2bd,0 6px 0 #cfc2aa,0 30px 60px #0006;min-height:80vh}
+.page:nth-of-type(even){transform:rotate(.4deg)}.page:nth-of-type(odd){transform:rotate(-.3deg)}
+h2{font:700 clamp(2.6rem,6vw,4rem)/1 Caveat;color:var(--red);margin-bottom:3vh}
+h2 .u{background:linear-gradient(transparent 62%,#edae4999 62%)}
+.hand{font-family:Caveat,cursive}
+/* cover */
+.cover{background:var(--kraft);background-image:radial-gradient(#0000001a 1px,#0000 1.5px),radial-gradient(#ffffff22 1px,#0000 1.5px);background-size:7px 7px,11px 11px;background-position:0 0,3px 4px;display:grid;place-items:center;text-align:center;min-height:92vh}
+.label{background:var(--paper);padding:2.4rem 3rem;border-radius:8px;box-shadow:0 6px 16px #0003;transform:rotate(-2deg);position:relative;max-width:90%}
+.label .k{font:700 1.4rem Caveat;color:var(--teal)}
+.label h1{font:700 clamp(3.2rem,9vw,6rem)/.9 Caveat;color:var(--red);margin:.4rem 0}
+.label p{font-size:1.2rem}
+.tape{position:absolute;width:120px;height:32px;background:#f6d7a7cc;box-shadow:0 1px 2px #0002;background-image:repeating-linear-gradient(90deg,#fff3 0 6px,#0000 6px 12px)}
+.tape.pink{background-color:#f4a6b7cc}.tape.blue{background-color:#a7d3e0cc}.tape.green{background-color:#b8dbb0cc}
+.doodle{position:absolute;pointer-events:none;overflow:visible}
+.doodle path{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sticker{position:absolute;font-size:2.6rem;filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 0 2px #0003)}
+/* polaroids */
+.polas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12.5rem),1fr));gap:4vh 3vw;align-items:start}
+.pola{background:#fff;padding:.8rem .8rem 1rem;box-shadow:0 8px 18px #0003;position:relative;transform:rotate(var(--r))}
+.pola img{width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.pola .yr{font:700 1.3rem Caveat;color:var(--teal)}
+.pola b{display:block;font:700 1.7rem/1 Caveat;margin:.2rem 0}
+.pola p{font-size:1rem;line-height:1.3}
+.pola .tape{top:-14px;left:50%;margin-left:-60px;transform:rotate(var(--tr,-4deg))}
+/* sticky notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:3vh 2.4vw}
+.note{padding:1.4rem 1.2rem 1.6rem;box-shadow:0 10px 14px -6px #0004;transform:rotate(var(--r));position:relative;min-height:13rem}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#b3202c);box-shadow:0 3px 3px #0004}
+.note h3{font:700 2.2rem/1 Caveat}
+.note .te{font:500 .95rem "Noto Sans Telugu";opacity:.75}
+.note p{font-size:1.05rem;line-height:1.3;margin-top:.4rem}
+.note .when{font:700 1.35rem Caveat;color:var(--red)}
+/* lined notebook */
+.lined{background:#fff;background-image:linear-gradient(90deg,#0000 3.4rem,#e88 3.4rem,#e88 calc(3.4rem + 2px),#0000 0),repeating-linear-gradient(#0000 0 calc(2.2rem - 1px),#9cc3d5 calc(2.2rem - 1px) 2.2rem);
+  padding:2.2rem 2rem 2.2rem 4.6rem;line-height:2.2rem;box-shadow:0 8px 18px #0002;transform:rotate(-.6deg);position:relative}
+.lined li{list-style:none;position:relative}
+.lined li::before{content:"";position:absolute;left:-2.2rem;top:.55rem;width:1.1rem;height:1.1rem;border:2px solid var(--ink);border-radius:3px}
+.lined li.done::after{content:"✓";position:absolute;left:-2.1rem;top:-.35rem;font:700 1.9rem Caveat;color:var(--red)}
+.lined b{font:700 1.45rem Caveat;color:var(--teal)}
+.lined a{color:var(--red)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:4vw;align-items:center}
+/* tear-off rsvp */
+.tear{border:3px dashed var(--ink);border-radius:6px;padding:2rem;position:relative;background:#fff}
+.tear::before{content:"✂";position:absolute;top:-1.05rem;left:1.2rem;font-size:1.6rem;background:var(--paper);padding:0 .3rem}
+form{display:grid;gap:.8rem}
+form input{font:400 1.3rem "Patrick Hand";border:0;border-bottom:2px solid var(--ink);background:none;padding:.3rem 0;outline:none}
+form .row{display:flex;gap:.7rem;flex-wrap:wrap}
+form button{flex:1;font:700 1.5rem Caveat;padding:.5rem 1rem;border:2px solid var(--ink);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;background:#fff;cursor:pointer}
+form button.yes{background:var(--sun)}
+.rsvp-note{min-height:1.4em;font:700 1.4rem Caveat;color:var(--red)}
+@media (max-width:760px){.page{margin:3vh 3vw;padding:6vh 6vw}.two{grid-template-columns:1fr}.sticker{display:none}}
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="label" id="label"><span class="tape" style="top:-16px;left:-30px;transform:rotate(-30deg)"></span><span class="tape pink" style="bottom:-14px;right:-34px;transform:rotate(-25deg)"></span></div>
+  <span class="sticker" style="top:12%;left:14%">💍</span><span class="sticker" style="bottom:14%;right:16%">🌼</span><span class="sticker" style="top:18%;right:18%">✨</span>
+</section>
+
+<section class="page" id="story">
+  <h2><span class="u">How it all happened</span></h2>
+  <svg class="doodle" viewBox="0 0 160 80" style="width:160px;right:6vw;top:6vh"><path d="M5 60 C40 10 90 10 120 40 S150 70 140 30 M128 24 L141 30 L134 42"/></svg>
+  <div class="polas" id="polas"></div>
+</section>
+
+<section class="page">
+  <h2><span class="u">Save these dates!</span></h2>
+  <svg class="doodle" viewBox="0 0 120 110" style="width:110px;right:7vw;top:5vh"><path d="M60 100 C10 70 0 40 20 20 C35 5 55 12 60 30 C65 12 85 5 100 20 C120 40 110 70 60 100Z" stroke="#d1495b"/></svg>
+  <div class="notes" id="notes"></div>
+</section>
+
+<section class="page">
+  <div class="two">
+    <div><h2><span class="u">Travel checklist</span></h2><ul class="lined" id="lined"></ul></div>
+    <div>
+      <h2 style="color:var(--teal)">Tear off &amp; reply!</h2>
+      <div class="tear"><p class="hand" style="font-size:1.6rem" id="by"></p>
+        <form><input name="guest" placeholder="your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests">
+        <div class="row"><button class="yes" value="yes">Yes! Count me in</button><button value="no">Sadly no</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>
+      <p class="hand" style="font-size:1.7rem;margin-top:1.4rem;text-align:center" id="tag"></p>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride;
+const rot = i => [-4, 3, -2, 5, -3, 2][i % 6] + "deg";
+const tapes = ["", "pink", "blue", "green"];
+const noteCols = ["#fff59d", "#ffccbc", "#c8e6c9", "#b3e5fc", "#f8bbd0", "#e1bee7"];
+document.getElementById("label").insertAdjacentHTML("beforeend", `<p class="k">${GUEST ? "Made for " + esc(GUEST) + " ♥" : "our little book of"}</p><h1>${esc(G)} &amp;<br>${esc(B)}</h1><p>are getting married!</p><p class="hand" style="font-size:1.7rem;color:var(--teal)">${esc(DATE_LONG)} · ${esc(C.city)}</p>`);
+document.getElementById("polas").innerHTML = C.story.map((s, i) => `<figure class="pola" style="--r:${rot(i)};--tr:${rot(i + 2)}"><span class="tape ${tapes[i % 4]}"></span><img src="${A(s.img)}" alt=""><figcaption><span class="yr">${esc(s.year)}</span><b>${esc(s.title)}</b><p>${esc(s.text)}</p></figcaption></figure>`).join("");
+document.getElementById("notes").innerHTML = C.events.map((e, i) => `<article class="note" style="--r:${rot(i + 1)};background:${noteCols[i % noteCols.length]}"><h3>${esc(e.name)}</h3><span class="te">${esc(e.local)}</span><p class="when">${esc(e.date)} · ${esc(e.time)}</p><p>📍 ${esc(e.place)}</p><p>👗 ${esc(e.dress)}</p>${e.live ? `<p>📺 ${C.livestream ? `<a href="${esc(C.livestream)}" target="_blank" rel="noopener">live stream</a>` : "live stream link soon"}</p>` : ""}</article>`).join("");
+document.getElementById("lined").innerHTML = [
+  `<li class="done"><b>Venue:</b> ${esc(C.venue.name)}, ${esc(C.venue.address)} · <a href="${esc(C.venue.map)}" target="_blank" rel="noopener">map</a></li>`,
+  ...C.travel.map(t => `<li><b>${esc(t.title)}:</b> ${esc(t.text)}</li>`),
+].join("");
+document.getElementById("by").textContent = `Please reply by ${C.rsvp.by} ♥`;
+document.getElementById("tag").textContent = `Post your pics with ${C.hashtag}!`;
+wireRSVP(document.querySelector("form"));
+// tick boxes when tapped, just for fun
+document.getElementById("lined").addEventListener("click", e => { const li = e.target.closest("li"); if (li && !e.target.closest("a")) li.classList.toggle("done"); });
+
+if (!reduced) {
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.from(".label", { scale: .7, rotation: -12, opacity: 0, duration: 1, ease: "back.out(1.7)", delay: .2 });
+  gsap.from(".cover .sticker", { scale: 0, rotation: 90, stagger: .15, duration: .6, ease: "back.out(3)", delay: .8 });
+  gsap.utils.toArray(".doodle path").forEach(p => gsap.from(p, { drawSVG: "0%", duration: 1.4, ease: "power1.inOut", scrollTrigger: { trigger: p.closest(".page"), start: "top 60%" } }));
+  ScrollTrigger.batch(".pola", { start: "top 85%", once: true, onEnter: b => gsap.from(b, { y: -120, rotation: "+=25", opacity: 0, stagger: .15, duration: .8, ease: "bounce.out" }) });
+  ScrollTrigger.batch(".pola .tape", { start: "top 85%", once: true, onEnter: b => gsap.from(b, { scaleX: 0, stagger: .15, duration: .4, delay: .6 }) });
+  ScrollTrigger.batch(".note", { start: "top 88%", once: true, onEnter: b => gsap.from(b, { rotationX: -80, transformOrigin: "50% 0%", opacity: 0, stagger: .12, duration: .8, ease: "back.out(1.6)" }) });
+  gsap.from(".lined li", { x: -30, opacity: 0, stagger: .12, scrollTrigger: { trigger: ".lined", start: "top 75%" } });
+  gsap.from(".tear", { rotation: 6, y: 60, opacity: 0, duration: .9, ease: "back.out(1.5)", scrollTrigger: { trigger: ".tear", start: "top 85%" } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR Keepsake Card · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Great+Vibes&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#ece4d6;color:#2a1d14;font:400 1rem/1.5 Inter,sans-serif;min-height:100vh;display:grid;grid-template-columns:minmax(0,22rem) auto;gap:3rem;justify-content:center;align-items:start;padding:5vh 4vw}
+.panel h1{font:700 2rem Cormorant Garamond}
+.panel p{color:#5c4a3b;margin:.4rem 0 1.2rem;font-size:.95rem}
+label{display:grid;gap:.3rem;font-weight:600;font-size:.85rem;margin-bottom:1rem}
+input,select{font:400 1rem Inter;padding:.7rem .8rem;border:1px solid #2a1d1440;border-radius:10px;background:#fff;min-height:44px}
+button{font:600 1rem Inter;padding:.8rem 1rem;border-radius:10px;border:0;background:#7a1f2b;color:#fff;cursor:pointer;width:100%;min-height:46px;margin-bottom:.6rem}
+button.ghost{background:none;color:#7a1f2b;border:1px solid #7a1f2b}
+code{font-size:.75rem;word-break:break-all;display:block;background:#fff;padding:.6rem;border-radius:8px;color:#5c4a3b}
+/* the card: A6 portrait (105 × 148 mm) */
+.card{width:105mm;height:148mm;background:#fffaf0;position:relative;padding:12mm 10mm;text-align:center;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:center;
+  box-shadow:0 20px 50px #0003;outline:1.2mm solid #b8860b;outline-offset:-5mm}
+.card::before{content:"";position:absolute;inset:7mm;border:.3mm solid #b8860b;pointer-events:none}
+.card .k{font:600 2.6mm Inter;letter-spacing:.3em;text-transform:uppercase;color:#7a1f2b}
+.card h2{font:400 12mm/1 "Great Vibes";color:#2a1d14;margin:3mm 0 1mm}
+.card .d{font:500 4mm Cormorant Garamond}
+.card .qr{width:42mm;height:42mm;align-self:center;padding:2mm;background:#fff;border:.3mm solid #b8860b}
+.card .qr svg{width:100%;height:100%;display:block}
+.card .scan{font:italic 500 4.2mm Cormorant Garamond;color:#7a1f2b}
+.card .for{font:400 7mm "Great Vibes";color:#7a1f2b}
+.card small{font:400 2.6mm Inter;color:#5c4a3b}
+@media (max-width:820px){body{grid-template-columns:1fr;justify-items:center}}
+@media print{body{display:block;padding:0;background:#fff}.panel{display:none}.card{box-shadow:none;margin:0}@page{size:105mm 148mm;margin:0}}
+</style>
+</head>
+<body>
+<div class="panel">
+  <h1>QR keepsake card</h1>
+  <p>A small printed card for elders and anyone who prefers paper. The QR code opens the online invitation, already personalised.</p>
+  <label>Which website should the QR open?<select id="site"></select></label>
+  <label>Guest name (optional)<input id="guest" placeholder="e.g. Ramesh Uncle" maxlength="40"></label>
+  <label>Only one function? (optional)<select id="event"><option value="">All functions</option></select></label>
+  <label>Website address<input id="base"></label>
+  <button id="print">🖨 Print card</button>
+  <button class="ghost" id="copy">Copy the link</button>
+  <code id="url"></code>
+</div>
+<div class="card" id="card"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const SITES = [["royal.html", "1 · Royal Scroll"], ...["film", "storybook", "stories", "magazine", "chat", "game", "world", "flight", "envelope", "tv", "album", "map", "cheriyal", "cartoon", "video", "booth", "helpdesk", "puzzle", "scrapbook", "blueprint"].map((d, i) => [`designs/${d}/index.html`, `${i + 2} · ${d[0].toUpperCase() + d.slice(1)}`])];
+$("site").innerHTML = SITES.map(([v, t]) => `<option value="${v}"${v.includes("envelope") ? " selected" : ""}>${esc(t)}</option>`).join("");
+$("event").innerHTML += C.events.map(e => `<option>${esc(e.name)}</option>`).join("");
+// the QR must point at the public copy of the site (GitHub Pages), since artifact links can't carry a guest name
+$("base").value = location.hostname.endsWith("github.io") ? location.href.replace(/designs\/qr\/.*$/, "") : "https://mbsajay.github.io/wedding-invitation/";
+$("guest").value = GUEST;
+
+function link() {
+  const p = new URLSearchParams(); if ($("guest").value.trim()) p.set("to", $("guest").value.trim()); if ($("event").value) p.set("event", $("event").value);
+  const base = $("base").value.trim().replace(/\/?$/, "/");
+  return base + $("site").value + (p.toString() ? "?" + p : "");
+}
+function render() {
+  const url = link(); $("url").textContent = url;
+  const q = qrcode(0, "M"); q.addData(url); q.make();
+  const g = $("guest").value.trim();
+  $("card").innerHTML = `<p class="k">Together with their families</p><h2>${esc(C.groom)} &amp; ${esc(C.bride)}</h2>
+    <p class="d">${esc(DATE_LONG)}<br>${esc(C.venue.name)}, ${esc(C.city)}</p>
+    <div class="qr">${q.createSvgTag({ cellSize: 4, margin: 0, scalable: true })}</div>
+    <div>${g ? `<p class="for">for ${esc(g)}</p>` : ""}<p class="scan">Scan with your phone camera to open your invitation</p><small>${esc(C.hashtag)} · RSVP by ${esc(C.rsvp.by)}</small></div>`;
+}
+["site", "guest", "event", "base"].forEach(id => $(id).addEventListener("input", render));
+$("print").onclick = () => { try { window.print(); } catch {} };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(link()); $("copy").textContent = "Copied ✓"; } catch { $("copy").textContent = "Select the link below and copy it"; } setTimeout(() => $("copy").textContent = "Copy the link", 2000); };
+render();
+</script>
+</body>
+</html>

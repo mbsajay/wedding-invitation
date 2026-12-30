@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Blueprint · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bp:#0b3d91;--line:#e8f1ff;--dim:#9cc2ff;--red:#ff6b6b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bp);color:var(--line);font:400 1.05rem/1.5 "Architects Daughter",cursive;overflow-x:hidden}
+.grid{background-color:var(--bp);background-image:linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px),linear-gradient(#ffffff08 1px,#0000 1px),linear-gradient(90deg,#ffffff08 1px,#0000 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.plan{height:100vh;position:relative;overflow:hidden}
+svg#plan{position:absolute;inset:0;width:100%;height:100%}
+svg#plan .w{fill:none;stroke:var(--line);stroke-width:2.4}
+svg#plan .thin{fill:none;stroke:var(--line);stroke-width:1;opacity:.8}
+svg#plan .dim{fill:none;stroke:var(--dim);stroke-width:1}
+svg#plan text{fill:var(--line);font-family:"Architects Daughter"}
+svg#plan .mono{font-family:"Share Tech Mono";fill:var(--dim)}
+svg#plan .room-label{font-size:20px}
+svg#plan .hot{fill:#ff6b6b22;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5;opacity:0}
+.title{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;border:2px solid var(--line);padding:2rem 3rem;background:#0b3d91e6;outline:1px solid var(--line);outline-offset:6px}
+.title p{font:400 .95rem "Share Tech Mono";color:var(--dim);letter-spacing:.2em}
+.title h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.05 "Architects Daughter";margin:.5rem 0}
+.callout{position:absolute;right:4vw;top:50%;translate:0 -50%;width:min(23rem,88vw);border:2px solid var(--line);background:#0b3d91f0;padding:1.4rem 1.6rem;opacity:0;visibility:hidden}
+.callout .tag{font:400 .85rem "Share Tech Mono";color:var(--red)}
+.callout h2{font:400 2rem/1.1 "Architects Daughter";margin:.2rem 0 .4rem}
+.callout h2 small{font-size:1rem;color:var(--dim);margin-left:.4rem}
+.callout dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin-top:.6rem;font-size:.98rem}
+.callout dt{font:400 .8rem "Share Tech Mono";color:var(--dim);padding-top:.2rem}
+.callout a{color:var(--red)}
+.hint{position:absolute;left:50%;bottom:4vh;translate:-50% 0;font:400 .85rem "Share Tech Mono";color:var(--dim);letter-spacing:.2em}
+/* the sheet's title block, used as the reply form */
+.sheet{padding:10vh 5vw;display:grid;place-items:center}
+.block{width:min(56rem,100%);border:3px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.block>div{border:1px solid var(--line);padding:.7rem .9rem;min-height:4.2rem}
+.block .lab{display:block;font:400 .72rem "Share Tech Mono";color:var(--dim);letter-spacing:.12em}
+.block .span2{grid-column:span 2}.block .span4{grid-column:span 4}
+.block h2{font:400 2rem/1.1 "Architects Daughter"}
+.block a{color:var(--red)}
+form{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:.8rem}
+form input{font:400 1.15rem "Architects Daughter";background:none;border:0;border-bottom:1.5px dashed var(--line);color:var(--line);padding:.3rem 0;outline:none;width:100%}
+form .row{grid-column:1/-1;display:flex;gap:.7rem;flex-wrap:wrap}
+form button{flex:1;font:400 1.1rem "Architects Daughter";padding:.7rem;border:2px solid var(--line);background:none;color:var(--line);cursor:pointer;min-height:46px}
+form button.yes{background:var(--line);color:var(--bp)}
+.rsvp-note{grid-column:1/-1;min-height:1.4em;color:var(--red)}
+.stamp{justify-self:end;margin-top:1.6rem;border:3px solid var(--red);color:var(--red);font:400 1.6rem "Share Tech Mono";padding:.4rem 1rem;rotate:-8deg;letter-spacing:.15em}
+@media (max-width:760px){
+  .callout{right:50%;translate:50% 0;top:auto;bottom:3vh}
+  .block{grid-template-columns:repeat(2,minmax(0,1fr))}.block .span4{grid-column:span 2}
+  form{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="grid">
+<section class="plan" id="plansec">
+  <svg id="plan" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" aria-label="Floor plan of the wedding venue"><g id="draw"></g><g id="hots"></g></svg>
+  <div class="title" id="title"></div>
+  <p class="hint" id="hint">SCROLL TO TOUR THE PLAN ↓</p>
+  <div id="callouts"></div>
+</section>
+<section class="sheet">
+  <div class="block" id="block"></div>
+  <p class="stamp">APPROVED ♥</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, E = C.events, NS = "http://www.w3.org/2000/svg";
+const el = (tag, a, parent, txt) => { const n = document.createElementNS(NS, tag); for (const k in a) n.setAttribute(k, a[k]); if (txt != null) n.textContent = txt; parent.append(n); return n; };
+const draw = document.getElementById("draw"), hots = document.getElementById("hots");
+
+/* ---- rooms of the (imaginary) venue; events are placed in them in order ---- */
+const ROOMS = [
+  { x: 80, y: 380, w: 260, h: 220, kind: "court" },   // Haldi courtyard
+  { x: 80, y: 90, w: 260, h: 260, kind: "garden" },   // Mehendi garden
+  { x: 640, y: 90, w: 280, h: 260, kind: "hall" },    // Sangeet ballroom
+  { x: 380, y: 200, w: 220, h: 240, kind: "mandap" }, // Wedding mandap
+  { x: 640, y: 380, w: 280, h: 220, kind: "lawn" },   // Reception lawn
+  { x: 380, y: 470, w: 220, h: 130, kind: "court" },  // spare, for a 6th event
+];
+// outer wall, entrance gap at the bottom middle
+el("path", { class: "w", d: "M40 50 H960 V640 H545 M455 640 H40 Z" }, draw);
+el("path", { class: "thin", d: "M50 60 H950 V630 H545 M455 630 H50 Z" }, draw);
+el("path", { class: "thin", d: "M455 640 A90 90 0 0 1 545 640" }, draw);
+el("text", { x: 500, y: 680, "text-anchor": "middle", "font-size": 18 }, draw, "ENTRANCE");
+// dimension line along the top
+el("path", { class: "dim", d: "M40 28 H960 M40 20 V36 M960 20 V36" }, draw);
+el("text", { x: 500, y: 22, "text-anchor": "middle", class: "mono", "font-size": 14 }, draw, "92.0 m");
+el("path", { class: "dim", d: "M985 50 V640 M977 50 H993 M977 640 H993" }, draw);
+el("text", { x: 990, y: 350, class: "mono", "font-size": 14, transform: "rotate(90 990 350)", "text-anchor": "middle" }, draw, "59.0 m");
+const decorate = {
+  garden: r => { for (let i = 0; i < 9; i++) { const cx = r.x + 45 + (i % 3) * 85, cy = r.y + 55 + Math.floor(i / 3) * 75; el("circle", { class: "thin", cx, cy, r: 18 }, draw); el("circle", { class: "thin", cx, cy, r: 4 }, draw); } },
+  court: r => { el("rect", { class: "thin", x: r.x + r.w / 2 - 40, y: r.y + r.h / 2 - 40, width: 80, height: 80, rx: 40 }, draw); el("path", { class: "thin", d: `M${r.x + 20} ${r.y + r.h - 20} h${r.w - 40}` }, draw); },
+  hall: r => { el("rect", { class: "thin", x: r.x + 60, y: r.y + 30, width: r.w - 120, height: 50 }, draw); el("text", { x: r.x + r.w / 2, y: r.y + 60, "text-anchor": "middle", class: "mono", "font-size": 12 }, draw, "STAGE / DJ"); for (let i = 0; i < 6; i++) el("circle", { class: "thin", cx: r.x + 50 + (i % 3) * 90, cy: r.y + 150 + Math.floor(i / 3) * 60, r: 16 }, draw); },
+  mandap: r => { const cx = r.x + r.w / 2, cy = r.y + r.h / 2; el("rect", { class: "w", x: cx - 60, y: cy - 60, width: 120, height: 120 }, draw); [[-60, -60], [60, -60], [-60, 60], [60, 60]].forEach(([dx, dy]) => el("circle", { class: "w", cx: cx + dx, cy: cy + dy, r: 8 }, draw)); el("path", { class: "thin", d: `M${cx - 60} ${cy - 60} L${cx + 60} ${cy + 60} M${cx + 60} ${cy - 60} L${cx - 60} ${cy + 60}` }, draw); el("circle", { class: "thin", cx, cy, r: 14 }, draw); },
+  lawn: r => { for (let i = 0; i < 8; i++) el("rect", { class: "thin", x: r.x + 30 + (i % 4) * 60, y: r.y + 50 + Math.floor(i / 4) * 80, width: 34, height: 34, rx: 17 }, draw); el("path", { class: "thin", d: `M${r.x + 30} ${r.y + r.h - 30} h${r.w - 60}` }, draw); },
+};
+const rooms = E.slice(0, ROOMS.length).map((e, i) => ({ ...ROOMS[i], e }));
+rooms.forEach((r, i) => {
+  el("rect", { class: "w", x: r.x, y: r.y, width: r.w, height: r.h }, draw);
+  // door: gap + swing arc on the side facing the centre
+  el("path", { class: "thin", d: `M${r.x + r.w / 2 - 20} ${r.y + r.h} a40 40 0 0 1 40 -40` }, draw);
+  decorate[r.kind](r);
+  el("text", { x: r.x + 12, y: r.y + 26, class: "room-label" }, draw, `${String(i + 1).padStart(2, "0")} ${r.e.name.toUpperCase()}`);
+  el("text", { x: r.x + r.w - 10, y: r.y + r.h - 10, "text-anchor": "end", class: "mono", "font-size": 12 }, draw, `${(r.w / 10).toFixed(1)} × ${(r.h / 10).toFixed(1)} m`);
+  el("rect", { class: "hot", x: r.x - 6, y: r.y - 6, width: r.w + 12, height: r.h + 12 }, hots);
+});
+// north arrow + scale bar
+el("path", { class: "w", d: "M900 600 l12 -40 l12 40 l-12 -10 z" }, draw); el("text", { x: 912, y: 552, "text-anchor": "middle", "font-size": 18 }, draw, "N");
+el("path", { class: "dim", d: "M80 668 h200 M80 662 v12 M180 662 v12 M280 662 v12" }, draw);
+el("text", { x: 290, y: 672, class: "mono", "font-size": 12 }, draw, "NOT TO SCALE");
+
+document.getElementById("title").innerHTML = `<p>${GUEST ? "PREPARED FOR " + esc(GUEST.toUpperCase()) : "PROJECT"} · SHEET A-01</p><h1>The wedding of<br>${esc(G)} &amp; ${esc(B)}</h1><p>${esc(DATE_DOTS)} · ${esc(C.city.toUpperCase())}</p>`;
+document.getElementById("callouts").innerHTML = rooms.map((r, i) => `<article class="callout"><span class="tag">ROOM ${String(i + 1).padStart(2, "0")} · ${esc(r.e.date.toUpperCase())}</span><h2>${esc(r.e.name)}<small>${esc(r.e.local)}</small></h2><p>${esc(r.e.desc)}</p>
+  <dl><dt>TIME</dt><dd>${esc(r.e.time)}</dd><dt>LOCATION</dt><dd>${esc(r.e.place)}</dd><dt>DRESS</dt><dd>${esc(r.e.dress)}</dd>${r.e.live ? `<dt>LIVE</dt><dd>${C.livestream ? `<a href="${esc(C.livestream)}" target="_blank" rel="noopener">stream</a>` : "link soon"}</dd>` : ""}</dl></article>`).join("");
+document.getElementById("block").innerHTML = `
+  <div class="span2"><span class="lab">PROJECT</span><h2>${esc(G)} &amp; ${esc(B)}</h2></div>
+  <div><span class="lab">DATE</span>${esc(DATE_LONG)}</div><div><span class="lab">SHEET</span>A-01 of 01</div>
+  <div class="span2"><span class="lab">CLIENTS</span>${esc(C.groomParents)}<br>${esc(C.brideParents)}</div>
+  <div class="span2"><span class="lab">SITE</span>${esc(C.venue.name)}, ${esc(C.venue.address)} · <a href="${esc(C.venue.map)}" target="_blank" rel="noopener">map</a></div>
+  ${C.travel.slice(0, 4).map(t => `<div><span class="lab">${esc(t.title.toUpperCase())}</span>${esc(t.text)}</div>`).join("")}
+  <div class="span4"><span class="lab">GUEST SIGN-OFF · REPLY BY ${esc(C.rsvp.by.toUpperCase())}</span>
+    <form><input name="guest" placeholder="Name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">Approve: I'll attend</button><button value="no">Regret</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>`;
+wireRSVP(document.querySelector("form"));
+
+const svg = document.getElementById("plan"), callouts = [...document.querySelectorAll(".callout")], hotEls = [...hots.children];
+const wide = innerWidth > 760;
+const vb = r => { const pad = 70, w = (r.w + pad * 2) * (wide ? 1.9 : 1), h = w * 0.7; return `${r.x + r.w / 2 - (wide ? w * .36 : w / 2)} ${r.y + r.h / 2 - h / (wide ? 2 : 2.8)} ${w} ${h}`; };
+if (reduced) {
+  document.querySelectorAll(".callout").forEach(c => Object.assign(c.style, { position: "relative", opacity: 1, visibility: "visible", translate: "none", right: "auto", top: "auto", margin: "1rem auto" }));
+  document.getElementById("plansec").style.height = "auto";
+} else {
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  // lines draw themselves on load
+  gsap.from("#draw path, #draw rect, #draw circle", { drawSVG: "0%", duration: 2.2, stagger: .004, ease: "power1.inOut" });
+  gsap.from("#draw text", { opacity: 0, duration: .8, delay: 1.6, stagger: .01 });
+  gsap.from("#title", { opacity: 0, y: 20, duration: 1, delay: .4 });
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: "#plansec", pin: true, scrub: 1, end: "+=" + (rooms.length + 1) * 100 + "%" } });
+  tl.to("#title, #hint", { autoAlpha: 0, duration: .5 });
+  rooms.forEach((r, i) => {
+    const at = tl.duration();
+    if (i) tl.to([callouts[i - 1], hotEls[i - 1]], { autoAlpha: 0, duration: .3 }, at);
+    tl.to(svg, { attr: { viewBox: vb(r) }, duration: 1 }, at)
+      .to(hotEls[i], { opacity: 1, duration: .3 }, at + .8)
+      .fromTo(callouts[i], { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: .4 }, at + .9)
+      .to({}, { duration: .8 });
+  });
+  tl.to([callouts.at(-1), hotEls.at(-1)], { autoAlpha: 0, duration: .3 }).to(svg, { attr: { viewBox: "0 0 1000 700" }, duration: 1 }, "<");
+}
+</script>
+</body>
+</html>

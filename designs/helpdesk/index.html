@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask the Wedding · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe6;--card:#fff;--ink:#1d1b18;--mute:#6f675c;--acc:#0f766e;--acc2:#e76f51}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 Inter,sans-serif;min-height:100vh}
+header{background:var(--acc);color:#fff;padding:7vh 6vw 12vh;text-align:center;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
+header .k{font:600 .78rem Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
+header h1{font:800 clamp(2.2rem,6vw,3.8rem)/1.05 Fraunces;margin:.4rem 0}
+header p{opacity:.9}
+.wrap{max-width:46rem;margin:-4.5rem auto 0;padding:0 5vw 6rem;position:relative;z-index:1}
+form.ask{display:flex;gap:.5rem;background:var(--card);border-radius:18px;padding:.5rem;box-shadow:0 18px 40px #1d1b1822}
+form.ask input{flex:1;font:500 1.1rem Inter;border:0;padding:.8rem 1rem;outline:none;background:none;min-width:0}
+form.ask button{font:600 1rem Inter;border:0;border-radius:12px;background:var(--acc2);color:#fff;padding:0 1.3rem;cursor:pointer;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.6rem}
+.chips button{font:500 .9rem Inter;border:1px solid #1d1b1826;background:var(--card);border-radius:99px;padding:.45rem .9rem;cursor:pointer;min-height:40px}
+.chips button:hover{border-color:var(--acc);color:var(--acc)}
+#thread{display:grid;gap:1rem}
+.q{justify-self:end;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:16px 16px 4px 16px;max-width:80%}
+.a{background:var(--card);border-radius:4px 18px 18px 18px;padding:1.1rem 1.3rem;box-shadow:0 6px 18px #1d1b1812;max-width:94%}
+.a h3{font:800 1.4rem/1.2 Fraunces;margin-bottom:.3rem}
+.a h3 small{font:600 .95rem Inter;color:var(--acc2);margin-left:.4rem}
+.a p+p{margin-top:.4rem}
+.a .mute{color:var(--mute);font-size:.92rem}
+.a img{width:100%;height:11rem;object-fit:cover;border-radius:12px;margin:.6rem 0}
+.a dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;margin-top:.4rem}
+.a dt{font-weight:600;color:var(--acc)}
+.a a{color:var(--acc);font-weight:600}
+.a .list{display:grid;gap:.5rem;margin-top:.5rem}
+.a .list div{display:grid;grid-template-columns:6.5rem 1fr;gap:.6rem;padding:.5rem 0;border-top:1px solid #1d1b1814}
+.a .list b{color:var(--acc2)}
+.big{font:800 2.6rem/1 Fraunces;color:var(--acc)}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mute);margin-right:4px;animation:d 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes d{50%{transform:translateY(-5px);opacity:.4}}
+.a form{display:grid;gap:.6rem;margin-top:.6rem}
+.a form input{font:500 1rem Inter;padding:.7rem .9rem;border:1px solid #1d1b1833;border-radius:10px}
+.a form .row{display:flex;gap:.5rem}
+.a form button{flex:1;font:600 1rem Inter;padding:.75rem;border-radius:10px;border:1px solid var(--acc);background:none;color:var(--acc);cursor:pointer}
+.a form button.yes{background:var(--acc);color:#fff}
+.rsvp-note{color:var(--acc);font-weight:600;min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.dots span{animation:none}}
+</style>
+</head>
+<body>
+<header><p class="k" id="hk"></p><h1 id="hh"></h1><p>Ask anything about the wedding: dates, venue, what to wear, where to stay…</p></header>
+<div class="wrap">
+  <form class="ask" id="ask"><input id="qin" placeholder="e.g. What should I wear to the Sangeet?" autocomplete="off" aria-label="Your question"><button>Ask</button></form>
+  <div class="chips" id="chips"></div>
+  <div id="thread" aria-live="polite"></div>
+</div>
+
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, E = C.events, T = C.travel;
+const $ = id => document.getElementById(id);
+$("hk").textContent = `${GUEST ? "Hi " + GUEST + " · " : ""}${C.city} · ${DATE_DOTS}`;
+$("hh").textContent = `Ask the wedding of ${G} & ${B}`;
+
+/* ---- answers, each with the words that point to it ---- */
+const evCard = e => `<h3>${esc(e.name)}<small>${esc(e.local)}</small></h3><img src="${A(e.img)}" alt=""><p>${esc(e.desc)}</p>
+  <dl><dt>When</dt><dd>${esc(e.date)} · ${esc(e.time)}</dd><dt>Where</dt><dd>${esc(e.place)}</dd><dt>Wear</dt><dd>${esc(e.dress)}</dd>${e.live ? `<dt>Live</dt><dd>${C.livestream ? `<a href="${esc(C.livestream)}" target="_blank" rel="noopener">Watch the stream</a>` : "Stream link coming soon"}</dd>` : ""}</dl>`;
+const list = rows => `<div class="list">${rows.map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("")}</div>`;
+const tip = i => T[i] ? `<h3>${esc(T[i].icon)} ${esc(T[i].title)}</h3><p>${esc(T[i].text)}</p>` : null;
+const INTENTS = [
+  { keys: ["when", "date", "day", "muhurtham", "muhurat", "time", "countdown", "long"], a: () => { const c = countdown(); return `<h3>${esc(DATE_LONG)}</h3><p>The muhurtham is at ${esc(fmt({ hour: "numeric", minute: "2-digit" }))} IST.</p><p class="big">${c.d} days ${c.h} hrs</p><p class="mute">to go</p>`; } },
+  { keys: ["where", "venue", "address", "location", "map", "directions", "hall", "place"], a: () => `<h3>${esc(C.venue.name)}</h3><p>${esc(C.venue.address)}</p><p><a href="${esc(C.venue.map)}" target="_blank" rel="noopener">Open in Google Maps →</a></p>` },
+  { keys: ["schedule", "events", "functions", "program", "programme", "itinerary", "plan", "all"], a: () => `<h3>The celebrations</h3>${list(E.map(e => [esc(e.name), `${esc(e.date)} · ${esc(e.time)}<br><span class="mute">${esc(e.place)}</span>`]))}` },
+  { keys: ["wear", "dress", "outfit", "attire", "clothes", "colour", "color", "code"], a: (q) => { const e = E.find(e => q.includes(e.name.toLowerCase())); return e ? `<h3>${esc(e.name)}: ${esc(e.dress)}</h3><p class="mute">${esc(e.date)} · ${esc(e.time)}</p>` : `<h3>Dress codes</h3>${list(E.map(e => [esc(e.name), esc(e.dress)]))}`; } },
+  { keys: ["stay", "hotel", "room", "rooms", "accommodation", "lodge"], a: () => tip(1) },
+  { keys: ["airport", "flight", "train", "railway", "reach", "travel", "getting", "cab", "station"], a: () => tip(0) },
+  { keys: ["weather", "temperature", "cold", "hot", "rain", "shawl"], a: () => tip(2) },
+  { keys: ["eat", "biryani", "try", "local", "famous", "haleem"], a: () => tip(3) },
+  { keys: ["explore", "sightseeing", "visit", "see", "tour", "charminar", "golconda", "shopping"], a: () => tip(4) },
+  { keys: ["live", "stream", "online", "watch", "zoom", "youtube", "abroad"], a: () => `<h3>Live stream</h3><p>${C.livestream ? `Watch the wedding live: <a href="${esc(C.livestream)}" target="_blank" rel="noopener">open the stream</a>.` : "The live-stream link will be shared here closer to the day."}</p>` },
+  { keys: ["rsvp", "reply", "confirm", "attend", "attending", "coming", "come", "join"], a: () => `<h3>Please reply by ${esc(C.rsvp.by)}</h3><form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">I'll be there</button><button value="no">Can't come</button></div><p class="rsvp-note"></p></form>` },
+  { keys: ["hashtag", "instagram", "photos", "post", "tag", "social"], a: () => `<h3>${esc(C.hashtag)}</h3><p>Tag your photos and stories with it so the couple can find them all.</p>` },
+  { keys: ["who", "couple", "parents", "family", "bride", "groom", "names"], a: () => `<h3>${esc(G)} &amp; ${esc(B)}</h3><p>${esc(C.groomParents)}</p><p>${esc(C.brideParents)}</p>` },
+  { keys: ["story", "met", "meet", "how", "love", "proposal", "propose"], a: () => `<h3>Their story</h3>${list(C.story.map(s => [esc(s.year), `<b style="color:var(--ink)">${esc(s.title)}</b> — ${esc(s.text)}`]))}` },
+  ...(C.faq || []).map(f => ({ keys: f.keys, a: () => `<p>${esc(f.a)}</p>` })),
+  ...E.map(e => ({ keys: [e.name.toLowerCase(), e.local], weight: 2, a: () => evCard(e) })),
+];
+function answer(q) {
+  const words = q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean), text = words.join(" ");
+  let best = null, score = 0;
+  for (const it of INTENTS) {
+    const s = it.keys.reduce((n, k) => n + (words.includes(k.toLowerCase()) || (k.length > 4 && text.includes(k.toLowerCase())) ? 1 : 0), 0) * (it.weight || 1);
+    if (s > score) { score = s; best = it; }
+  }
+  // "what to wear to the haldi" should be about clothes, not the full event card
+  if (best?.weight && /\b(wear|dress|outfit)\b/.test(text)) best = INTENTS[3];
+  return (best && best.a(text)) || `<p>I don't know that one yet. Try one of the suggestions below, or ask the family directly.</p>`;
+}
+
+const thread = $("thread");
+function ask(q) {
+  if (!q.trim()) return;
+  thread.insertAdjacentHTML("beforeend", `<div class="q">${esc(q)}</div><div class="a"><span class="dots"><span></span><span></span><span></span></span></div>`);
+  const a = thread.lastElementChild; a.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" });
+  setTimeout(() => { a.innerHTML = answer(q); const f = a.querySelector("form"); if (f) wireRSVP(f); a.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "nearest" }); }, reduced ? 0 : 550);
+}
+const SUGGEST = ["When is the wedding?", "Where is the venue?", "What's the schedule?", ...E.slice(0, 3).map(e => `What do I wear to the ${e.name}?`), "Where should I stay?", "Is there parking?", "Can I bring kids?", "How do I RSVP?"];
+$("chips").innerHTML = SUGGEST.map(s => `<button type="button">${esc(s)}</button>`).join("");
+$("chips").onclick = e => { const b = e.target.closest("button"); if (b) ask(b.textContent); };
+$("ask").onsubmit = e => { e.preventDefault(); ask($("qin").value); $("qin").value = ""; };
+thread.innerHTML = `<div class="a"><h3>Namaste! 🙏</h3><p>I'm the wedding helpdesk for ${esc(G)} &amp; ${esc(B)}. Ask me anything, or tap a question above.</p></div>`;
+</script>
+</body>
+</html>

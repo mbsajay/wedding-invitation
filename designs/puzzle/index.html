@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Puzzle · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&family=Noto+Sans+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b4332;--card:#fefae0;--ink:#1b1b1b;--acc:#ffb703;--red:#d62828}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);background-image:radial-gradient(#ffffff10 2px,#0000 2px);background-size:26px 26px;color:var(--ink);font:500 1rem/1.5 Nunito,sans-serif;min-height:100vh}
+.game{min-height:100vh;display:grid;place-items:center;padding:4vh 4vw;text-align:center;color:#fff}
+.game h1{font:400 clamp(2.2rem,6vw,3.6rem)/1 "Lilita One";color:var(--acc);text-shadow:0 4px 0 #0005}
+.game p{opacity:.9;margin:.4rem 0 1.4rem}
+.board{position:relative;width:min(84vw,62vh,30rem);aspect-ratio:1;background:#0003;border-radius:16px;padding:6px;box-shadow:0 0 0 6px var(--acc),0 20px 50px #0008;margin:auto;touch-action:none}
+.tile{position:absolute;width:calc((100% - 12px) / 3);height:calc((100% - 12px) / 3);left:6px;top:6px;border:0;padding:0;cursor:pointer;border-radius:10px;
+  transform:translate(calc(var(--x) * 100%),calc(var(--y) * 100%));transition:transform .18s ease;background-size:300% 300%;box-shadow:inset 0 0 0 2px #fff8,0 2px 6px #0006}
+.tile span{position:absolute;left:8px;top:4px;font:400 1.2rem "Lilita One";color:#fff;text-shadow:0 2px 3px #000}
+.board.solved .tile{border-radius:0;box-shadow:none}
+.board.solved .tile span{display:none}
+.stats{display:flex;justify-content:center;gap:1.6rem;margin:1.2rem 0;font-weight:800}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.btns button{font:800 1rem Nunito;padding:.75rem 1.2rem;border-radius:12px;border:0;cursor:pointer;min-height:46px;background:#fff;color:var(--ink);box-shadow:0 4px 0 #0006}
+.btns button.main{background:var(--acc)}
+.btns button:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}
+.peek{position:absolute;inset:6px;background-size:cover;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.board.peeking .peek{opacity:1}
+/* invite revealed after solving */
+.invite{display:none;max-width:44rem;margin:0 auto 10vh;background:var(--card);border-radius:22px;padding:2.4rem 2rem;box-shadow:0 30px 60px #0008;text-align:center}
+.invite.show{display:block}
+.invite .k{font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red);font-size:.8rem}
+.invite h2{font:400 clamp(2.4rem,6vw,3.6rem)/1 "Lilita One";color:var(--bg);margin:.4rem 0}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.8rem;margin:1.6rem 0;text-align:left}
+.events div{background:#fff;border-radius:14px;padding:1rem;border:3px solid var(--bg)}
+.events b{font:400 1.3rem "Lilita One";color:var(--red)}
+.events small{display:block;color:#555}
+.events .te{font:600 .9rem "Noto Sans Telugu";color:var(--bg)}
+.invite a{color:var(--red);font-weight:800}
+form{display:grid;gap:.6rem;max-width:24rem;margin:1.4rem auto 0}
+form input{font:600 1.05rem Nunito;padding:.7rem .9rem;border:3px solid var(--bg);border-radius:12px}
+form .row{display:flex;gap:.5rem}
+form button{flex:1;font:800 1rem Nunito;padding:.75rem;border-radius:12px;border:3px solid var(--bg);background:#fff;cursor:pointer}
+form button.yes{background:var(--acc)}
+.rsvp-note{min-height:1.4em;font-weight:800;color:var(--red)}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:9;width:100%;height:100%}
+</style>
+</head>
+<body>
+<section class="game">
+  <div>
+    <h1 id="h"></h1>
+    <p id="sub"></p>
+    <div class="board" id="board"><div class="peek" id="peek"></div></div>
+    <div class="stats"><span id="moves">0 moves</span><span id="time">0:00</span></div>
+    <div class="btns">
+      <button class="main" id="shuffle">↻ Shuffle</button>
+      <button id="peekBtn">👀 Hold to peek</button>
+      <button id="solve">✨ Solve it for me</button>
+      <button id="skip">Skip to invite ↓</button>
+    </div>
+  </div>
+</section>
+<section class="invite" id="invite"></section>
+<canvas id="confetti"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, N = 3, $ = id => document.getElementById(id);
+const IMG = A(C.heroArch);
+$("h").textContent = "Unlock the invite!";
+$("sub").textContent = `${GUEST ? GUEST + ", s" : "S"}lide the tiles to put ${G} & ${B}'s photo back together.`;
+$("peek").style.backgroundImage = `url("${IMG}")`;
+
+/* pos[k] = where tile k currently sits (0..8). Tile 8 is the empty space. */
+let pos = [...Array(N * N).keys()], history = [], moves = 0, started = 0, timer, solved = false;
+const board = $("board");
+const tiles = pos.slice(0, -1).map(k => {
+  const b = document.createElement("button");
+  b.className = "tile"; b.setAttribute("aria-label", `Tile ${k + 1}`);
+  b.style.backgroundImage = `url("${IMG}")`; b.style.backgroundPosition = `${(k % N) * 50}% ${Math.floor(k / N) * 50}%`;
+  b.innerHTML = `<span>${k + 1}</span>`; b.onclick = () => tryMove(k, true);
+  board.append(b); return b;
+});
+function draw() { tiles.forEach((t, k) => { t.style.setProperty("--x", pos[k] % N); t.style.setProperty("--y", Math.floor(pos[k] / N)); }); }
+const empty = () => pos[N * N - 1];
+const adjacent = (a, b) => Math.abs(a % N - b % N) + Math.abs(Math.floor(a / N) - Math.floor(b / N)) === 1;
+function swap(k) { const e = empty(); pos[N * N - 1] = pos[k]; pos[k] = e; }
+function tryMove(k, byUser) {
+  if (solved || !adjacent(pos[k], empty())) return false;
+  swap(k); history.push(k); draw();
+  if (byUser) { moves++; $("moves").textContent = `${moves} move${moves === 1 ? "" : "s"}`; if (!started) { started = Date.now(); timer = setInterval(clock, 1000); } check(); }
+  return true;
+}
+function clock() { const s = Math.floor((Date.now() - started) / 1000); $("time").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+function shuffle() {
+  pos = [...Array(N * N).keys()]; history = []; moves = 0; started = 0; clearInterval(timer); solved = false;
+  board.classList.remove("solved"); $("moves").textContent = "0 moves"; $("time").textContent = "0:00";
+  let last = -1;
+  for (let i = 0; i < 80; i++) {     // random legal moves from the solved picture, so it's always solvable
+    const opts = tiles.map((_, k) => k).filter(k => k !== last && adjacent(pos[k], empty()));
+    const k = opts[Math.floor(Math.random() * opts.length)]; swap(k); history.push(k); last = k;
+  }
+  draw();
+}
+function check() { if (pos.every((p, k) => p === k)) win(); }
+function win() {
+  solved = true; clearInterval(timer); board.classList.add("solved");
+  confetti(); setTimeout(reveal, reduced ? 0 : 900);
+}
+// replay every move backwards; each move is its own undo
+$("solve").onclick = async () => {
+  if (solved) return;
+  const path = history.slice().reverse(); history = []; moves = 0;
+  for (const k of path) { swap(k); draw(); await new Promise(r => setTimeout(r, reduced ? 0 : 90)); }
+  win();
+};
+$("shuffle").onclick = shuffle;
+$("skip").onclick = () => reveal();
+const peek = on => board.classList.toggle("peeking", on);
+$("peekBtn").addEventListener("pointerdown", () => peek(true));
+["pointerup", "pointerleave", "pointercancel"].forEach(ev => $("peekBtn").addEventListener(ev, () => peek(false)));
+// keyboard: arrows slide the tile next to the gap into it
+addEventListener("keydown", e => {
+  const d = { ArrowUp: N, ArrowDown: -N, ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d === undefined || e.target.matches("input")) return;
+  const target = empty() + d, k = pos.indexOf(target); if (k >= 0 && k < N * N - 1) { e.preventDefault(); tryMove(k, true); }
+});
+
+function reveal() {
+  const inv = $("invite");
+  if (!inv.classList.contains("show")) {
+    inv.innerHTML = `<p class="k">${solved && moves ? `Solved in ${moves} moves! ` : ""}You're invited</p><h2>${esc(G)} &amp; ${esc(B)}</h2>
+      <p>${esc(C.groomParents)} and ${esc(C.brideParents)} invite you to celebrate their wedding on <b>${esc(DATE_LONG)}</b> at ${esc(C.venue.name)}, ${esc(C.venue.address)}. <a href="${esc(C.venue.map)}" target="_blank" rel="noopener">Map →</a></p>
+      <div class="events">${C.events.map(e => `<div><b>${esc(e.name)}</b> <span class="te">${esc(e.local)}</span><small>${esc(e.date)} · ${esc(e.time)}</small><small>${esc(e.place)}</small><small>Wear: ${esc(e.dress)}</small></div>`).join("")}</div>
+      <p>Kindly reply by ${esc(C.rsvp.by)} · ${esc(C.hashtag)}</p>
+      <form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">I'll be there!</button><button value="no">Can't come</button></div><p class="rsvp-note" aria-live="polite"></p></form>`;
+    wireRSVP(inv.querySelector("form")); inv.classList.add("show");
+  }
+  inv.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+  if (!reduced) gsap.from(inv, { y: 80, opacity: 0, duration: .8, ease: "back.out(1.4)" });
+}
+
+function confetti() {
+  if (reduced) return;
+  const cv = $("confetti"), x = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const bits = Array.from({ length: 160 }, () => ({ x: innerWidth / 2, y: innerHeight / 2, vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 4, c: ["#ffb703", "#d62828", "#fefae0", "#8ecae6", "#ff70a6"][Math.floor(Math.random() * 5)], r: Math.random() * 6 }));
+  let f = 0; (function step() { x.clearRect(0, 0, cv.width, cv.height); bits.forEach(b => { b.vy += .45; b.x += b.vx; b.y += b.vy; b.r += .1; x.fillStyle = b.c; x.save(); x.translate(b.x, b.y); x.rotate(b.r); x.fillRect(-5, -3, 10, 6); x.restore(); }); if (++f < 140) requestAnimationFrame(step); else x.clearRect(0, 0, cv.width, cv.height); })();
+}
+shuffle();
+</script>
+</body>
+</html>
