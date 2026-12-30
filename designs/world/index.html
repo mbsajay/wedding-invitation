@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Dream World · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Parisienne&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f2cf86}
+*{box-sizing:border-box;margin:0}
+body{background:#07061a;color:#fff;font:400 1.05rem/1.55 Marcellus,serif;overflow-x:hidden}
+canvas#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#scroll{position:relative;z-index:0}
+.ui{position:fixed;inset:0;pointer-events:none;z-index:2}
+.panel{position:absolute;left:6vw;top:50%;translate:0 -50%;width:min(27rem,88vw);padding:2rem 2.2rem;border-radius:20px;pointer-events:auto;
+  background:linear-gradient(145deg,#ffffff1c,#ffffff08);border:1px solid #ffffff2e;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px #0007;opacity:0;visibility:hidden}
+.panel.right{left:auto;right:6vw}
+.panel .k{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.panel h2{font:400 clamp(2.6rem,5vw,3.6rem)/1 Parisienne;color:var(--gold);margin:.4rem 0 .2rem}
+.panel h2 small{font:500 1.1rem "Noto Sans Telugu";color:#ffd9e6;margin-left:.5rem}
+.panel p{color:#e8e4ff}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:.25rem .9rem;margin-top:1rem;font-size:.95rem}
+.panel dt{color:var(--gold);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding-top:.2rem}
+.panel a{color:var(--gold)}
+.intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:.6rem;pointer-events:none}
+.intro .k{font-size:.8rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold)}
+.intro h1{font:400 clamp(3.6rem,11vw,9rem)/.95 Parisienne;color:#fff;text-shadow:0 0 30px #f2cf8688,0 0 80px #b48cff66}
+.intro p{font-size:1.1rem;color:#e8e4ff}
+.hint{position:absolute;left:50%;bottom:5vh;translate:-50% 0;font-size:.75rem;letter-spacing:.4em;text-transform:uppercase;color:#ffffffaa;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{translate:-50% 8px}}
+.dots{position:absolute;right:2.4vw;top:50%;translate:0 -50%;display:grid;gap:.7rem}
+.dots i{width:.55rem;height:.55rem;border-radius:50%;border:1px solid #ffffff88;transition:background .3s,transform .3s}
+.dots i.on{background:var(--gold);border-color:var(--gold);transform:scale(1.4)}
+form{display:grid;gap:.8rem;margin-top:1rem}
+form input{background:#ffffff12;border:1px solid #ffffff33;border-radius:10px;color:#fff;font:400 1.05rem Marcellus;padding:.7rem .9rem;outline:none}
+form input:focus{border-color:var(--gold)}
+form .row{display:flex;gap:.6rem}
+form button{flex:1;font:400 .9rem Marcellus;letter-spacing:.12em;padding:.8rem;border-radius:10px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+form button.yes{background:var(--gold);color:#1a1240}
+.rsvp-note{min-height:1.4em;color:var(--gold)}
+.nogl canvas{display:none}
+.nogl .ui{position:relative;display:grid;gap:2rem;padding:4rem 6vw}
+.nogl .panel,.nogl .intro{position:relative;opacity:1;visibility:visible;translate:none;left:auto;right:auto;top:auto}
+.nogl .dots,.nogl .hint{display:none}
+.nogl #scroll{display:none}
+@media (max-width:760px){.panel,.panel.right{left:50%;right:auto;top:auto;bottom:4vh;translate:-50% 0;padding:1.3rem 1.4rem}.panel h2{font-size:2.4rem}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="scroll"></div>
+<div class="ui" id="ui">
+  <div class="intro" id="intro"></div>
+  <p class="hint" id="hint">Scroll to drift between the islands</p>
+  <div class="dots" id="dots"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from "three";
+const G = C.groom, B = C.bride, E = C.events, n = E.length;
+const ui = document.getElementById("ui");
+
+// ---------- overlay content ----------
+document.getElementById("intro").innerHTML = `<p class="k">${GUEST ? "For " + esc(GUEST) + " · " : ""}${esc(C.city)} · ${esc(DATE_DOTS)}</p><h1>${esc(G)} &amp; ${esc(B)}</h1><p>invite you into their world</p>`;
+E.forEach((e, i) => ui.insertAdjacentHTML("beforeend", `<article class="panel ${i % 2 ? "right" : ""}"><p class="k">Island ${i + 1} of ${n}</p><h2>${esc(e.name)}<small>${esc(e.local)}</small></h2><p>${esc(e.desc)}</p>
+  <dl><dt>When</dt><dd>${esc(e.date)} · ${esc(e.time)}</dd><dt>Where</dt><dd>${esc(e.place)}</dd><dt>Wear</dt><dd>${esc(e.dress)}</dd>${e.live ? `<dt>Live</dt><dd><a href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "Watch the stream" : "Link coming soon"}</a></dd>` : ""}</dl></article>`));
+ui.insertAdjacentHTML("beforeend", `<article class="panel right" id="final"><p class="k">${esc(DATE_LONG)}</p><h2>Join us</h2><p>${esc(C.venue.name)}, ${esc(C.venue.address)} · <a href="${esc(C.venue.map)}" target="_blank" rel="noopener">map</a></p>
+  <form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests">
+  <div class="row"><button class="yes" value="yes">Joyfully accept</button><button value="no">Decline</button></div><p class="rsvp-note" aria-live="polite"></p></form><p style="font-size:.85rem;opacity:.8">Kindly reply by ${esc(C.rsvp.by)} · ${esc(C.hashtag)}</p></article>`);
+wireRSVP(document.querySelector("#final form"));
+const panels = [...document.querySelectorAll(".panel")];
+document.getElementById("dots").innerHTML = Array.from({ length: n + 2 }, () => "<i></i>").join("");
+const dots = [...document.querySelectorAll(".dots i")];
+
+// ---------- three.js world ----------
+const canvas = document.getElementById("gl");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch { document.body.classList.add("nogl"); }
+if (renderer) build();
+
+function build() {
+  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 760 ? 1.2 : 1.6));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#0b0928");
+  scene.fog = new THREE.FogExp2("#1b1245", .016);
+  const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .1, 600);
+
+  scene.add(new THREE.HemisphereLight("#8a7cff", "#2a1040", .9));
+  const moon = new THREE.DirectionalLight("#c8d2ff", 1.1); moon.position.set(-30, 50, 20); scene.add(moon);
+  const moonDisc = new THREE.Mesh(new THREE.SphereGeometry(6, 32, 16), new THREE.MeshBasicMaterial({ color: "#fff4d6", fog: false }));
+  moonDisc.position.set(-70, 60, -n * 28 - 60); scene.add(moonDisc);
+
+  // stars
+  const sg = new THREE.BufferGeometry(), sp = [];
+  for (let i = 0; i < 1800; i++) { const r = 250, t = Math.random() * 6.283, p = Math.acos(Math.random() * .9); sp.push(r * Math.sin(p) * Math.cos(t), r * Math.cos(p) + 10, r * Math.sin(p) * Math.sin(t) - n * 14); }
+  sg.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3));
+  scene.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: "#ffffff", size: .9, fog: false, transparent: true, opacity: .85 })));
+
+  // water: shiny dark plane that catches the lantern light
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(600, 600, 1, 1), new THREE.MeshPhongMaterial({ color: "#0d1238", specular: "#9a8cff", shininess: 90 }));
+  water.rotation.x = -Math.PI / 2; water.position.y = -6; scene.add(water);
+
+  // islands
+  const greens = ["#e2b93b", "#5f9e5a", "#b0478f", "#c8323c", "#4f6fc4"];
+  const islands = [], centers = [];
+  const flat = c => new THREE.MeshStandardMaterial({ color: c, flatShading: true, roughness: .85 });
+  E.forEach((e, i) => {
+    const g = new THREE.Group();
+    const x = Math.sin(i * 1.4) * 16, y = 2 + Math.sin(i * 2.1) * 1.5, z = -i * 30;
+    g.position.set(x, y, z); centers.push(new THREE.Vector3(x, y, z));
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(7, 6.4, 1.4, 9), flat(greens[i % greens.length])); g.add(top);
+    const rock = new THREE.Mesh(new THREE.ConeGeometry(6.4, 9, 9), flat("#4c3b63")); rock.rotation.x = Math.PI; rock.position.y = -5.2; g.add(rock);
+    for (let k = 0; k < 3; k++) { const r = new THREE.Mesh(new THREE.DodecahedronGeometry(.8 + Math.random() * .6), flat("#3e2f55")); r.position.set(Math.cos(k * 2.1) * 4, -9 - k, Math.sin(k * 2.1) * 4); g.add(r); }
+    // mandap: four pillars + a gold roof that glows
+    const gold = new THREE.MeshStandardMaterial({ color: "#f2cf86", emissive: "#8a5a10", emissiveIntensity: .6, metalness: .6, roughness: .35, flatShading: true });
+    [[-2, -2], [2, -2], [-2, 2], [2, 2]].forEach(([px, pz]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.18, .18, 3.4, 6), gold); p.position.set(px, 2.4, pz); g.add(p); });
+    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.6, 2.2, 4), gold); roof.position.y = 5.2; roof.rotation.y = Math.PI / 4; g.add(roof);
+    const kalash = new THREE.Mesh(new THREE.SphereGeometry(.35, 8, 6), gold); kalash.position.y = 6.5; g.add(kalash);
+    // trees
+    for (let k = 0; k < 4; k++) {
+      const a = k * 1.6 + i, tr = new THREE.Mesh(new THREE.ConeGeometry(.9, 2.6, 6), flat(k % 2 ? "#2f6b4f" : "#3d8a5d"));
+      tr.position.set(Math.cos(a) * 5, 2, Math.sin(a) * 5); g.add(tr);
+    }
+    const lamp = new THREE.PointLight("#ffb257", 60, 30, 1.6); lamp.position.set(0, 4, 0); g.add(lamp);
+    scene.add(g); islands.push(g);
+  });
+
+  // floating lanterns
+  const LN = 420, lg = new THREE.BufferGeometry(), lp = new Float32Array(LN * 3), lspd = [];
+  for (let i = 0; i < LN; i++) { lp[i * 3] = (Math.random() - .5) * 90; lp[i * 3 + 1] = Math.random() * 50 - 6; lp[i * 3 + 2] = 20 - Math.random() * (n * 30 + 40); lspd.push(.4 + Math.random() * .8); }
+  lg.setAttribute("position", new THREE.BufferAttribute(lp, 3));
+  const dot = document.createElement("canvas"); dot.width = dot.height = 64;
+  const dc = dot.getContext("2d"), grd = dc.createRadialGradient(32, 32, 0, 32, 32, 32);
+  grd.addColorStop(0, "#fff3c4"); grd.addColorStop(.3, "#ffb257"); grd.addColorStop(1, "#ff8a0000"); dc.fillStyle = grd; dc.fillRect(0, 0, 64, 64);
+  const lanterns = new THREE.Points(lg, new THREE.PointsMaterial({ size: 1.4, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(lanterns);
+
+  // camera paths: intro high and far, a stop beside each island, then a pull-back overview
+  const camPts = [new THREE.Vector3(0, 16, 42)], lookPts = [new THREE.Vector3(0, 4, 0)];
+  centers.forEach((c, i) => { const side = i % 2 ? -1 : 1; camPts.push(new THREE.Vector3(c.x + side * 9, c.y + 4.5, c.z + 15)); lookPts.push(new THREE.Vector3(c.x - side * 3, c.y + 2.5, c.z)); });
+  const last = centers[n - 1];
+  camPts.push(new THREE.Vector3(0, 24, 34)); lookPts.push(new THREE.Vector3(0, 0, -(n - 1) * 15));
+  const camCurve = new THREE.CatmullRomCurve3(camPts), lookCurve = new THREE.CatmullRomCurve3(lookPts);
+  const stopsN = camPts.length;
+
+  // scroll drives a progress value; stops snap so each island lands on screen
+  document.getElementById("scroll").style.height = (stopsN * 100 + 100) + "vh";
+  gsap.registerPlugin(ScrollTrigger);
+  const state = { p: 0 };
+  let active = -1;
+  const setActive = k => {
+    if (k === active) return; active = k;
+    dots.forEach((d, j) => d.classList.toggle("on", j === k));
+    gsap.to("#intro, #hint", { autoAlpha: k === 0 ? 1 : 0, duration: .5 });
+    panels.forEach((p, j) => gsap.to(p, { autoAlpha: j === k - 1 ? 1 : 0, y: j === k - 1 ? 0 : 20, duration: .5, overwrite: true }));
+  };
+  gsap.to(state, { p: 1, ease: "none", scrollTrigger: { trigger: "#scroll", start: "top top", end: "bottom bottom", scrub: reduced ? true : 1.2,
+    snap: { snapTo: 1 / (stopsN - 1), duration: { min: .4, max: 1.2 }, delay: .2, directional: false, inertia: false },
+    onUpdate: s => setActive(Math.round(s.progress * (stopsN - 1))) } });
+  setActive(0);
+
+  const clock = new THREE.Clock(), look = new THREE.Vector3();
+  const pa = lg.attributes.position;
+  function frame() {
+    const t = clock.getElapsedTime(), dt = Math.min(clock.getDelta(), .05);
+    camera.position.copy(camCurve.getPoint(state.p));
+    look.copy(lookCurve.getPoint(state.p)); camera.lookAt(look);
+    islands.forEach((g, i) => { g.position.y = centers[i].y + Math.sin(t * .8 + i) * .5; g.rotation.y = Math.sin(t * .2 + i) * .08; });
+    if (!reduced) for (let i = 0; i < LN; i++) { let y = pa.getY(i) + lspd[i] * .016 * 3; if (y > 50 || Math.hypot(pa.getX(i) - camera.position.x, y - camera.position.y, pa.getZ(i) - camera.position.z) < 6) y = -6; pa.setY(i, y); pa.setX(i, pa.getX(i) + Math.sin(t + i) * .004); }
+    pa.needsUpdate = true;
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+}
+</script>
+</body>
+</html>

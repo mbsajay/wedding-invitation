@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Boarding Pass · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@300;500;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#132d52;--sky:#7cc4ff;--orange:#ff7a1a;--paper:#fffdf8;--ink:#13233d}
+*{box-sizing:border-box;margin:0}
+body{background:var(--navy);color:#fff;font:400 1rem/1.5 Outfit,sans-serif;overflow-x:hidden}
+.mono{font-family:"JetBrains Mono",monospace}
+.label{font:700 .68rem/1.3 Outfit;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+section{padding:14vh 6vw;position:relative}
+h2{font:900 clamp(2.4rem,6vw,5rem)/.95 Outfit;letter-spacing:-.02em;margin:.5rem 0 2.5rem}
+h2 span{color:var(--orange)}
+/* departures board */
+.board-sec{min-height:100vh;display:grid;align-content:center;gap:2rem;background:radial-gradient(ellipse at 50% 0%,#1d3d6b,var(--navy) 70%)}
+.board-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem}
+.board-head h1{font:900 clamp(2rem,5vw,4rem)/1 Outfit}
+.board-head h1 i{font:400 clamp(2.4rem,6vw,4.8rem) "Great Vibes";color:var(--orange);font-style:normal}
+.clock{font:700 clamp(1.6rem,3vw,2.6rem) "JetBrains Mono";color:#ffd35c}
+.board{background:#050b16;border-radius:10px;padding:1rem;box-shadow:inset 0 0 0 2px #1b2c47,0 30px 60px #0008;overflow-x:auto}
+.brow{display:grid;grid-template-columns:repeat(5,auto);justify-content:space-between;gap:1rem;padding:.55rem .4rem;border-bottom:1px solid #ffffff10;min-width:max-content;align-items:center}
+.board{display:grid}
+.brow.h{color:#8aa3c7;font:700 .7rem Outfit;letter-spacing:.2em}
+.flap{display:inline-flex;gap:2px}
+.flap b{display:inline-grid;place-items:center;width:1.05em;height:1.45em;background:#111b2c;color:#ffd35c;font:700 clamp(.7rem,1.15vw,1rem) "JetBrains Mono";border-radius:3px;position:relative;overflow:hidden}
+.flap b::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#000a}
+.status-board{color:#4cd964}.status-board.boarding{color:var(--orange)}
+.hint{color:#8aa3c7;text-align:center;font-size:.9rem}
+/* boarding pass */
+.pass-sec{display:grid;justify-items:center;gap:2rem}
+.pass{width:min(980px,100%);display:grid;grid-template-columns:minmax(0,1fr) 15rem;background:var(--paper);color:var(--ink);border-radius:18px;box-shadow:0 40px 80px #0009;position:relative;transform-style:preserve-3d;
+  -webkit-mask:radial-gradient(circle at calc(100% - 15rem) 0,#0000 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 15rem) 100%,#0000 14px,#000 15px) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at calc(100% - 15rem) 0,#0000 14px,#000 15px) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 15rem) 100%,#0000 14px,#000 15px) bottom/100% 51% no-repeat}
+.pass .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--navy2);color:#fff;padding:1rem 1.6rem;border-radius:18px 18px 0 0}
+.pass .top b{font:900 1.2rem Outfit;letter-spacing:.1em}
+.pass .top span{font:700 .75rem Outfit;letter-spacing:.3em}
+.pass .main{padding:1.6rem 1.8rem 2rem;display:grid;gap:1.4rem}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+.route .code{font:900 clamp(2.8rem,6vw,4.6rem)/1 Outfit;letter-spacing:-.02em}
+.route .city{font-size:.9rem;color:#5b6b85}
+.route .r{text-align:right}
+.route .plane{font-size:2rem;color:var(--orange);position:relative;width:min(16rem,28vw);height:2rem}
+.route .plane::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed #c4ccd8}
+.route .plane span{position:absolute;left:0;top:50%;translate:0 -55%;background:var(--paper);padding:0 .3rem}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem 1.4rem}
+.grid4 div b{display:block;font:700 1.05rem "JetBrains Mono";color:var(--ink);margin-top:.15rem}
+.grid4 .label{color:#5b6b85;opacity:1}
+.pax b{font:400 2rem "Great Vibes" !important}
+.stub{border-left:2px dashed #c4ccd8;padding:1.6rem 1.4rem;display:grid;gap:1rem;align-content:space-between}
+.stub .label{color:#5b6b85;opacity:1}
+.stub b{display:block;font:700 1rem "JetBrains Mono"}
+.barcode{height:4.2rem;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 4px,var(--ink) 4px 5px,#0000 5px 8px,var(--ink) 8px 11px,#0000 11px 12px,var(--ink) 12px 13px,#0000 13px 16px)}
+.stamp{position:absolute;right:18rem;top:6rem;border:4px solid #1e9e5a;color:#1e9e5a;font:900 1.6rem/1 Outfit;letter-spacing:.12em;padding:.5rem 1rem;border-radius:8px;rotate:-14deg;opacity:0;pointer-events:none;text-align:center}
+.stamp small{display:block;font-size:.62rem;letter-spacing:.2em}
+/* itinerary */
+.itin{position:relative}
+.itin svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.legs{display:grid;gap:9vh;position:relative}
+.leg{width:min(30rem,90%);background:var(--navy2);border:1px solid #ffffff1a;border-radius:16px;overflow:hidden;box-shadow:0 20px 40px #0006}
+.leg:nth-child(even){justify-self:end}
+.leg img{width:100%;height:12rem;object-fit:cover}
+.leg .in{padding:1.2rem 1.4rem 1.4rem}
+.leg .fl{display:flex;justify-content:space-between;color:var(--sky);font:700 .8rem "JetBrains Mono"}
+.leg h3{font:900 2rem/1 Outfit;margin:.4rem 0 .2rem}
+.leg h3 small{font:500 1rem Outfit;color:var(--orange);margin-left:.4rem}
+.leg p{color:#c9d6ea;font-size:.95rem}
+.leg dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;margin-top:.8rem;font-size:.9rem}
+.leg dt{color:#8aa3c7;font:700 .68rem Outfit;letter-spacing:.2em;padding-top:.2rem}
+.leg a.live{display:inline-block;margin-top:.8rem;color:#ff6b6b;font-weight:700;text-decoration:none}
+.jet{position:absolute;left:0;top:0;opacity:0;font-size:2.2rem;z-index:3;pointer-events:none;filter:drop-shadow(0 4px 6px #0008)}
+/* magazine + baggage */
+.mag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.2rem}
+.mag article{background:#fff;color:var(--ink);border-radius:14px;padding:1.4rem;box-shadow:0 12px 30px #0005}
+.mag .ic{font-size:2rem}
+.mag h3{font:900 1.3rem Outfit;margin:.6rem 0 .3rem}
+.mag p{font-size:.95rem;color:#3d4b63}
+.tags{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center}
+.tag{width:12rem;background:#ffd35c;color:var(--ink);border-radius:10px 10px 14px 14px;padding:2.4rem 1rem 1.2rem;position:relative;text-align:center;transform-origin:50% 0;box-shadow:0 10px 20px #0005}
+.tag::before{content:"";position:absolute;top:.8rem;left:50%;translate:-50% 0;width:1rem;height:1rem;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px #e2b23f}
+.tag::after{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:2.4rem;background:#c9a24a;translate:-1px 0}
+.tag b{display:block;font:900 1.4rem Outfit}
+.tag span{font:700 .8rem "JetBrains Mono"}
+.tag p{font-size:.9rem;margin-top:.4rem}
+/* check-in */
+.checkin{max-width:40rem;margin:auto;background:var(--navy2);border-radius:18px;padding:2rem;display:grid;gap:1rem;border:1px solid #ffffff22}
+.checkin label{display:grid;gap:.35rem}
+.checkin input{background:#0b1f3a;border:1px solid #2c4a77;border-radius:10px;color:#fff;font:500 1.1rem Outfit;padding:.8rem 1rem;outline:none}
+.checkin input:focus{border-color:var(--orange)}
+.checkin .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{flex:1;font:700 .9rem Outfit;letter-spacing:.12em;text-transform:uppercase;padding:1rem 1.2rem;border-radius:10px;border:0;cursor:pointer;background:var(--orange);color:#fff;text-decoration:none;text-align:center}
+.btn.ghost{background:#ffffff14;color:#fff}
+.rsvp-note{min-height:1.5em;color:#ffd35c}
+footer{padding:10vh 6vw;text-align:center;color:#8aa3c7}
+footer b{display:block;font:400 clamp(2.4rem,6vw,4rem) "Great Vibes";color:#fff}
+@media (max-width:760px){
+  .pass{grid-template-columns:1fr;-webkit-mask:none;mask:none}
+  .stub{border-left:0;border-top:2px dashed #c4ccd8}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stamp{right:1.5rem;top:9rem}
+  .leg:nth-child(even){justify-self:start}
+}
+</style>
+</head>
+<body>
+<section class="board-sec">
+  <div class="board-head"><div><p class="label">Rajiv Gandhi International · Departures to forever</p><h1>Now boarding <i>to</i> ${''}</h1></div><div class="clock" id="clock">--:--</div></div>
+  <div class="board" id="board"></div>
+  <p class="hint">Scroll down for your boarding pass ↓</p>
+</section>
+
+<section class="pass-sec">
+  <p class="label">Your boarding pass</p>
+  <div class="pass" id="pass"></div>
+</section>
+
+<section class="itin" id="itin">
+  <p class="label">Itinerary</p><h2>Your <span>flight plan</span></h2>
+  <div class="legs" id="legs"></div>
+</section>
+
+<section>
+  <p class="label">In-flight magazine</p><h2>Welcome to <span id="cityName"></span></h2>
+  <div class="mag" id="mag"></div>
+</section>
+
+<section>
+  <p class="label">Baggage allowance</p><h2>What to <span>pack</span></h2>
+  <div class="tags" id="tags"></div>
+</section>
+
+<section id="checkin">
+  <p class="label" style="text-align:center">Online check-in</p><h2 style="text-align:center">Check in <span>now</span></h2>
+  <form class="checkin">
+    <label><span class="label">Passenger name</span><input name="guest" autocomplete="name" required></label>
+    <label><span class="label">Passengers</span><input name="count" type="number" min="1" max="10" value="1"></label>
+    <div class="row"><button class="btn" value="yes">Check in ✈</button><button class="btn ghost" value="no">Can't fly</button></div>
+    <p class="rsvp-note" aria-live="polite"></p>
+  </form>
+</section>
+<footer><b id="tag"></b>Cabin crew: the families of both sides · Please fasten your seatbelts for a lifetime</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, E = C.events;
+const FLIGHT = "AA" + new Date(C.date).getFullYear();
+const ini = (G[0] + B[0]).toUpperCase();
+document.querySelector(".board-head h1").innerHTML = `Now boarding <i>${esc(G)} &amp; ${esc(B)}</i>`;
+document.getElementById("cityName").textContent = C.city;
+document.getElementById("tag").textContent = C.hashtag;
+
+// ---- departures board ----
+const pad = (s, n) => String(s).toUpperCase().slice(0, n).padEnd(n, " ");
+const flapHTML = (s, n) => `<span class="flap" data-t="${esc(pad(s, n))}">${[...pad(s, n)].map(() => "<b> </b>").join("")}</span>`;
+const short = s => s.replace(/,.*$/, "");
+const rows = E.map((e, i) => ({ fl: `${ini}${100 + i * 11}`, time: e.time.slice(0, 8), dest: e.name, gate: short(e.place), st: e.live ? "BOARDING" : "ON TIME" }));
+document.getElementById("board").innerHTML =
+  `<div class="brow h"><span>FLIGHT</span><span>TIME</span><span>DESTINATION</span><span>GATE</span><span>STATUS</span></div>` +
+  rows.map(r => `<div class="brow">${flapHTML(r.fl, 6)}${flapHTML(r.time, 8)}${flapHTML(r.dest, 12)}${flapHTML(r.gate, 13)}<span class="status-board ${r.st === "BOARDING" ? "boarding" : ""}">${flapHTML(r.st, 8)}</span></div>`).join("");
+const CHARS = " ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:·&'";
+function flip(el, delay) {
+  const target = el.dataset.t;
+  [...el.children].forEach((b, i) => {
+    const to = target[i]; let n = 0, max = 6 + Math.floor(Math.random() * 10);
+    setTimeout(function step() {
+      b.textContent = n++ >= max ? to : CHARS[Math.floor(Math.random() * CHARS.length)];
+      if (n <= max) setTimeout(step, reduced ? 0 : 45);
+    }, reduced ? 0 : delay + i * 25);
+  });
+}
+document.querySelectorAll("#board .flap").forEach((f, i) => flip(f, 300 + i * 90));
+const clock = document.getElementById("clock");
+setInterval(() => clock.textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false, timeZone: "Asia/Kolkata" }) + " IST", 1000);
+
+// ---- boarding pass ----
+document.getElementById("pass").innerHTML = `
+  <div class="top"><b>✈ SHAADI AIR</b><span>BOARDING PASS · ${esc(FLIGHT)}</span></div>
+  <div class="main">
+    <div class="route"><div><span class="label">From</span><div class="code">YOU</div><div class="city">Wherever you are</div></div>
+      <div class="plane"><span>✈</span></div>
+      <div class="r"><span class="label">To</span><div class="code">HYD</div><div class="city">${esc(C.city)}</div></div></div>
+    <div class="grid4">
+      <div class="pax" style="grid-column:span 2"><span class="label">Passenger</span><b>${esc(GUEST || "Our dearest guest")}</b></div>
+      <div><span class="label">Flight</span><b>${esc(FLIGHT)}</b></div>
+      <div><span class="label">Class</span><b>FAMILY</b></div>
+      <div><span class="label">Date</span><b>${esc(DATE_DOTS)}</b></div>
+      <div><span class="label">Boarding</span><b>${esc(fmt({ hour: "2-digit", minute: "2-digit", hour12: false }))}</b></div>
+      <div><span class="label">Gate</span><b>${esc(C.venue.name.toUpperCase())}</b></div>
+      <div><span class="label">Seat</span><b>FRONT ROW</b></div>
+    </div>
+    <p style="font-size:.9rem;color:#5b6b85">Operated by ${esc(C.groomParents)} &amp; ${esc(C.brideParents)} · Non-stop to happily ever after</p>
+  </div>
+  <div class="stub"><div><span class="label">Passenger</span><b>${esc((GUEST || "Guest").toUpperCase())}</b></div><div><span class="label">Flight · Seat</span><b>${esc(FLIGHT)} · 1A</b></div><div><span class="label">Gate</span><b>${esc(C.venue.name.toUpperCase())}</b></div><div class="barcode"></div></div>
+  <div class="stamp" id="stamp">CHECKED IN<small>${esc(DATE_DOTS)}</small></div>`;
+
+// ---- itinerary ----
+document.getElementById("legs").innerHTML = E.map((e, i) => `
+  <article class="leg"><img src="${A(e.img)}" alt="" loading="lazy"><div class="in">
+    <div class="fl"><span>LEG ${i + 1} · ${ini}${100 + i * 11}</span><span>${esc(e.date)}</span></div>
+    <h3>${esc(e.name)}<small>${esc(e.local)}</small></h3><p>${esc(e.desc)}</p>
+    <dl><dt>DEPARTS</dt><dd>${esc(e.time)}</dd><dt>GATE</dt><dd>${esc(e.place)}</dd></dl>
+    ${e.live ? `<a class="live" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">🔴 ${C.livestream ? "Watch the live stream" : "Live stream link soon"}</a>` : ""}
+  </div></article>`).join("");
+document.getElementById("mag").innerHTML = C.travel.map(t => `<article><span class="ic">${esc(t.icon)}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></article>`).join("") +
+  `<article><span class="ic">📍</span><h3>${esc(C.venue.name)}</h3><p>${esc(C.venue.address)}</p><p style="margin-top:.6rem"><a href="${esc(C.venue.map)}" target="_blank" rel="noopener" style="color:#ff7a1a;font-weight:700">Open in Maps →</a></p></article>`;
+document.getElementById("tags").innerHTML = E.map((e, i) => `<div class="tag"><span>${ini}${100 + i * 11}</span><b>${esc(e.name)}</b><p>${esc(e.dress)}</p></div>`).join("");
+
+const form = document.querySelector(".checkin");
+wireRSVP(form);
+form.addEventListener("submit", e => {
+  if (!form.elements.guest.value.trim() || (e.submitter?.value === "no")) return;
+  document.querySelector(".pax b").textContent = form.elements.guest.value.trim();
+  document.querySelector(".stub b").textContent = form.elements.guest.value.trim().toUpperCase();
+  document.querySelector(".pass").scrollIntoView({ behavior: "smooth", block: "center" });
+  gsap.fromTo("#stamp", { scale: 3, opacity: 0 }, { scale: 1, opacity: .9, duration: .5, ease: "back.out(2)", delay: .9 });
+});
+
+if (!reduced) {
+  gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+  // pass tilts with the pointer
+  const pass = document.querySelector(".pass");
+  const rx = gsap.quickTo(pass, "rotationX", { duration: .6 }), ry = gsap.quickTo(pass, "rotationY", { duration: .6 });
+  pass.parentNode.style.perspective = "1400px";
+  addEventListener("pointermove", e => { ry((e.clientX / innerWidth - .5) * 10); rx(-(e.clientY / innerHeight - .5) * 8); });
+  gsap.from(pass, { y: 120, rotationX: 40, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: pass, start: "top 85%" } });
+  gsap.fromTo(".route .plane span", { left: "0%" }, { left: "calc(100% - 2rem)", ease: "none", scrollTrigger: { trigger: pass, start: "top 80%", end: "bottom 30%", scrub: true } });
+
+  // a jet flies the itinerary along a winding dotted path that draws as you scroll
+  const itin = document.getElementById("itin"), legs = [...document.querySelectorAll(".leg")];
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg"), path = document.createElementNS(svgNS, "path");
+  path.setAttribute("fill", "none"); path.setAttribute("stroke", "#7cc4ff"); path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-dasharray", "6 8");
+  svg.append(path); itin.prepend(svg);
+  const jet = document.createElement("div"); jet.className = "jet"; jet.textContent = "✈"; itin.append(jet);
+  function buildPath() {
+    const r0 = itin.getBoundingClientRect();
+    const pts = legs.map((l, i) => { const r = l.getBoundingClientRect(); return [i % 2 ? r.left - r0.left - 30 : r.right - r0.left + 30, r.top - r0.top + r.height / 2]; });
+    let d = `M ${r0.width / 2} 40`;
+    pts.forEach(([x, y]) => d += ` S ${x} ${y - 140} ${x} ${y}`);
+    path.setAttribute("d", d);
+  }
+  buildPath();
+  const len = () => path.getTotalLength();
+  const mp = gsap.timeline({ scrollTrigger: { trigger: itin, start: "top 60%", end: "bottom 70%", scrub: 1, invalidateOnRefresh: true, onRefresh: buildPath } })
+    .fromTo(path, { strokeDashoffset: 0, clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", ease: "none" }, 0)
+    .to(jet, { opacity: 1, duration: .03 }, 0)
+    .to(jet, { motionPath: { path, align: path, alignOrigin: [.5, .5], autoRotate: 45 }, ease: "none" }, 0);
+  legs.forEach((l, i) => gsap.from(l, { x: i % 2 ? 120 : -120, opacity: 0, rotation: i % 2 ? 4 : -4, duration: 1, ease: "power3.out", scrollTrigger: { trigger: l, start: "top 85%" } }));
+  ScrollTrigger.batch(".mag article", { start: "top 90%", once: true, onEnter: b => gsap.from(b, { y: 60, opacity: 0, stagger: .1, duration: .8 }) });
+  gsap.from(".tag", { rotation: () => gsap.utils.random(-25, 25), y: -80, opacity: 0, stagger: .12, duration: 1.4, ease: "elastic.out(1,.4)", scrollTrigger: { trigger: ".tags", start: "top 85%" } });
+}
+</script>
+</body>
+</html>

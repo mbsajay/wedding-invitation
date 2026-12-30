@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Chat · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--head:#0e5a5f;--me:#d7f8cf;--them:#fff;--bg:#ece5dc;--tick:#3ba4e0}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#1d2b2c;font:400 15px/1.4 "Noto Sans","Noto Sans Telugu",system-ui,sans-serif;color:#111;display:grid;place-items:center}
+.phone{width:min(430px,100vw);height:min(100dvh,900px);background:var(--bg);display:flex;flex-direction:column;overflow:hidden;border-radius:22px;box-shadow:0 30px 80px #000a;position:relative}
+@media (max-width:480px){.phone{border-radius:0;height:100dvh}}
+header{background:var(--head);color:#fff;display:flex;align-items:center;gap:10px;padding:12px 12px 10px;flex-shrink:0;z-index:2}
+header .back{font-size:22px;opacity:.9}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+header b{display:block;font-size:16px}
+header small{opacity:.8;font-size:12.5px}
+header .icons{margin-left:auto;display:flex;gap:18px;font-size:18px;opacity:.9}
+.feed{flex:1;overflow-y:auto;padding:12px 10px 18px;display:flex;flex-direction:column;gap:3px;scroll-behavior:smooth;
+  background-color:var(--bg);background-image:radial-gradient(#0000000d 1.2px,transparent 1.4px),radial-gradient(#0000000a 1px,transparent 1.2px);background-size:26px 26px,18px 18px;background-position:0 0,9px 13px}
+.day{align-self:center;background:#fff;color:#555;font-size:12px;padding:4px 10px;border-radius:8px;margin:6px 0 10px;box-shadow:0 1px 1px #0001}
+.enc{align-self:center;background:#fdf3c7;color:#6b5a1f;font-size:12px;text-align:center;padding:6px 12px;border-radius:8px;max-width:88%;margin-bottom:8px}
+.msg{max-width:82%;padding:6px 9px 18px;border-radius:9px;position:relative;box-shadow:0 1px 1px #0002;word-wrap:break-word;margin-top:4px}
+.msg.them{align-self:flex-start;background:var(--them);border-top-left-radius:2px}
+.msg.me{align-self:flex-end;background:var(--me);border-top-right-radius:2px}
+.msg.cont{margin-top:0;border-radius:9px}
+.msg .who{font-weight:600;font-size:13px;margin-bottom:2px}
+.msg .time{position:absolute;right:8px;bottom:3px;font-size:11px;color:#667}
+.msg.me .time::after{content:" ✓✓";color:var(--tick)}
+.msg img{display:block;width:100%;max-width:280px;border-radius:6px;margin:2px 0 4px}
+.msg.big{font-size:38px;line-height:1.1;background:none;box-shadow:none;padding:0 4px 14px}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;border-top-left-radius:2px;padding:10px 14px;display:flex;gap:4px;margin-top:4px;box-shadow:0 1px 1px #0002}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+/* rich cards */
+.cal{display:flex;gap:10px;align-items:center;min-width:230px}
+.cal .sq{width:62px;border-radius:8px;overflow:hidden;text-align:center;border:1px solid #ddd;flex-shrink:0}
+.cal .sq b{display:block;background:#e0384f;color:#fff;font-size:11px;letter-spacing:.1em;padding:2px}
+.cal .sq span{display:block;font:700 26px/1.3 "Noto Sans"}
+.cd{display:flex;gap:6px;margin-top:6px}
+.cd div{background:#f1f1f1;border-radius:6px;padding:3px 7px;text-align:center;font-size:11px;color:#555}
+.cd b{display:block;font-size:16px;color:#111}
+.loc{display:block;width:250px;text-decoration:none;color:inherit}
+.loc .mapimg{height:120px;border-radius:6px;background:
+  linear-gradient(90deg,#0000 47%,#fff 47% 50%,#0000 50%),linear-gradient(0deg,#0000 60%,#fff 60% 63%,#0000 63%),
+  linear-gradient(35deg,#0000 30%,#f7e3a1 30% 33%,#0000 33%),radial-gradient(circle at 30% 30%,#a9d6f5 0 16%,#0000 17%),#cfe8c4;position:relative}
+.loc .mapimg::after{content:"📍";position:absolute;left:50%;top:44%;translate:-50% -50%;font-size:30px}
+.loc b{display:block;margin-top:6px}.loc small{color:#557;display:block}
+.ev{width:260px}
+.ev img{height:130px;object-fit:cover}
+.ev b{font-size:16px}.ev .te{color:#0e5a5f;font-size:13px;margin-left:4px}
+.ev p{font-size:13px;color:#444;margin-top:2px}
+.ev .live{display:inline-block;margin-top:5px;color:#d32f2f;font-weight:600;font-size:12px;text-decoration:none}
+.poll{width:260px}
+.poll b{display:block;margin-bottom:6px}
+.poll button{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:6px 0;font:inherit;cursor:pointer;text-align:left;position:relative}
+.poll button .c{width:18px;height:18px;border-radius:50%;border:2px solid #aaa;flex-shrink:0}
+.poll button.on .c{background:#0e5a5f;border-color:#0e5a5f}
+.poll .bar{position:absolute;left:26px;right:30px;bottom:0;height:4px;background:#e3e3e3;border-radius:2px;overflow:hidden}
+.poll .bar i{display:block;height:100%;width:0;background:#25a36a;transition:width .6s}
+.poll .n{margin-left:auto;font-size:12px;color:#666}
+.voice{display:flex;align-items:center;gap:10px;width:240px}
+.voice button{width:36px;height:36px;border-radius:50%;border:0;background:#0e5a5f;color:#fff;font-size:14px;cursor:pointer;flex-shrink:0}
+.voice .wave{flex:1;height:26px;display:flex;align-items:center;gap:2px}
+.voice .wave i{flex:1;background:#9bb;border-radius:2px}
+.voice .wave i.p{background:#0e5a5f}
+.voice small{font-size:11px;color:#667}
+.list{padding-left:2px}
+.list p{margin:3px 0;font-size:14px}
+form.rsvp{display:grid;gap:7px;width:250px;margin-top:6px}
+form.rsvp input{border:1px solid #ccc;border-radius:8px;padding:8px 10px;font:inherit}
+form.rsvp .row{display:flex;gap:6px}
+form.rsvp button{flex:1;border:0;border-radius:8px;padding:9px;font:600 14px "Noto Sans";cursor:pointer}
+form.rsvp .yes{background:#25a36a;color:#fff}.form-no,form.rsvp .no{background:#eee}
+.rsvp-note{font-size:13px;color:#0e5a5f;min-height:1em}
+.script{font:400 40px/1.1 "Great Vibes",cursive;color:#0e5a5f}
+/* reply chips + input */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:8px 10px 0;min-height:0}
+.chips button{border:1px solid #0e5a5f;background:#fff;color:#0e5a5f;border-radius:18px;padding:8px 14px;font:600 14px "Noto Sans";cursor:pointer;animation:pop .3s ease-out both}
+.chips button:hover{background:#0e5a5f;color:#fff}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.bar-in{display:flex;align-items:center;gap:8px;padding:8px 8px 10px;flex-shrink:0}
+.bar-in .field{flex:1;background:#fff;border-radius:22px;padding:10px 14px;color:#8a8a8a;font-size:15px}
+.bar-in .mic{width:44px;height:44px;border-radius:50%;background:var(--head);color:#fff;display:grid;place-items:center;font-size:18px}
+.skip{position:absolute;right:12px;top:74px;z-index:3;font:600 12px "Noto Sans";background:#0006;color:#fff;border:0;border-radius:14px;padding:6px 10px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header><span class="back">←</span><img id="gavatar" alt=""><div><b id="gname"></b><small id="gsub"></small></div><div class="icons"><span>📹</span><span>📞</span><span>⋮</span></div></header>
+  <div class="feed" id="feed"><div class="day">Today</div><div class="enc">🔒 Messages are full of love. Nobody outside this invite can read them.</div></div>
+  <div class="chips" id="chips"></div>
+  <div class="bar-in"><div class="field" id="field">Message</div><div class="mic">🎤</div></div>
+  <button class="skip" id="skip">Skip ⏭</button>
+</div>
+
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride;
+const COLORS = { [G]: "#1f7aa8", [B]: "#c2185b", [`${G}'s Amma`]: "#8e44ad", [`${B}'s Nanna`]: "#d35400" };
+const members = [G, B, `${G}'s Amma`, `${B}'s Nanna`, "You"];
+document.getElementById("gname").textContent = `${G} ❤ ${B} Wedding 🎉`;
+document.getElementById("gavatar").src = A(C.heroArch);
+const sub = document.getElementById("gsub");
+const setSub = t => sub.textContent = t || members.join(", ");
+setSub();
+
+const feed = document.getElementById("feed"), chipsEl = document.getElementById("chips"), field = document.getElementById("field");
+let fast = reduced, last = null;
+document.getElementById("skip").onclick = () => { fast = true; document.getElementById("skip").remove(); chipsEl.querySelector("button")?.click(); };
+const sleep = ms => new Promise(r => setTimeout(r, fast ? 0 : ms));
+const now = () => new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+const bottom = () => feed.scrollTop = feed.scrollHeight;
+
+function bubble(from, html, cls = "") {
+  const me = from === "You";
+  const d = document.createElement("div");
+  d.className = `msg ${me ? "me" : "them"} ${cls}` + (last === from ? " cont" : "");
+  d.innerHTML = (!me && last !== from ? `<div class="who" style="color:${COLORS[from] || "#333"}">${esc(from)}</div>` : "") + html + `<span class="time">${now()}</span>`;
+  feed.append(d); last = from;
+  d.animate([{ transform: "translateY(12px) scale(.96)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: fast ? 1 : 260, easing: "ease-out" });
+  bottom();
+  return d;
+}
+async function say(from, html, cls) {
+  const plain = html.replace(/<[^>]+>/g, "");
+  setSub(`${from} is typing…`);
+  const t = document.createElement("div"); t.className = "typing"; t.innerHTML = "<i></i><i></i><i></i>";
+  feed.append(t); bottom();
+  await sleep(Math.min(500 + plain.length * 22, 1900));
+  t.remove(); setSub();
+  const b = bubble(from, html, cls);
+  await sleep(350);
+  return b;
+}
+function ask(options) {               // reply chips; resolves with the chosen text
+  field.textContent = "Tap a reply ↑";
+  return new Promise(res => {
+    chipsEl.innerHTML = "";
+    options.forEach(o => {
+      const b = document.createElement("button"); b.textContent = o;
+      b.onclick = () => { chipsEl.innerHTML = ""; field.textContent = "Message"; bubble("You", esc(o)); res(o); };
+      chipsEl.append(b);
+    });
+    bottom();
+    if (fast) setTimeout(() => chipsEl.querySelector("button")?.click(), 0);
+  });
+}
+
+// a short voice note: a little melody in the Mohanam scale
+function voiceNote(btn, wave) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const notes = [0, 2, 4, 7, 9, 7, 4, 2, 0, 4, 7, 12], t0 = ctx.currentTime + .05;
+  notes.forEach((n, i) => {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = 261.6 * 2 ** (n / 12);
+    g.gain.setValueAtTime(0, t0 + i * .45); g.gain.linearRampToValueAtTime(.18, t0 + i * .45 + .03); g.gain.exponentialRampToValueAtTime(.001, t0 + i * .45 + .5);
+    o.connect(g).connect(ctx.destination); o.start(t0 + i * .45); o.stop(t0 + i * .45 + .55);
+  });
+  const bars = [...wave.children]; btn.textContent = "❚❚";
+  bars.forEach((b, i) => setTimeout(() => b.classList.add("p"), i * (notes.length * 450 / bars.length)));
+  setTimeout(() => { btn.textContent = "▶"; bars.forEach(b => b.classList.remove("p")); ctx.close(); }, notes.length * 450 + 300);
+}
+
+async function run() {
+  const W = new Date(C.date);
+  const mon = new Intl.DateTimeFormat("en-IN", { month: "short", timeZone: "Asia/Kolkata" }).format(W).toUpperCase();
+  const dd = new Intl.DateTimeFormat("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" }).format(W);
+
+  await sleep(600);
+  await say(`${G}'s Amma`, `Hello everyone 🙏${GUEST ? ` Especially <b>${esc(GUEST)}</b>!` : ""}`);
+  await say(`${G}'s Amma`, `Big news in the family!! 🥳🥳`);
+  await say(G, `Amma, let us tell them 😄`);
+  await say(B, `<img src="${A(C.heroArch)}" alt="">`);
+  await say(G, `We're getting married!! 💍`);
+  await say(B, "💃🕺", "big");
+  await ask(["Congratulations!! 🎉", "Finally!! 😍"]);
+  await say(`${B}'s Nanna`, `Thank you 😊 Save the date 👇`);
+  const cal = await say(`${B}'s Nanna`, `<div class="cal"><div class="sq"><b>${esc(mon)}</b><span>${esc(dd)}</span></div><div><b>${esc(DATE_LONG)}</b><br><small>Muhurtham ${esc(fmt({ hour: "numeric", minute: "2-digit" }))} · ${esc(C.city)}</small><div class="cd"></div></div></div>`);
+  const cd = cal.querySelector(".cd");
+  const tick = () => { const t = countdown(); cd.innerHTML = [["d", "days"], ["h", "hrs"], ["m", "min"], ["s", "sec"]].map(([k, l]) => `<div><b>${t[k]}</b>${l}</div>`).join(""); };
+  tick(); setInterval(tick, 1000);
+  await ask(["Where is it? 📍"]);
+  await say(G, `<a class="loc" href="${esc(C.venue.map)}" target="_blank" rel="noopener"><div class="mapimg"></div><b>${esc(C.venue.name)}</b><small>${esc(C.venue.address)}</small><small style="color:#1f7aa8">Tap to open in Maps</small></a>`);
+  await say(G, `And it's not one day... it's a whole week of functions 😎`);
+  for (const [i, e] of C.events.entries()) {
+    const from = [B, `${B}'s Nanna`, G, `${G}'s Amma`, B][i % 5];
+    await say(from, `<div class="ev"><img src="${A(e.img)}" alt=""><b>${esc(e.name)}</b><span class="te">${esc(e.local)}</span><p>🗓 ${esc(e.date)} · ${esc(e.time)}<br>📍 ${esc(e.place)}<br>👗 ${esc(e.dress)}</p>${e.live ? `<a class="live" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">🔴 ${C.livestream ? "Watch live" : "Live stream link soon"}</a>` : ""}</div>`);
+  }
+  const poll = await say(B, `<div class="poll"><b>📊 Which one are you most excited for?</b>${C.events.map((e, i) => `<button data-i="${i}"><span class="c"></span>${esc(e.name)}<span class="n"></span><span class="bar"><i></i></span></button>`).join("")}</div>`);
+  const votes = C.events.map(() => 1 + Math.floor(Math.random() * 4));   // seed counts from family members
+  poll.querySelectorAll("button").forEach(b => b.onclick = () => {
+    if (poll.dataset.done) return; poll.dataset.done = 1;
+    votes[b.dataset.i]++; b.classList.add("on");
+    const max = Math.max(...votes);
+    poll.querySelectorAll("button").forEach((x, i) => { x.querySelector(".n").textContent = votes[i]; x.querySelector(".bar i").style.width = votes[i] / max * 100 + "%"; });
+  });
+  await ask(["How did you two meet? 👀"]);
+  for (const s of C.story) await say(B, `<img src="${A(s.img)}" alt=""><b>${esc(s.year)} · ${esc(s.title)}</b><br>${esc(s.text)}`);
+  const vn = await say(G, `<div class="voice"><button aria-label="Play voice note">▶</button><div class="wave">${Array.from({ length: 28 }, () => `<i style="height:${30 + Math.random() * 70}%"></i>`).join("")}</div><small>0:06</small></div>`);
+  vn.querySelector("button").onclick = e => voiceNote(e.currentTarget, vn.querySelector(".wave"));
+  await say(G, `☝️ that's our wedding song, play it 🎶`);
+  await ask(["Any tips for travelling? ✈️", "Skip, I'm local 😎"]).then(async a => {
+    if (a.startsWith("Skip")) return say(`${B}'s Nanna`, `Perfect, see you at every function then 😄`);
+    await say(`${B}'s Nanna`, `<div class="list">${C.travel.map(t => `<p>${esc(t.icon)} <b>${esc(t.title)}:</b> ${esc(t.text)}</p>`).join("")}</div>`);
+  });
+  await say(`${G}'s Amma`, `Please reply so we can plan the food 🙏😄`);
+  const r = await say(`${G}'s Amma`, `<b>Will you come?</b><form class="rsvp"><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">Yes, coming! 🎉</button><button class="no" value="no">Can't make it 😢</button></div><p class="rsvp-note" aria-live="polite"></p></form><small style="color:#667">Reply by ${esc(C.rsvp.by)}</small>`);
+  const form = r.querySelector("form");
+  wireRSVP(form);
+  await new Promise(res => form.addEventListener("submit", () => setTimeout(res, 300)));
+  await say(G, `Yayyy 🥳 see you in ${esc(C.city)}!`);
+  await say(B, `<span class="script">${esc(C.hashtag)}</span>`);
+  document.getElementById("skip")?.remove();
+}
+run();
+</script>
+</body>
+</html>

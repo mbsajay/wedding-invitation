@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cartoon · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:500 1.05rem/1.45 "Baloo 2",sans-serif;color:#2b2118;overflow-x:hidden;background:#fff7e6}
+.scene{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:3vw;padding:6vh 6vw;position:relative;overflow:hidden}
+.scene:nth-child(even){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.scene:nth-child(even) .bubble{order:2}
+.bubble{background:#fff;border:4px solid #2b2118;border-radius:28px;padding:1.6rem 1.8rem;box-shadow:8px 8px 0 #2b2118;position:relative;max-width:30rem;justify-self:center}
+.bubble::after{content:"";position:absolute;right:-26px;top:45%;border:14px solid transparent;border-left:22px solid #2b2118}
+.scene:nth-child(even) .bubble::after{right:auto;left:-26px;border-left-color:transparent;border-right:22px solid #2b2118}
+.bubble .k{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;color:#e85d04}
+.bubble h2{font:800 clamp(2.4rem,5vw,3.6rem)/1 "Baloo 2"}
+.bubble h2 small{font:600 1.1rem "Noto Sans Telugu";color:#e85d04;margin-left:.4rem}
+.bubble dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .9rem;margin-top:.7rem}
+.bubble dt{font-weight:800}
+.bubble a{color:#e85d04;font-weight:800}
+.stage svg{width:100%;height:auto;max-height:80vh;overflow:visible;display:block}
+.intro{text-align:center}
+.intro .stage svg{max-height:56vh}
+.intro h1{font:800 clamp(3rem,9vw,6.5rem)/.9 "Baloo 2";color:#e85d04;text-shadow:5px 5px 0 #2b2118;-webkit-text-stroke:2px #2b2118}
+.intro .sub{font-size:1.2rem;margin-top:.4rem}
+.scroll{position:absolute;left:50%;bottom:3vh;translate:-50% 0;font-weight:800;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{translate:-50% 8px}}
+form{display:grid;gap:.7rem;margin-top:.8rem}
+form input{font:500 1.1rem "Baloo 2";padding:.6rem .9rem;border:3px solid #2b2118;border-radius:14px}
+form .row{display:flex;gap:.6rem}
+form button{flex:1;font:800 1.05rem "Baloo 2";padding:.7rem;border:3px solid #2b2118;border-radius:14px;cursor:pointer;background:#fff;box-shadow:4px 4px 0 #2b2118}
+form button.yes{background:#ffd60a}
+form button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #2b2118}
+.rsvp-note{min-height:1.4em;font-weight:800;color:#e85d04}
+@media (max-width:760px){
+  .scene,.scene:nth-child(even){grid-template-columns:1fr;padding:5vh 5vw}
+  .scene .bubble,.scene:nth-child(even) .bubble{order:2}
+  .bubble::after{display:none}
+  .stage svg{max-height:46vh}
+}
+</style>
+</head>
+<body>
+<main id="main"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride;
+const O = 'stroke="#2b2118" stroke-width="3.5" stroke-linejoin="round"';
+
+/* ---- the two characters, drawn with simple shapes. Feet at (0,0); arms and eyes are separate groups so they can move ---- */
+const face = `<g class="eyes"><ellipse cx="-14" cy="-4" rx="5" ry="7" fill="#2b2118"/><ellipse cx="14" cy="-4" rx="5" ry="7" fill="#2b2118"/><circle cx="-12" cy="-7" r="1.8" fill="#fff"/><circle cx="16" cy="-7" r="1.8" fill="#fff"/></g>
+  <circle cx="-24" cy="10" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="24" cy="10" r="6" fill="#ff8fa3" opacity=".7"/><path d="M-9 12 Q0 22 9 12" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/>`;
+const arm = (side, col) => `<g class="arm ${side}"><path d="M0 0 L${side === "l" ? -16 : 16} 46" stroke="${col}" stroke-width="16" stroke-linecap="round"/><path d="M0 0 L${side === "l" ? -16 : 16} 46" fill="none" stroke="#2b2118" stroke-width="22" stroke-linecap="round" opacity=".0"/><circle class="hand" cx="${side === "l" ? -16 : 16}" cy="50" r="9" fill="#e0a07a" ${O}/></g>`;
+function groom(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="who groom"><g class="body">
+    <rect x="-16" y="-62" width="12" height="60" rx="5" fill="#fff" ${O}/><rect x="4" y="-62" width="12" height="60" rx="5" fill="#fff" ${O}/>
+    <ellipse cx="-11" cy="0" rx="12" ry="6" fill="#7f4f24" ${O}/><ellipse cx="11" cy="0" rx="12" ry="6" fill="#7f4f24" ${O}/>
+    <path d="M-30 -132 H30 L38 -50 H-38 Z" fill="#f6e3b4" ${O}/><path d="M0 -132 V-50" stroke="#c9a227" stroke-width="3"/>
+    ${[-120, -104, -88, -72].map(cy => `<circle cx="0" cy="${cy}" r="3" fill="#c9a227"/>`).join("")}
+    <g transform="translate(-28 -124)">${arm("l", "#f6e3b4")}</g><g transform="translate(28 -124)">${arm("r", "#f6e3b4")}</g>
+    <g class="garland" opacity="0"><path d="M-26 -132 Q0 -84 26 -132" fill="none" stroke="#f77f00" stroke-width="9" stroke-dasharray="1 9" stroke-linecap="round"/></g>
+    <g class="head" transform="translate(0 -172)"><circle r="42" fill="#e0a07a" ${O}/>
+      <path d="M-44 -8 Q-46 -50 0 -52 Q46 -50 44 -8 Q30 -30 0 -28 Q-30 -30 -44 -8Z" fill="#c1121f" ${O}/><path d="M-40 -22 Q0 -40 40 -22" fill="none" stroke="#ffd60a" stroke-width="4"/><circle cx="26" cy="-40" r="7" fill="#ffd60a" ${O}/>
+      ${face}<g class="splash" opacity="0"><circle cx="-20" cy="18" r="7" fill="#ffd000"/><circle cx="18" cy="-18" r="6" fill="#ffd000"/><circle cx="6" cy="26" r="5" fill="#ffd000"/></g></g>
+  </g></g></g>`;
+}
+function bride(x, y, s = 1) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="who bride"><g class="body">
+    <path d="M-26 -96 H26 L50 0 H-50 Z" fill="#d00000" ${O}/><path d="M-46 -14 H46" stroke="#ffd60a" stroke-width="7"/>
+    <path d="M-26 -132 H26 L28 -92 H-28 Z" fill="#ffb703" ${O}/>
+    <path d="M24 -132 Q40 -80 -40 -20" fill="none" stroke="#ffd60a" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+    <g transform="translate(-24 -124)">${arm("l", "#ffb703")}</g><g transform="translate(24 -124)">${arm("r", "#ffb703")}</g>
+    <g class="garland" opacity="0"><path d="M-24 -132 Q0 -84 24 -132" fill="none" stroke="#f77f00" stroke-width="9" stroke-dasharray="1 9" stroke-linecap="round"/></g>
+    <g class="head" transform="translate(0 -172)"><circle cx="0" cy="-30" r="22" fill="#2b2118"/>${[-14, 0, 14].map(cx => `<circle cx="${cx}" cy="-48" r="5" fill="#fff" ${O.replace("3.5", "2")}/>`).join("")}
+      <circle r="42" fill="#e0a07a" ${O}/><path d="M-43 0 Q-44 -46 0 -46 Q44 -46 43 0 Q36 -24 0 -26 Q-36 -24 -43 0Z" fill="#2b2118"/>
+      <circle cy="-17" r="3.6" fill="#d00000"/><circle cx="-41" cy="14" r="5" fill="#ffd60a" ${O.replace("3.5", "2")}/><circle cx="41" cy="14" r="5" fill="#ffd60a" ${O.replace("3.5", "2")}/>${face}</g>
+  </g></g></g>`;
+}
+
+/* ---- props + background colour picked from the event name ---- */
+const kind = n => (n = n.toLowerCase(), ["haldi", "mehendi", "sangeet", "wedding", "reception"].find(k => n.includes(k)) || "party");
+const bg = { haldi: "#ffe066", mehendi: "#c7f0a4", sangeet: "#5a189a", wedding: "#ffc2d1", reception: "#a2d2ff", party: "#ffd6a5" };
+const prop = {
+  haldi: `<g class="prop"><ellipse cx="200" cy="276" rx="42" ry="12" fill="#ffd000" ${O}/><path d="M158 276 Q200 320 242 276" fill="#f6bd60" ${O}/></g>${Array.from({ length: 8 }, () => `<circle class="fly" cx="200" cy="270" r="6" fill="#ffd000"/>`).join("")}`,
+  mehendi: `<g class="prop" transform="translate(320 150) rotate(30)"><path d="M0 0 L14 60 L-14 60 Z" fill="#6f1d1b" ${O}/></g>${[0, 1, 2, 3, 4, 5].map(i => `<circle class="henna" cx="${262 + (i % 3) * 7}" cy="${172 + Math.floor(i / 3) * 7}" r="2.4" fill="#6f1d1b" opacity="0"/>`).join("")}`,
+  sangeet: `${["#ff006e", "#ffbe0b", "#3a86ff", "#8338ec"].map((c, i) => `<path class="beam" d="M${60 + i * 95} -20 L${30 + i * 95} 300 L${110 + i * 95} 300 Z" fill="${c}" opacity=".25"/>`).join("")}${["♪", "♫", "♪", "♫"].map((n, i) => `<text class="note" x="${80 + i * 80}" y="120" font-size="34" fill="#fff">${n}</text>`).join("")}`,
+  wedding: `<g class="prop"><rect x="40" y="10" width="14" height="290" fill="#f77f00" ${O}/><rect x="346" y="10" width="14" height="290" fill="#f77f00" ${O}/><path d="M30 18 Q200 -50 370 18" fill="none" stroke="#e85d04" stroke-width="14" ${O}/>${[90, 140, 200, 260, 310].map((x, i) => `<path d="M${x} ${i === 2 ? -8 : 0} v30" stroke="#f77f00" stroke-width="7" stroke-dasharray="1 7" stroke-linecap="round"/>`).join("")}</g>${Array.from({ length: 14 }, (_, i) => `<ellipse class="petal" cx="${40 + i * 24}" cy="-20" rx="5" ry="3" fill="${i % 2 ? "#ff4d6d" : "#ffb703"}"/>`).join("")}`,
+  reception: `<g class="prop" transform="translate(200 276)"><rect x="-30" y="-52" width="60" height="26" rx="4" fill="#fff" ${O}/><rect x="-40" y="-26" width="80" height="26" rx="4" fill="#ffc8dd" ${O}/><path d="M0 -52 v-14" stroke="#2b2118" stroke-width="3"/><path d="M0 -76 q6 6 0 10 q-6 -4 0 -10" fill="#ff9f1c"/></g>${Array.from({ length: 16 }, (_, i) => `<rect class="conf" x="${30 + i * 22}" y="-20" width="7" height="12" fill="${["#ff006e", "#ffbe0b", "#3a86ff", "#06d6a0"][i % 4]}"/>`).join("")}`,
+  party: `${Array.from({ length: 6 }, (_, i) => `<text class="heart" x="${80 + i * 50}" y="250" font-size="26" fill="#ff006e">♥</text>`).join("")}`,
+};
+const stage = inner => `<div class="stage"><svg viewBox="0 0 400 300" role="img" aria-label="Cartoon of ${esc(G)} and ${esc(B)}">${inner}</svg></div>`;
+const sceneCard = e => {
+  const k = kind(e.name);
+  return `<section class="scene" data-kind="${k}" style="background:${bg[k]}">
+    <div class="bubble"><p class="k">${esc(e.date)}</p><h2>${esc(e.name)}<small>${esc(e.local)}</small></h2><p>${esc(e.desc)}</p>
+    <dl><dt>When</dt><dd>${esc(e.time)}</dd><dt>Where</dt><dd>${esc(e.place)}</dd><dt>Wear</dt><dd>${esc(e.dress)}</dd>${e.live ? `<dt>Live</dt><dd><a href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "Watch the stream" : "Link soon"}</a></dd>` : ""}</dl></div>
+    ${stage((k === "sangeet" || k === "wedding" ? prop[k] : "") + groom(140, 290, .85) + bride(262, 290, .85) + (k !== "sangeet" && k !== "wedding" ? prop[k] : ""))}</section>`;
+};
+
+document.getElementById("main").innerHTML = `
+  <section class="scene intro" style="background:#fff7e6;grid-template-columns:1fr">
+    <div><p class="sub">${GUEST ? "Hey " + esc(GUEST) + "! " : ""}Breaking news from ${esc(C.city)}…</p><h1>${esc(G)} &amp; ${esc(B)}</h1><p class="sub">are getting married! · ${esc(DATE_LONG)}</p></div>
+    ${stage(groom(150, 290) + bride(250, 290) + `<text class="bigheart" x="200" y="70" text-anchor="middle" font-size="54" fill="#ff006e">♥</text>`)}
+    <p class="scroll">scroll for the fun ↓</p></section>
+  ${C.events.map(sceneCard).join("")}
+  <section class="scene" style="background:#fff7e6">
+    <div class="bubble"><p class="k">Reply by ${esc(C.rsvp.by)}</p><h2>You coming?</h2><p>${esc(C.venue.name)}, ${esc(C.venue.address)} · <a href="${esc(C.venue.map)}" target="_blank" rel="noopener">map</a></p>
+      <form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests">
+      <div class="row"><button class="yes" value="yes">Obviously! 🎉</button><button value="no">Sadly no</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>
+    ${stage(groom(140, 290, .85) + bride(262, 290, .85) + `<g class="sign"><rect x="140" y="40" width="122" height="54" rx="8" fill="#fff" ${O}/><text x="201" y="74" text-anchor="middle" font-size="22" font-weight="800" font-family="Baloo 2">See you?!</text></g>`)}</section>`;
+wireRSVP(document.querySelector("form"));
+
+if (!reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  const q = (s, sel) => s.querySelectorAll(sel);
+  // always-on life: breathing and blinking
+  gsap.utils.toArray(".who .body").forEach((b, i) => gsap.to(b, { y: -4, duration: 1.1 + i % 2 * .2, yoyo: true, repeat: -1, ease: "sine.inOut" }));
+  gsap.utils.toArray(".eyes").forEach(e => gsap.timeline({ repeat: -1, repeatDelay: 2 + Math.random() * 3 }).to(e, { scaleY: .1, transformOrigin: "50% 50%", duration: .08 }).to(e, { scaleY: 1, duration: .1 }));
+  gsap.set(".arm", { transformOrigin: "50% 0%" });
+
+  document.querySelectorAll(".scene").forEach(s => {
+    const k = s.dataset.kind, tl = gsap.timeline({ scrollTrigger: { trigger: s, start: "top 60%", toggleActions: "play none none reverse" } });
+    tl.from(q(s, ".bubble"), { scale: .6, rotation: -6, opacity: 0, duration: .5, ease: "back.out(2)" })
+      .from(q(s, ".who"), { y: 260, stagger: .12, duration: .6, ease: "back.out(1.6)" }, 0);
+    const actions = {
+      haldi: () => { q(s, ".fly").forEach((d, i) => tl.to(d, { motionPath: null, x: (i % 2 ? -1 : 1) * (40 + i * 6) - 60, y: -150 - i * 8, opacity: 0, duration: .9, ease: "power2.out" }, .5 + i * .08)); tl.to(q(s, ".groom .splash"), { opacity: 1, duration: .3 }, 1); tl.to(q(s, ".groom .arm.r"), { rotation: -150, duration: .3, yoyo: true, repeat: 3 }, 1); },
+      mehendi: () => { tl.to(q(s, ".bride .arm.r"), { rotation: -70, duration: .4 }, .5).to(q(s, ".henna"), { opacity: 1, stagger: .12 }, .8).to(q(s, ".prop"), { rotation: 50, yoyo: true, repeat: 5, duration: .2 }, .7); },
+      sangeet: () => tl.call(() => { if (s.dataset.on) return; s.dataset.on = 1; gsap.to(q(s, ".arm"), { rotation: i => i % 2 ? 160 : -160, duration: .35, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: .1 }); gsap.to(q(s, ".who"), { y: -18, duration: .35, yoyo: true, repeat: -1, ease: "power1.out", stagger: .17 }); gsap.to(q(s, ".beam"), { rotation: 20, svgOrigin: "200 -20", duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut", stagger: .2 }); gsap.to(q(s, ".note"), { y: -60, opacity: 0, duration: 1.8, repeat: -1, stagger: .4 }); }, null, .8),
+      wedding: () => { tl.fromTo(q(s, ".garland"), { opacity: 0, y: -80 }, { opacity: 1, y: 0, stagger: .3, duration: .6, ease: "bounce.out" }, .7); q(s, ".petal").forEach((p, i) => gsap.to(p, { y: 340, x: "random(-30,30)", rotation: 360, duration: "random(3,5)", repeat: -1, delay: i * .25, ease: "none" })); tl.to(q(s, ".groom .arm.r, .bride .arm.l"), { rotation: i => i ? 40 : -40, duration: .5 }, 1.2); },
+      reception: () => { q(s, ".conf").forEach((p, i) => gsap.to(p, { y: 340, x: "random(-40,40)", rotation: "random(-360,360)", duration: "random(2.5,4)", repeat: -1, delay: i * .15, ease: "none" })); tl.to(q(s, ".arm.r"), { rotation: -140, duration: .3, yoyo: true, repeat: 5 }, .6); },
+      party: () => { gsap.to(q(s, ".heart"), { y: -200, opacity: 0, duration: 2.4, repeat: -1, stagger: .4 }); },
+    };
+    if (actions[k]) actions[k]();
+  });
+  // intro: wave + heart
+  gsap.to(".intro .groom .arm.l, .intro .bride .arm.r", { rotation: i => i ? -150 : 150, duration: .35, yoyo: true, repeat: -1, repeatDelay: 1.2 });
+  gsap.to(".intro .bigheart", { scale: 1.25, transformOrigin: "50% 50%", duration: .5, yoyo: true, repeat: -1 });
+  gsap.from(".intro h1", { scale: 0, rotation: -10, duration: .8, ease: "back.out(2)", delay: .2 });
+  gsap.to(".sign", { rotation: 4, svgOrigin: "201 94", yoyo: true, repeat: -1, duration: .6, ease: "sine.inOut" });
+}
+</script>
+</body>
+</html>

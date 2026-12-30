@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Envelope · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a4632;--gold1:#7a5518;--gold2:#c99a3e;--wax:#8e1b2a;--paper:#fbf7ef;--cw:min(440px,84vw,50vh)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{font:400 1rem/1.5 "Cormorant Garamond",serif;color:var(--ink);
+  background:#e7dfd1 repeating-linear-gradient(0deg,#0000 0 2px,#00000008 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#00000006 2px 3px);
+  background-blend-mode:multiply}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#fff6 0,#0000 55%,#0003 100%);pointer-events:none}
+.stage{position:fixed;inset:0;perspective:1600px}
+/* envelope */
+.env{position:absolute;left:50%;top:50%;width:calc(var(--cw)*1.3);aspect-ratio:1.45;translate:-50% -50%;transform-style:preserve-3d;filter:drop-shadow(0 30px 40px #0004)}
+.env .back{position:absolute;inset:0;background:#d9c8a6;border-radius:6px;overflow:hidden}
+.env .back::after{content:"";position:absolute;inset:4% 4% 40%;
+  background:radial-gradient(circle at 50% 50%,#8e1b2a 0 18%,#0000 19%) 0 0/28px 28px,radial-gradient(circle at 50% 50%,#c9a24a 0 30%,#0000 31%) 14px 14px/28px 28px,#6d1420}
+.env .peek{position:absolute;left:8%;right:8%;top:10%;height:80%;background:var(--paper);border-radius:3px;display:grid;place-items:center;font:400 calc(var(--cw)*.09) "Pinyon Script";color:var(--gold1)}
+.env .front{position:absolute;inset:0;background:#efe3cb;border-radius:6px;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);box-shadow:inset 0 -20px 40px #0000000d}
+.env .front::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#0000 49.6%,#0000001a 50%,#0000 50.6%),linear-gradient(225deg,#0000 49.6%,#0000001a 50%,#0000 50.6%)}
+.env .to{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:400 calc(var(--cw)*.075) "Pinyon Script";color:var(--ink)}
+.env .flap{position:absolute;left:0;right:0;top:0;height:60%;transform-origin:50% 0;transform-style:preserve-3d;z-index:3}
+.env .flap i{position:absolute;inset:0;background:#e9dbbf;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden}
+.env .flap i.in{transform:rotateX(180deg);background:#6d1420}
+.seal{position:absolute;left:50%;top:60%;width:22%;aspect-ratio:1;translate:-50% -50%;z-index:4;cursor:pointer;border:0;background:none;padding:0}
+.seal span{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#c4384a,var(--wax) 55%,#5c0f1a);box-shadow:0 0 0 3px #7c1624,3px 2px 0 2px #7c1624,-2px 3px 0 3px #74131f,0 6px 12px #0006;
+  display:grid;place-items:center;color:#e8b9a0;font:700 calc(var(--cw)*.07) Cinzel;letter-spacing:-.05em;text-shadow:0 -1px 0 #0006,0 1px 0 #ffffff33}
+.seal span::after{content:"";position:absolute;inset:14%;border-radius:50%;border:2px solid #0000002e;box-shadow:inset 0 1px 0 #ffffff22}
+.seal .l{clip-path:polygon(0 0,52% 0,44% 40%,56% 62%,47% 100%,0 100%)}
+.seal .r{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,56% 62%,44% 40%)}
+.tap{position:absolute;left:50%;bottom:7vh;translate:-50% 0;font:500 .8rem Cinzel;letter-spacing:.35em;color:#7a6650;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+/* cards */
+.card{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:5/7;container-type:inline-size;background:var(--paper);border-radius:4px;cursor:pointer;
+  box-shadow:0 1px 1px #0002,0 18px 40px #0003;visibility:hidden;transform-style:preserve-3d;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.card .in{position:absolute;inset:0;padding:11% 10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2.6cqw;overflow:hidden}
+.card .in::before{content:"";position:absolute;inset:4.5%;border:1px solid #9c742866;pointer-events:none}
+.card .shine{position:absolute;inset:0;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;background:radial-gradient(circle at var(--sx,30%) var(--sy,20%),#fff9,#0000 45%);opacity:.9}
+.deboss{color:#6b5a45;text-shadow:0 1px 0 #ffffffc0,0 -1px 0 #00000022}
+.foil{background:linear-gradient(110deg,var(--gold1) 0%,var(--gold2) calc(var(--fx,40%) - 12%),#f3dc95 var(--fx,40%),var(--gold2) calc(var(--fx,40%) + 12%),var(--gold1) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #ffffff80) drop-shadow(0 -1px 0 #0000001f)}
+.cap{font:600 3cqw Cinzel;letter-spacing:.32em;text-transform:uppercase}
+.names{font:400 14cqw/1 "Pinyon Script"}
+.amp{font:400 7cqw "Pinyon Script"}
+.txt{font:400 4.6cqw/1.45 "Cormorant Garamond"}
+.it{font-style:italic}
+.orn{font-size:5cqw;color:var(--gold1)}
+.h{font:400 9.5cqw/1 "Pinyon Script"}
+.ev-list{display:grid;gap:2.4cqw;width:100%}
+.ev-list div{display:grid;grid-template-columns:1fr auto;align-items:baseline;border-bottom:1px dotted #9c742866;padding-bottom:1.4cqw;text-align:left}
+.ev-list b{font:400 6.4cqw "Pinyon Script";color:var(--gold1)}
+.ev-list span{font:600 2.8cqw Cinzel;letter-spacing:.12em;text-align:right}
+.ev-list small{grid-column:1/-1;font:italic 3.6cqw "Cormorant Garamond"}
+.story p{font:400 4cqw/1.4 "Cormorant Garamond";text-align:left}
+.story p b{font:600 2.8cqw Cinzel;letter-spacing:.2em;color:var(--gold1);display:block}
+.mapart{width:70cqw;height:34cqw;border:1px solid #9c742866;position:relative;background:
+  radial-gradient(ellipse 18% 22% at 48% 42%,#b9d3dc 0 99%,#0000 100%),
+  linear-gradient(170deg,#0000 58%,#b9d3dc 58% 61%,#0000 61%),
+  linear-gradient(90deg,#0000 30%,#d9c49b 30% 31%,#0000 31%),linear-gradient(0deg,#0000 70%,#d9c49b 70% 71%,#0000 71%),#f3ead8}
+.mapart::after{content:"♥";position:absolute;left:44%;top:22%;color:var(--wax);font-size:7cqw}
+.tips{font:400 3.5cqw/1.4 "Cormorant Garamond";text-align:left;display:grid;gap:1cqw}
+.card a{color:var(--wax)}
+.reply form{display:grid;gap:3cqw;width:100%;text-align:left}
+.reply label{font:italic 4.4cqw "Cormorant Garamond";display:grid;gap:.6cqw}
+.reply input{background:none;border:0;border-bottom:1px solid #5a463266;font:400 6cqw "Pinyon Script";color:var(--ink);padding:.5cqw 0;outline:none;width:100%}
+.reply .row{display:flex;gap:2cqw}
+.reply button{flex:1;font:600 2.8cqw Cinzel;letter-spacing:.15em;padding:2.6cqw;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.reply button.yes{background:var(--wax);border-color:var(--wax);color:#f6e3c8}
+.rsvp-note{font:italic 4cqw "Cormorant Garamond";color:var(--wax);min-height:5cqw;text-align:center}
+.thumbs-hint{position:fixed;left:50%;top:2vh;translate:-50% 0;font:500 .7rem Cinzel;letter-spacing:.3em;color:#7a6650;opacity:0}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="peek" id="peek"></div>
+    <div class="front"><p class="to" id="to"></p></div>
+    <div class="flap" id="flap"><i></i><i class="in"></i></div>
+    <button class="seal" id="seal" aria-label="Break the seal to open"><span class="l"></span><span class="r"></span></button>
+  </div>
+  <p class="tap" id="tap">Tap the seal to open</p>
+</div>
+<p class="thumbs-hint" id="thint">Tap a card to bring it forward</p>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride;
+const mono = (G[0] + "&" + B[0]).toUpperCase();
+document.querySelectorAll(".seal span").forEach(s => s.textContent = mono);
+document.getElementById("peek").textContent = `${G} & ${B}`;
+document.getElementById("to").textContent = GUEST ? `To ${GUEST}` : "To our dearest";
+
+const CARDS = [
+  `<div class="in"><p class="cap deboss">॥ శ్రీ గణేశాయ నమః ॥</p><p class="txt it deboss">Together with their families</p>
+    <p class="names foil">${esc(G)}</p><p class="amp foil">&amp;</p><p class="names foil">${esc(B)}</p>
+    <p class="txt deboss">request the honour of your presence at their wedding</p><p class="orn">❦</p>
+    <p class="cap deboss">${esc(DATE_LONG)}</p><p class="txt it deboss">${esc(C.venue.name)}, ${esc(C.city)}</p></div>`,
+  `<div class="in story"><p class="h foil">Our story</p>${C.story.map(s => `<p class="deboss"><b>${esc(s.year)} · ${esc(s.title)}</b>${esc(s.text)}</p>`).join("")}</div>`,
+  `<div class="in"><p class="h foil">The celebrations</p><div class="ev-list">${C.events.map(e => `<div><b>${esc(e.name)}</b><span>${esc(e.date)}<br>${esc(e.time)}</span><small class="deboss">${esc(e.place)} · ${esc(e.dress)}${e.live ? ` · <a href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "watch live" : "live link soon"}</a>` : ""}</small></div>`).join("")}</div></div>`,
+  `<div class="in"><p class="h foil">Venue &amp; travel</p><div class="mapart"></div><p class="txt deboss"><b>${esc(C.venue.name)}</b><br>${esc(C.venue.address)}</p>
+    <a class="cap" href="${esc(C.venue.map)}" target="_blank" rel="noopener">Open map</a>
+    <div class="tips deboss">${C.travel.slice(0, 3).map(t => `<p>${esc(t.icon)} <b>${esc(t.title)}</b> · ${esc(t.text)}</p>`).join("")}</div></div>`,
+  `<div class="in reply"><p class="h foil">Kindly reply</p><p class="txt it deboss">by ${esc(C.rsvp.by)}</p>
+    <form><label>Name<input name="guest" autocomplete="name"></label><label>Number attending<input name="count" type="number" min="1" max="10" value="1"></label>
+    <div class="row"><button class="yes" value="yes">Joyfully accepts</button><button value="no">Regretfully declines</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>`,
+];
+const stage = document.getElementById("stage");
+const cards = CARDS.map((html, i) => {
+  const c = document.createElement("article"); c.className = "card"; c.innerHTML = html + `<div class="shine"></div>`;
+  c.setAttribute("aria-label", ["Invitation", "Our story", "Celebrations", "Venue and travel", "Reply card"][i]);
+  stage.append(c); return c;
+});
+wireRSVP(cards[4].querySelector("form"));
+
+let active = 0, opened = false;
+const small = () => innerWidth < 640 ? .19 : .26;
+function layout(dur = .9) {
+  const n = cards.length, gap = Math.min(innerWidth / (n + .5), 130), thumbsY = innerHeight / 2 - cards[0].offsetHeight * small() / 2 - 12;
+  const others = cards.map((_, i) => i).filter(i => i !== active);
+  gsap.to(cards[active], { x: 0, y: -innerHeight * .07, scale: 1, rotation: 0, rotationX: 0, rotationY: 0, zIndex: 10, duration: dur, ease: "power3.inOut" });
+  others.forEach((i, k) => gsap.to(cards[i], { x: (k - (others.length - 1) / 2) * gap, y: thumbsY, scale: small(), rotation: (k - 1.5) * 3, rotationX: 0, rotationY: 0, zIndex: 1 + k, duration: dur, ease: "power3.inOut" }));
+}
+cards.forEach((c, i) => c.addEventListener("click", e => {
+  if (!opened || i === active || e.target.closest("a,input,button")) return;
+  active = i; layout();
+}));
+addEventListener("resize", () => opened && layout(0));
+addEventListener("keydown", e => {
+  if (!opened || e.target.matches("input")) return;
+  if (e.key === "ArrowRight") { active = (active + 1) % cards.length; layout(); }
+  if (e.key === "ArrowLeft") { active = (active + cards.length - 1) % cards.length; layout(); }
+});
+
+// tilt + light: the active card follows the pointer (or the phone's tilt), the foil shimmers
+function light(nx, ny) {   // -1..1
+  if (!opened) return;
+  const c = cards[active];
+  gsap.to(c, { rotationY: nx * 9, rotationX: -ny * 7, duration: .6, overwrite: "auto" });
+  c.style.setProperty("--sx", 50 + nx * 40 + "%"); c.style.setProperty("--sy", 40 + ny * 40 + "%");
+  c.querySelectorAll(".foil").forEach(f => f.style.setProperty("--fx", 50 + nx * 45 + "%"));
+}
+addEventListener("pointermove", e => light(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1));
+addEventListener("deviceorientation", e => e.gamma != null && light(gsap.utils.clamp(-1, 1, e.gamma / 30), gsap.utils.clamp(-1, 1, (e.beta - 40) / 30)));
+
+function open() {
+  if (opened) return;
+  document.getElementById("seal").disabled = true;
+  const env = document.getElementById("env"), peek = document.getElementById("peek");
+  const pr = peek.getBoundingClientRect();
+  const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
+  tl.to("#tap", { opacity: 0, duration: .3 })
+    .to(".seal .l", { x: -30, y: 60, rotation: -40, opacity: 0, duration: .8, ease: "power2.in" }, 0)
+    .to(".seal .r", { x: 30, y: 70, rotation: 35, opacity: 0, duration: .8, ease: "power2.in" }, 0)
+    .to("#flap", { rotationX: 180, duration: .9 }, .25)
+    .set("#flap", { zIndex: 0 }, .7)
+    .to(peek, { yPercent: -75, duration: .9 }, 1)
+    .add(() => {
+      // hand over from the envelope's card to the deck of cards
+      const cw = cards[0].offsetWidth, ch = cards[0].offsetHeight;
+      cards.forEach((c, i) => gsap.set(c, { visibility: "visible", xPercent: -50, yPercent: -50, x: pr.left + pr.width / 2 - innerWidth / 2, y: pr.top - pr.height * .75 + pr.height / 2 - innerHeight / 2,
+        scale: pr.width / cw, rotation: (i - 2) * 1.5, zIndex: 10 - i }));
+      peek.style.visibility = "hidden";
+    })
+    .to(env, { y: innerHeight * .8, rotation: 6, opacity: 0, duration: 1 }, ">")
+    .add(() => { opened = true; layout(1.1); }, "<.1")
+    .to("#thint", { opacity: 1, duration: .6 }, ">.8");
+  if (reduced) tl.progress(1);
+}
+document.getElementById("seal").addEventListener("click", open);
+gsap.from("#env", { y: -innerHeight, rotation: -12, duration: reduced ? 0 : 1.3, ease: "power3.out" });
+</script>
+</body>
+</html>

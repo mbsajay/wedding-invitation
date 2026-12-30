@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Album · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f1e8d8;--ink:#141210;--orange:#e8541e;--mustard:#e7b23a;--teal:#1f6f6b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cream);color:var(--ink);font:400 1rem/1.55 "Space Mono",monospace;overflow-x:hidden;padding-bottom:5.5rem}
+img{display:block;max-width:100%}
+.kick{font:700 .72rem "Space Mono";letter-spacing:.25em;text-transform:uppercase;color:var(--orange)}
+h2{font:400 clamp(2.6rem,6vw,5rem)/.95 "Archivo Black";letter-spacing:-.02em;text-transform:uppercase;margin:.5rem 0 2.4rem}
+section{padding:12vh 6vw}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5vw;align-items:center;padding-top:8vh}
+.deck{position:relative;width:min(34rem,90%);aspect-ratio:1;justify-self:center}
+.vinyl{position:absolute;inset:3%;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 2px,#1e1e1e 2px 4px);box-shadow:0 20px 40px #0006;display:grid;place-items:center}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#0000 0 20%,#ffffff18 25%,#0000 30% 70%,#ffffff12 75%,#0000 80%)}
+.vinyl .lbl{width:36%;aspect-ratio:1;border-radius:50%;background:var(--orange);display:grid;place-items:center;text-align:center;color:var(--cream);font:400 .7rem/1.2 "Archivo Black";position:relative;overflow:hidden}
+.vinyl .lbl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;mix-blend-mode:multiply}
+.vinyl .lbl span{position:relative}
+.vinyl .lbl::after{content:"";position:absolute;width:7%;aspect-ratio:1;border-radius:50%;background:var(--cream)}
+.sleeve{position:absolute;inset:0;background:var(--ink);box-shadow:0 30px 60px #0007;overflow:hidden}
+.sleeve img{width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(1.15)}
+.sleeve .t{position:absolute;left:6%;top:5%;right:6%;color:#fff;font:400 clamp(1.6rem,3.6vw,2.8rem)/.9 "Archivo Black";text-transform:uppercase;mix-blend-mode:difference}
+.sleeve .t small{display:block;font:400 italic clamp(1.4rem,3vw,2.4rem) "DM Serif Display";text-transform:none;margin-top:.4rem}
+.sticker{position:absolute;right:6%;bottom:6%;width:28%;aspect-ratio:1;border-radius:50%;background:var(--mustard);color:var(--ink);display:grid;place-content:center;text-align:center;font:700 clamp(.55rem,1vw,.75rem)/1.25 "Space Mono";rotate:-14deg;box-shadow:0 4px 10px #0005;padding:6%}
+.badge{position:absolute;left:6%;bottom:6%;background:#fff;color:#000;font:700 .55rem/1.2 "Space Mono";padding:.35rem .5rem;border:2px solid #000;text-transform:uppercase;letter-spacing:.05em}
+.info h1{font:400 clamp(3.4rem,9vw,8rem)/.85 "Archivo Black";letter-spacing:-.04em;text-transform:uppercase}
+.info h1 em{display:block;font:400 italic clamp(2.6rem,6vw,5rem) "DM Serif Display";text-transform:none;letter-spacing:0;color:var(--orange)}
+.info .meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:1.4rem 0 2rem;font-size:.88rem}
+.play{display:inline-flex;align-items:center;gap:.8rem;font:700 .9rem "Space Mono";letter-spacing:.15em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:0;border-radius:99px;padding:1rem 1.8rem 1rem 1rem;cursor:pointer}
+.play i{width:2.6rem;height:2.6rem;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-style:normal}
+/* tracklist + lyrics */
+.tracks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:start}
+.tl{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.tl button{display:grid;grid-template-columns:2.6rem 1fr auto;gap:1rem;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid #14121033;padding:1.1rem .4rem;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s,padding .3s}
+.tl button:hover{background:#e7b23a33;padding-left:1rem}
+.tl button.on{background:var(--ink);color:var(--cream)}
+.tl .n{font:400 1.4rem "Archivo Black";color:var(--orange)}
+.tl b{font:400 1.25rem "DM Serif Display"}
+.tl small{opacity:.7}
+.lyrics{position:sticky;top:12vh;background:var(--teal);color:#d9efe9;padding:2.4rem;min-height:22rem;box-shadow:12px 12px 0 var(--ink)}
+.lyrics img{width:100%;height:13rem;object-fit:cover;margin-bottom:1.4rem;filter:grayscale(.3) contrast(1.1)}
+.lyrics p{font:400 clamp(1.4rem,2.6vw,2.1rem)/1.25 "DM Serif Display"}
+.lyrics p span{transition:color .3s}
+.lyrics p span.lit{color:var(--mustard)}
+/* tour */
+.tour{list-style:none;padding:0;border-top:2px solid var(--ink)}
+.tour li{display:grid;grid-template-columns:6rem minmax(0,1.4fr) minmax(0,1.2fr) auto;gap:1.6rem;align-items:center;padding:1.4rem 0;border-bottom:1px solid #14121033}
+.tour .d{text-align:center;background:var(--ink);color:var(--cream);padding:.5rem 0;line-height:1}
+.tour .d b{display:block;font:400 2rem "Archivo Black"}
+.tour .d span{font-size:.7rem;letter-spacing:.2em}
+.tour h3{font:400 clamp(1.6rem,3vw,2.4rem)/1 "Archivo Black";text-transform:uppercase}
+.tour h3 small{font:400 italic 1rem "DM Serif Display";text-transform:none;color:var(--orange);margin-left:.4rem}
+.tour p{font-size:.85rem;opacity:.85}
+.tour .v{font-size:.88rem}
+.btn{font:700 .75rem "Space Mono";letter-spacing:.15em;text-transform:uppercase;padding:.8rem 1.2rem;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover,.btn.fill{background:var(--ink);color:var(--cream)}
+.btn.live{border-color:var(--orange);color:var(--orange)}
+/* liner + tickets */
+.liner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:2rem;columns:auto}
+.liner div{border-top:2px solid var(--ink);padding-top:1rem}
+.liner h4{font:700 .72rem "Space Mono";letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:.5rem}
+.liner p{font-size:.9rem}
+.ticket{max-width:52rem;margin:auto;display:grid;grid-template-columns:1fr 12rem;background:var(--mustard);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.ticket form{padding:2rem;display:grid;gap:1rem}
+.ticket label{display:grid;gap:.3rem;font:700 .7rem "Space Mono";letter-spacing:.2em;text-transform:uppercase}
+.ticket input{background:var(--cream);border:2px solid var(--ink);font:400 1.1rem "Space Mono";padding:.6rem .8rem;outline:none}
+.ticket .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.ticket .stub{border-left:3px dashed var(--ink);padding:2rem 1rem;display:grid;place-content:center;text-align:center;gap:.6rem;font-size:.75rem}
+.ticket .stub b{font:400 2.4rem/1 "Archivo Black"}
+.rsvp-note{min-height:1.4em;font-weight:700}
+/* mini player */
+.mini{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--cream);display:grid;grid-template-columns:auto auto 1fr auto;gap:1rem;align-items:center;padding:.8rem 1.2rem}
+.mini img{width:3rem;height:3rem;object-fit:cover}
+.mini .pp{width:2.8rem;height:2.8rem;border-radius:50%;background:var(--orange);border:0;color:#fff;font-size:1rem;cursor:pointer}
+.mini .now b{display:block;font:400 1rem "DM Serif Display"}
+.mini .now small{opacity:.7;font-size:.75rem}
+.mini .prog{height:4px;background:#ffffff22;margin-top:.4rem;position:relative}
+.mini .prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--mustard)}
+.mini .cd{font-size:.8rem;text-align:right}
+@media (max-width:820px){
+  .hero,.tracks{grid-template-columns:1fr}
+  .tour li{grid-template-columns:4.6rem 1fr;row-gap:.6rem}
+  .tour .v,.tour .act{grid-column:2}
+  .ticket{grid-template-columns:1fr}.ticket .stub{border-left:0;border-top:3px dashed var(--ink)}
+  .mini{grid-template-columns:auto auto 1fr}.mini .cd{display:none}
+  .lyrics{position:relative;top:0}
+}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="deck">
+    <div class="vinyl" id="vinyl"><div class="lbl"><img id="lblimg" alt=""><span id="lbltxt"></span></div></div>
+    <div class="sleeve" id="sleeve"><img id="cover" alt=""><p class="t" id="ctitle"></p><span class="badge">Contains extreme love</span><span class="sticker" id="sticker"></span></div>
+  </div>
+  <div class="info">
+    <p class="kick" id="outk"></p>
+    <h1 id="h1"></h1>
+    <div class="meta" id="meta"></div>
+    <button class="play" id="playBig"><i>▶</i><span>Play the album</span></button>
+  </div>
+</section>
+
+<section id="tracks">
+  <p class="kick">Side A · The story</p><h2>Tracklist</h2>
+  <div class="tracks"><ol class="tl" id="tl"></ol><div class="lyrics" id="lyrics"></div></div>
+</section>
+
+<section id="tour">
+  <p class="kick">Live in <span id="tcity"></span></p><h2>Tour dates</h2>
+  <ol class="tour" id="tourlist"></ol>
+</section>
+
+<section>
+  <p class="kick">Side B</p><h2>Liner notes</h2>
+  <div class="liner" id="liner"></div>
+</section>
+
+<section id="tickets">
+  <p class="kick">Guest list</p><h2>Get your tickets</h2>
+  <div class="ticket">
+    <form><label>Name<input name="guest" autocomplete="name"></label><label>Tickets<input name="count" type="number" min="1" max="10" value="1"></label>
+      <div class="row"><button class="btn fill" value="yes">I'm in!</button><button class="btn" value="no">Can't make it</button></div><p class="rsvp-note" aria-live="polite"></p></form>
+    <div class="stub" id="stub"></div>
+  </div>
+</section>
+
+<div class="mini"><img id="mimg" alt=""><button class="pp" id="pp" aria-label="Play or pause">▶</button><div class="now"><b id="mtitle"></b><small id="msub"></small><div class="prog"><i id="mprog"></i></div></div><div class="cd" id="mcd"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, S = C.story, E = C.events, W = new Date(C.date);
+const $ = id => document.getElementById(id);
+$("cover").src = $("mimg").src = $("lblimg").src = A(C.heroArch);
+$("ctitle").innerHTML = `${esc(G)} &amp; ${esc(B)}<small>Forever</small>`;
+$("lbltxt").innerHTML = `${esc(G)} &amp;<br>${esc(B)}<br>· 33⅓ ·`;
+$("sticker").innerHTML = `DELUXE<br>EDITION<br>+${E.length} live events`;
+$("outk").textContent = `New album · out ${DATE_DOTS}`;
+$("h1").innerHTML = `${esc(G)} &amp; ${esc(B)}<em>Forever</em>`;
+$("meta").innerHTML = `<span>Label: ${esc(C.city)} Records</span><span>Produced by both families</span><span>Release: ${esc(DATE_LONG)}</span>${GUEST ? `<span>Promo copy for ${esc(GUEST)}</span>` : ""}`;
+$("tcity").textContent = C.city;
+$("stub").innerHTML = `<span>ADMIT</span><b>${esc(fmt({ day: "2-digit" }))}.${esc(fmt({ month: "2-digit" }))}</b><span>${esc(C.venue.name)}</span><span>${esc(C.hashtag)}</span>`;
+wireRSVP(document.querySelector(".ticket form"));
+
+// tracklist = love story, lyrics = story text
+$("tl").innerHTML = S.map((s, i) => `<li><button data-i="${i}"><span class="n">${String(i + 1).padStart(2, "0")}</span><span><b>${esc(s.title)}</b><br><small>${esc(G)} &amp; ${esc(B)}</small></span><small>${esc(s.year)}</small></button></li>`).join("");
+$("tourlist").innerHTML = E.map(e => {
+  const [, dd, mon] = e.date.match(/(\d+)\s+(\w+)/) || [, "", ""];
+  return `<li><div class="d"><b>${esc(dd)}</b><span>${esc(mon.toUpperCase())}</span></div><div><h3>${esc(e.name)}<small>${esc(e.local)}</small></h3><p>${esc(e.desc)}</p></div>
+    <div class="v">${esc(e.time)}<br>${esc(e.place)}<br><small>Dress: ${esc(e.dress)}</small></div>
+    <div class="act">${e.live ? `<a class="btn live" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "● Stream" : "Stream soon"}</a>` : `<a class="btn" href="#tickets">RSVP</a>`}</div></li>`;
+}).join("");
+$("liner").innerHTML = `<div><h4>Executive producers</h4><p>${esc(C.groomParents)}<br>${esc(C.brideParents)}</p></div>
+  <div><h4>Recorded at</h4><p>${esc(C.venue.name)}<br>${esc(C.venue.address)}<br><a href="${esc(C.venue.map)}" target="_blank" rel="noopener" style="color:var(--orange)">Open map →</a></p></div>
+  ${C.travel.map(t => `<div><h4>${esc(t.icon)} ${esc(t.title)}</h4><p>${esc(t.text)}</p></div>`).join("")}
+  <div><h4>Thanks</h4><p>To everyone who sang along. ${esc(C.hashtag)}</p></div>`;
+
+// ---- tiny synth: a gentle loop in the Mohanam (pentatonic) scale; each track varies it ----
+let ctx, playing = false, timer, step = 0, track = 0, nextT = 0, trackStart = 0;
+const TRACK_LEN = 16;   // seconds of "lyrics" per track
+const scale = [0, 2, 4, 7, 9, 12, 14, 16];
+const melody = i => Array.from({ length: 16 }, (_, k) => scale[(k * (i + 3) + (k % 3) * 2 + i) % scale.length]);
+function note(freq, t, len, type = "triangle", vol = .12) {
+  const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter();
+  o.type = type; o.frequency.value = freq; f.type = "lowpass"; f.frequency.value = 1800;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + len);
+  o.connect(f).connect(g).connect(ctx.destination); o.start(t); o.stop(t + len + .05);
+}
+function schedule() {
+  const beat = .5, m = melody(track);
+  while (nextT < ctx.currentTime + .3) {
+    note(220 * 2 ** (m[step % 16] / 12), nextT, beat * 1.6);
+    if (step % 4 === 0) note(110 * 2 ** ([0, 7, 9, 4][(step / 4 | 0) % 4] / 12), nextT, beat * 4, "sine", .1);
+    nextT += beat; step++;
+  }
+  const p = ((ctx.currentTime - trackStart) % TRACK_LEN) / TRACK_LEN;
+  $("mprog").style.width = p * 100 + "%";
+}
+function setPlaying(on) {
+  playing = on;
+  if (on) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume();
+    nextT = ctx.currentTime + .05; trackStart = ctx.currentTime; step = 0; timer = setInterval(schedule, 60);
+  } else clearInterval(timer);
+  $("pp").textContent = on ? "❚❚" : "▶";
+  $("playBig").querySelector("i").textContent = on ? "❚❚" : "▶";
+  spin.timeScale(on ? 1 : 0);
+  if (on) karaoke(); else lyricTl?.pause();
+}
+
+let lyricTl;
+function selectTrack(i, autoplay = true) {
+  track = i;
+  const s = S[i];
+  document.querySelectorAll(".tl button").forEach((b, k) => b.classList.toggle("on", k === i));
+  $("lyrics").innerHTML = `<img src="${A(s.img)}" alt=""><p class="kick" style="color:var(--mustard)">Track ${i + 1} · ${esc(s.year)}</p><p>${esc(s.text).split(" ").map(w => `<span>${w}</span>`).join(" ")}</p>`;
+  $("mtitle").textContent = s.title; $("msub").textContent = `${G} & ${B} · Forever`;
+  if (autoplay) { if (playing && ctx) { trackStart = ctx.currentTime; step = 0; karaoke(); } else setPlaying(true); }
+}
+function karaoke() {
+  lyricTl?.kill();
+  const words = $("lyrics").querySelectorAll("p span");
+  words.forEach(w => w.classList.remove("lit"));
+  lyricTl = gsap.timeline({ onComplete: () => playing && selectTrack((track + 1) % S.length) });
+  words.forEach((w, k) => lyricTl.call(() => w.classList.add("lit"), null, k * (TRACK_LEN - 1) / words.length));
+  lyricTl.to({}, { duration: 1 });
+}
+document.querySelectorAll(".tl button").forEach(b => b.onclick = () => selectTrack(+b.dataset.i));
+$("pp").onclick = $("playBig").onclick = () => setPlaying(!playing);
+setInterval(() => { const t = countdown(); $("mcd").textContent = `Out in ${t.d}d ${t.h}h ${t.m}m`; }, 1000);
+
+const spin = gsap.to("#vinyl", { rotation: 360, duration: 1.8, ease: "none", repeat: -1 }); spin.timeScale(0);
+selectTrack(0, false);
+
+if (!reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.timeline({ delay: .3 })
+    .from("#sleeve", { x: -80, rotation: -6, opacity: 0, duration: 1, ease: "power3.out" })
+    .to("#vinyl", { xPercent: 38, duration: 1.2, ease: "power3.inOut" }, .6)
+    .from(".info > *", { y: 40, opacity: 0, stagger: .12, duration: .8 }, .4);
+  ScrollTrigger.batch(".tl li, .tour li, .liner div", { start: "top 90%", once: true, onEnter: b => gsap.from(b, { y: 40, opacity: 0, stagger: .08, duration: .7 }) });
+  gsap.from(".ticket", { rotation: -3, y: 80, opacity: 0, duration: 1, scrollTrigger: { trigger: ".ticket", start: "top 85%" } });
+} else gsap.set("#vinyl", { xPercent: 38 });
+</script>
+</body>
+</html>

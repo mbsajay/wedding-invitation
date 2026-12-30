@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<meta name="description" content="You are invited to our wedding in Hyderabad.">
+<meta property="og:title" content="You're invited to our wedding">
+<meta property="og:description" content="Join us in Hyderabad to celebrate our wedding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Italiana&family=Parisienne&family=Pinyon+Script&family=Noto+Sans+Telugu:wght@400;600&family=Noto+Serif+Telugu:wght@400;500&family=Noto+Serif+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="locked">
+
+<!-- ============ fixed layers (outside the smooth-scroll wrapper) ============ -->
+<div id="gate" role="dialog" aria-label="Wedding invitation">
+  <div class="door door-l"><div class="mandala"></div></div>
+  <div class="door door-r"><div class="mandala"></div></div>
+  <p class="gate-dear"></p>
+  <button class="seal" type="button" aria-label="Open the invitation">
+    <span class="script" data-initials></span>
+    <small data-i18n="tapOpen"></small>
+  </button>
+  <p class="gate-hint">॥ శుభ వివాహం ॥</p>
+</div>
+<div class="progress"></div>
+<div class="petals" aria-hidden="true"></div>
+<canvas class="fw" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+<div class="lightbox" aria-hidden="true"><img alt=""><button type="button" aria-label="Close">✕</button></div>
+<div class="dock">
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button><button type="button" data-lang="te">తె</button><button type="button" data-lang="hi">हि</button>
+  </div>
+  <button class="music" type="button" aria-label="Play music" aria-pressed="false"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
+</div>
+<div class="customizer" hidden></div>
+
+<div id="smooth-wrapper"><div id="smooth-content">
+
+  <section class="hero" id="top">
+    <div class="hero-media"></div>
+    <div class="toran" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="invocation">॥ శ్రీ గణేశాయ నమః ॥</p>
+      <p class="hero-dear" hidden></p>
+      <p class="eyebrow hero-pre" data-i18n="together"></p>
+      <h1 class="hero-names"></h1>
+      <div class="hero-sub">
+        <p data-i18n="request"></p>
+        <div class="ornament">❖</div>
+        <p class="hero-date" data-bind="dateLong"></p>
+        <p data-bind="city"></p>
+      </div>
+    </div>
+    <div class="scroll-hint"><span class="eyebrow">Scroll</span><i></i></div>
+  </section>
+
+  <section class="invite">
+    <div class="mini-mandala mandala"></div>
+    <p class="invite-text"></p>
+    <div class="parents">
+      <div><p class="eyebrow" data-i18n="groomFamily"></p><p data-bind="groomParents"></p></div>
+      <div><p class="eyebrow" data-i18n="brideFamily"></p><p data-bind="brideParents"></p></div>
+    </div>
+  </section>
+
+  <section class="rangoli-sec" aria-label="Shubhamastu">
+    <div class="rangoli" aria-hidden="true"></div>
+    <div class="rg-text"><p class="eyebrow">Shubhamastu</p><p class="te-big">శుభమస్తు</p></div>
+  </section>
+
+  <section class="countdown">
+    <p class="eyebrow" data-reveal data-i18n="cdEyebrow"></p>
+    <h2 class="title" data-reveal data-i18n="cdTitle"></h2>
+    <div class="cd-grid">
+      <div class="cd-box"><b data-cd="d">00</b><span data-i18n="days"></span></div>
+      <div class="cd-box"><b data-cd="h">00</b><span data-i18n="hours"></span></div>
+      <div class="cd-box"><b data-cd="m">00</b><span data-i18n="minutes"></span></div>
+      <div class="cd-box"><b data-cd="s">00</b><span data-i18n="seconds"></span></div>
+    </div>
+    <div class="scratch">
+      <div class="scratch-under"><span class="eyebrow">Muhurtham</span><b data-bind="dateShort"></b><span data-bind="timeLabel"></span></div>
+      <canvas tabindex="0" aria-label="Scratch card: press Enter to reveal the date"></canvas>
+    </div>
+    <p class="scratch-hint" data-i18n="scratch"></p>
+  </section>
+
+  <section class="story"></section>
+
+  <section class="journey">
+    <div class="j-text">
+      <p class="eyebrow" data-reveal data-i18n="journeyEyebrow"></p>
+      <h2 class="title" data-reveal data-i18n="journeyTitle"></h2>
+    </div>
+  </section>
+
+  <section class="zoom">
+    <div class="zoom-media"><img data-src="zoomImage" alt="The couple" loading="lazy"></div>
+    <div class="zoom-text">
+      <p class="eyebrow" data-i18n="zoomEyebrow"></p>
+      <p class="script" data-i18n="zoomTitle"></p>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track"></div><div class="mq-track"></div></div>
+
+  <div class="events-head">
+    <p class="eyebrow" data-reveal data-i18n="eventsEyebrow"></p>
+    <h2 class="title" data-reveal data-i18n="eventsTitle"></h2>
+  </div>
+  <section class="events"></section>
+
+  <section class="saptapadi"></section>
+
+  <section class="venue">
+    <div class="charminar" aria-hidden="true"></div>
+    <div class="v-details">
+      <p class="eyebrow" data-i18n="venueEyebrow"></p>
+      <h2 class="script" data-reveal data-bind="city"></h2>
+      <p class="v-name" data-bind="venue.name"></p>
+      <p class="v-addr" data-bind="venue.address"></p>
+      <div class="v-actions">
+        <a class="btn solid magnetic" data-href="map" target="_blank" rel="noopener" data-i18n="directions"></a>
+        <a class="btn magnetic" data-href="calendar" target="_blank" rel="noopener" data-i18n="calendar"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="travel">
+    <div class="head"><p class="eyebrow" data-reveal data-i18n="travelEyebrow"></p><h2 class="title" data-reveal data-i18n="travelTitle"></h2></div>
+    <div class="t-grid"></div>
+  </section>
+
+  <section class="gallery">
+    <div class="head"><p class="eyebrow" data-reveal data-i18n="galleryEyebrow"></p><h2 class="title" data-reveal data-i18n="galleryTitle"></h2></div>
+    <div class="g-wrap"></div>
+  </section>
+
+  <section class="wishes">
+    <div class="head"><p class="eyebrow" data-reveal data-i18n="wishesEyebrow"></p><h2 class="title" data-reveal data-i18n="wishesTitle"></h2></div>
+    <div class="wish-rows"><div class="wish-track"></div><div class="wish-track"></div></div>
+    <form class="wish-form">
+      <input name="wname" maxlength="40" required autocomplete="name" data-i18n-ph="wishName">
+      <input name="wtext" maxlength="140" required data-i18n-ph="wishText">
+      <button class="btn solid magnetic" type="submit" data-i18n="wishPost"></button>
+    </form>
+    <p class="wish-note" data-i18n="wishNote"></p>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="bg-mandala mandala"></div>
+    <div class="center">
+      <p class="eyebrow" data-reveal data-i18n="rsvpEyebrow"></p>
+      <h2 class="title" data-reveal data-i18n="rsvpTitle"></h2>
+      <p style="opacity:.75;margin-top:1rem"><span data-i18n="rsvpBy"></span> <span data-bind="rsvp.by"></span></p>
+    </div>
+    <form class="rsvp-form" novalidate>
+      <label class="field"><span data-i18n="fName"></span><input name="name" required maxlength="80" autocomplete="name"></label>
+      <div class="form-row">
+        <label class="field"><span data-i18n="fPhone"></span><input name="phone" type="tel" maxlength="20" autocomplete="tel"></label>
+        <label class="field"><span data-i18n="fGuests"></span><input name="guests" type="number" min="1" max="20" value="1" required></label>
+      </div>
+      <fieldset class="rsvp-events"><legend data-i18n="fAttending"></legend></fieldset>
+      <label class="field"><span data-i18n="fMessage"></span><textarea name="message" maxlength="500"></textarea></label>
+      <div class="center"><button class="btn solid magnetic" type="submit" data-i18n="fSend"></button></div>
+    </form>
+  </section>
+
+  <footer>
+    <div class="diyas" aria-hidden="true"></div>
+    <p class="eyebrow" data-i18n="footerEyebrow"></p>
+    <p class="script" data-reveal data-i18n="thanks"></p>
+    <p class="hashtag" data-bind="hashtag"></p>
+    <button class="btn magnetic" type="button" data-top data-i18n="backTop"></button>
+  </footer>
+
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollToPlugin.min.js"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>

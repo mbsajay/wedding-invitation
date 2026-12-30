@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magazine · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3eee5;--ink:#111;--red:#c8102e;--mute:#6b645a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 "Bodoni Moda",serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sans{font-family:Inter,sans-serif}
+.label{font:700 .7rem/1.4 Inter;letter-spacing:.28em;text-transform:uppercase}
+.folio{position:fixed;right:1.4rem;bottom:1.2rem;z-index:20;font:500 .72rem Inter;letter-spacing:.2em;mix-blend-mode:difference;color:#fff}
+.top{position:fixed;left:0;right:0;top:0;z-index:20;display:flex;justify-content:space-between;padding:.9rem 1.4rem;font:500 .7rem Inter;letter-spacing:.24em;text-transform:uppercase;mix-blend-mode:difference;color:#fff;pointer-events:none}
+
+/* cover */
+.cover-wrap{height:100vh;position:relative;overflow:hidden;background:#1a1714}
+.cover{position:absolute;inset:0;overflow:hidden;transform-origin:50% 60%;background:#000}
+.cover > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(#0006,#0000 30%,#0000 60%,#0008)}
+.mast{position:absolute;left:0;right:0;top:3.5vh;text-align:center;z-index:2;color:#fff;font:900 clamp(5rem,19vw,17rem)/.8 "Bodoni Moda";letter-spacing:-.04em}
+.mast small{display:block;font:500 .7rem Inter;letter-spacing:.5em;margin-top:.8rem}
+.lines{position:absolute;z-index:2;color:#fff;display:grid;gap:1.4rem;max-width:20rem}
+.lines.l{left:4vw;top:33vh}.lines.r{right:4vw;top:52vh;text-align:right}
+.lines b{display:block;font:900 clamp(1.4rem,2.4vw,2.2rem)/1 "Bodoni Moda"}
+.lines i{font:italic 400 1rem "Bodoni Moda"}
+.lines .red{color:#fff;background:var(--red);display:inline-block;padding:.1rem .5rem;font:700 .7rem Inter;letter-spacing:.25em;margin-bottom:.3rem}
+.coverline-big{position:absolute;left:4vw;bottom:7vh;z-index:2;color:#fff;max-width:72vw}
+.coverline-big p{font:italic 400 clamp(1rem,1.6vw,1.4rem) "Bodoni Moda"}
+.coverline-big h1{font:900 clamp(2.6rem,6.5vw,6.5rem)/.9 "Bodoni Moda";letter-spacing:-.03em}
+.barcode{position:absolute;right:4vw;bottom:6vh;z-index:2;background:#fff;color:#000;padding:.6rem .7rem .4rem;text-align:center;font:500 .6rem Inter;letter-spacing:.15em}
+.barcode i{display:block;width:7.5rem;height:2.8rem;background:repeating-linear-gradient(90deg,#000 0 2px,#fff 2px 3px,#000 3px 4px,#fff 4px 7px,#000 7px 10px,#fff 10px 11px)}
+
+/* generic page */
+.page,.spread,.vows,.colophon{position:relative;z-index:1}
+.page,.colophon{background:var(--paper)}
+.page{padding:16vh 6vw;position:relative}
+.rule{border:0;border-top:1px solid var(--ink);margin:0}
+.kick{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--ink);padding-bottom:.6rem;margin-bottom:3rem}
+.h-xl{font:900 clamp(3.4rem,10vw,10rem)/.88 "Bodoni Moda";letter-spacing:-.035em}
+.h-xl em{font-weight:400;font-style:italic}
+.h-l{font:700 clamp(2.2rem,5vw,4.4rem)/.95 "Bodoni Moda";letter-spacing:-.02em}
+
+/* contents */
+.toc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;align-items:start}
+.toc ol{list-style:none;padding:0;counter-reset:none}
+.toc li{border-top:1px solid #1113}
+.toc li a{display:grid;grid-template-columns:4.5rem 1fr auto;gap:1rem;align-items:baseline;padding:1.1rem 0;text-decoration:none;transition:padding .35s,color .35s}
+.toc li a:hover{padding-left:1rem;color:var(--red)}
+.toc .n{font:900 2.4rem/1 "Bodoni Moda";color:var(--red)}
+.toc .t{font:700 1.6rem/1.1 "Bodoni Moda"}
+.toc .t i{display:block;font:italic 400 1rem "Bodoni Moda";color:var(--mute)}
+.toc figure img{aspect-ratio:3/4;object-fit:cover;width:100%}
+figcaption{font:400 .78rem/1.5 Inter;color:var(--mute);margin-top:.6rem}
+.editor{font:italic 400 1.3rem/1.5 "Bodoni Moda";margin-top:2rem;max-width:30rem}
+.editor::first-letter{font-style:normal}
+
+/* feature */
+.standfirst{font:italic 400 clamp(1.3rem,2.4vw,2rem)/1.35 "Bodoni Moda";max-width:46rem;margin:2.5rem 0 1rem}
+.byline{color:var(--mute)}
+.feature-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2.4rem 2.4vw;margin-top:5rem}
+.cols{grid-column:1/8;columns:2 16rem;column-gap:2.4rem;text-align:justify;hyphens:auto}
+.cols h4{font:700 .72rem Inter;letter-spacing:.25em;text-transform:uppercase;color:var(--red);margin:1.4rem 0 .4rem;break-after:avoid}
+.cols h4:first-child{margin-top:0}
+.cols p{margin-bottom:1rem}
+.cols .drop::first-letter{float:left;font:900 5.4rem/.78 "Bodoni Moda";margin:.35rem .6rem 0 0;color:var(--red)}
+.feat-img{grid-column:8/13}
+.feat-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.pull{grid-column:2/12;text-align:center;padding:4rem 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.pull q{font:italic 400 clamp(2rem,4.6vw,4rem)/1.15 "Bodoni Moda";quotes:"“" "”"}
+.duo{grid-column:1/13;display:grid;grid-template-columns:1fr 1.4fr;gap:2.4vw;align-items:end}
+.duo img{width:100%;object-fit:cover}
+.duo .a img{aspect-ratio:3/4}.duo .b img{aspect-ratio:4/3}
+.reveal{clip-path:inset(0 0 0 0)}
+
+/* agenda */
+.agenda{list-style:none;padding:0;border-top:1px solid var(--ink)}
+.agenda li{display:grid;grid-template-columns:5rem minmax(0,2fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:2vw;align-items:baseline;padding:1.8rem 0;border-bottom:1px solid var(--ink);position:relative;cursor:default}
+.agenda .num{font:900 3rem/1 "Bodoni Moda";color:var(--red)}
+.agenda h3{font:900 clamp(2.4rem,5.5vw,5rem)/.9 "Bodoni Moda";letter-spacing:-.02em;transition:font-style .2s,letter-spacing .4s}
+.agenda li:hover h3{font-style:italic;letter-spacing:0}
+.agenda h3 small{display:block;font:italic 400 1.1rem "Bodoni Moda";color:var(--mute);letter-spacing:0;margin-top:.4rem}
+.agenda .when b{display:block;font:700 1.15rem "Bodoni Moda"}
+.agenda .where{font-size:.95rem}
+.agenda .where i{display:block;color:var(--mute)}
+.live{display:inline-block;margin-top:.5rem;font:700 .62rem Inter;letter-spacing:.2em;color:var(--red);border:1px solid;padding:.2rem .5rem;text-decoration:none}
+.agenda .thumb{display:none}
+.follow{position:fixed;left:0;top:0;width:18rem;aspect-ratio:3/4;pointer-events:none;z-index:15;opacity:0;scale:.7;overflow:hidden}
+.follow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* venue */
+.spread{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);min-height:100vh}
+.spread .ph{position:relative;overflow:hidden}
+.spread .ph img{position:absolute;inset:0;width:100%;height:115%;object-fit:cover}
+.spread .tx{padding:16vh 5vw;display:flex;flex-direction:column;justify-content:center;gap:1.4rem;background:var(--ink);color:var(--paper)}
+.btn{align-self:flex-start;font:700 .72rem Inter;letter-spacing:.25em;text-transform:uppercase;padding:1rem 1.6rem;border:1px solid currentColor;text-decoration:none;background:none;color:inherit;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* guide */
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:0;border-top:1px solid var(--ink)}
+.guide article{padding:2rem 1.6rem 2.4rem 0;border-bottom:1px solid var(--ink)}
+.guide article + article{padding-left:1.6rem;border-left:1px solid var(--ink)}
+.guide .g-n{font:900 3.6rem/1 "Bodoni Moda";color:var(--red)}
+.guide h3{font:700 1.5rem/1.1 "Bodoni Moda";margin:.8rem 0 .6rem}
+.guide p{font-size:.98rem;color:#333}
+
+/* vows marquee */
+.vows{overflow:hidden;padding:7vh 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--red);color:var(--paper)}
+.vow-track{display:flex;width:max-content;gap:3rem;font:900 clamp(3rem,7vw,6.5rem)/1 "Bodoni Moda";white-space:nowrap}
+.vow-track span:nth-child(even){font-style:italic;font-weight:400}
+
+/* reply card */
+.card{max-width:58rem;margin:auto;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:#fbf8f2;box-shadow:12px 12px 0 var(--ink)}
+.card > div{padding:2.6rem}
+.card .left{border-right:1px dashed var(--ink)}
+.card form{display:grid;gap:1.2rem}
+.card label{display:grid;gap:.3rem}
+.card input{background:none;border:0;border-bottom:1px solid var(--ink);font:italic 400 1.4rem "Bodoni Moda";padding:.3rem 0;outline:none;color:var(--ink)}
+.card input:focus{border-color:var(--red)}
+.card .row{display:flex;gap:.8rem;flex-wrap:wrap}
+.card .yes{background:var(--ink);color:var(--paper)}
+.stamp{width:5.5rem;height:6.5rem;border:3px dotted var(--red);display:grid;place-items:center;text-align:center;color:var(--red);font:900 1.6rem/1 "Bodoni Moda";rotate:6deg;float:right;margin:0 0 1rem 1rem}
+.stamp small{display:block;font:700 .55rem Inter;letter-spacing:.15em}
+.rsvp-note{min-height:1.6em;font:italic 1.15rem "Bodoni Moda";color:var(--red)}
+.colophon{padding:10vh 6vw 14vh;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;border-top:1px solid var(--ink)}
+.colophon .h-xl{font-size:clamp(3rem,8vw,8rem)}
+
+@media (max-width:860px){
+  .toc,.spread,.card{grid-template-columns:1fr}
+  .cols,.feat-img,.pull,.duo{grid-column:1/-1}
+  .duo{grid-template-columns:1fr}
+  .agenda li{grid-template-columns:3.4rem 1fr;row-gap:.6rem}
+  .agenda .when,.agenda .where{grid-column:2}
+  .agenda .thumb{display:block;grid-column:2;width:100%;aspect-ratio:16/9;object-fit:cover}
+  .follow{display:none}
+  .lines.r{display:none}
+  .card .left{border-right:0;border-bottom:1px dashed var(--ink)}
+  .spread .ph{min-height:60vh}
+  .guide article + article{padding-left:0;border-left:0}
+  .colophon{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top"><span id="mag-name"></span><span id="issue"></span></div>
+<div class="folio" id="folio">p. 01</div>
+<main id="mag"></main>
+<div class="follow" id="follow"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const MONTH_YEAR = fmt({ month: "long", year: "numeric" });
+const S = C.story, E = C.events;
+document.getElementById("mag-name").textContent = "Vivaah";
+document.getElementById("issue").textContent = `The ${C.groom} & ${C.bride} issue · ${MONTH_YEAR}`;
+
+document.getElementById("mag").innerHTML = `
+<section class="cover-wrap" data-folio="01">
+  <div class="cover">
+    <img src="${A(C.heroArch)}" alt="${esc(C.groom)} and ${esc(C.bride)}">
+    <h2 class="mast">Vivaah<small>The wedding issue · ${esc(C.city)} edition</small></h2>
+    <div class="lines l">
+      <div><span class="red">Exclusive</span><b>"Yes," she said.</b><i>The proposal, in full</i></div>
+      <div><b>${E.length} celebrations</b><i>one muhurtham, zero chill</i></div>
+    </div>
+    <div class="lines r">
+      <div><b>The ${esc(C.city)} guide</b><i>Biryani, bangles &amp; where to stay</i></div>
+      <div><b>Seven promises</b><i>The vows, decoded</i></div>
+    </div>
+    <div class="coverline-big"><p>${GUEST ? "Specially for " + esc(GUEST) + " ·" : ""} ${esc(DATE_LONG)}</p><h1>${esc(C.groom)} &amp; ${esc(C.bride)}</h1></div>
+    <div class="barcode"><i></i>${esc(DATE_DOTS)} · PRICELESS</div>
+  </div>
+</section>
+
+<section class="page" id="contents" data-folio="03">
+  <div class="kick"><span class="label">Contents</span><span class="label">Vol. 01</span></div>
+  <div class="toc">
+    <div>
+      <h2 class="h-xl split">In this <em>issue</em></h2>
+      <p class="editor">Dear reader, the families of ${esc(C.groomParents)} and ${esc(C.brideParents)} request the pleasure of your company. Everything you need is in these pages.</p>
+      <ol style="margin-top:3rem">
+        <li><a href="#story"><span class="n">04</span><span class="t">The cover story<i>How it all began</i></span><span class="label">→</span></a></li>
+        <li><a href="#agenda"><span class="n">12</span><span class="t">The agenda<i>${E.map(e => esc(e.name)).join(", ")}</i></span><span class="label">→</span></a></li>
+        <li><a href="#venue"><span class="n">20</span><span class="t">The venue<i>${esc(C.venue.name)}</i></span><span class="label">→</span></a></li>
+        <li><a href="#guide"><span class="n">24</span><span class="t">The ${esc(C.city)} edit<i>Travel, stay, eat</i></span><span class="label">→</span></a></li>
+        <li><a href="#reply"><span class="n">30</span><span class="t">Reply card<i>Kindly respond by ${esc(C.rsvp.by)}</i></span><span class="label">→</span></a></li>
+      </ol>
+    </div>
+    <figure><img class="reveal" src="${A(C.heroCollage[0])}" alt=""><figcaption>On the cover: ${esc(C.groom)} &amp; ${esc(C.bride)}, photographed in ${esc(C.city)}.</figcaption></figure>
+  </div>
+</section>
+
+<section class="page" id="story" data-folio="04">
+  <div class="kick"><span class="label">Cover story</span><span class="label">${esc(S[0].year)} – ${esc(S[S.length - 1].year)}</span></div>
+  <h2 class="h-xl split">${esc(S[0].title)} <em>to forever</em></h2>
+  <p class="standfirst">${esc(S[0].text)}</p>
+  <p class="label byline">Words by the families · Photographs from the couple's album</p>
+  <div class="feature-grid">
+    <div class="cols">${S.map((s, i) => `<h4>${esc(s.year)} · ${esc(s.title)}</h4><p class="${i === 0 ? "drop" : ""}">${esc(s.text)}</p>`).join("")}
+      <h4>${esc(fmt({ year: "numeric" }))} · The wedding</h4><p>And now, ${esc(C.city)}. ${esc(DATE_LONG)}. Silks, jasmine, nadaswaram and every person who matters to them. That includes you.</p></div>
+    <figure class="feat-img"><img class="reveal" src="${A(S[1].img)}" alt=""><figcaption>Fig. 1 — ${esc(S[1].title)}, ${esc(S[1].year)}.</figcaption></figure>
+    <blockquote class="pull"><q>${esc(S[2].text)}</q><p class="label" style="margin-top:1.4rem">${esc(S[2].title)}, ${esc(S[2].year)}</p></blockquote>
+    <div class="duo">
+      <figure class="a"><img class="reveal" src="${A(S[0].img)}" alt=""><figcaption>Fig. 2 — ${esc(S[0].title)}.</figcaption></figure>
+      <figure class="b"><img class="reveal" src="${A(S[3].img)}" alt=""><figcaption>Fig. 3 — ${esc(S[3].title)}, ${esc(S[3].year)}.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="agenda" data-folio="12">
+  <div class="kick"><span class="label">The agenda</span><span class="label">${E.length} events</span></div>
+  <h2 class="h-xl split" style="margin-bottom:4rem">The <em>celebrations</em></h2>
+  <ol class="agenda">${E.map((e, i) => `
+    <li data-img="${A(e.img)}">
+      <span class="num">${String(i + 1).padStart(2, "0")}</span>
+      <h3>${esc(e.name)}<small>${esc(e.local)} — ${esc(e.desc)}</small></h3>
+      <div class="when"><b>${esc(e.date)}</b>${esc(e.time)}</div>
+      <div class="where">${esc(e.place)}<i>Dress: ${esc(e.dress)}</i>${e.live ? `<a class="live" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">● ${C.livestream ? "Watch live" : "Live link soon"}</a>` : ""}</div>
+      <img class="thumb" src="${A(e.img)}" alt="" loading="lazy">
+    </li>`).join("")}</ol>
+</section>
+
+<section class="spread" id="venue" data-folio="20">
+  <div class="ph"><img src="${A(C.heroImage)}" alt="${esc(C.venue.name)}"></div>
+  <div class="tx">
+    <span class="label">The venue</span>
+    <h2 class="h-l split">${esc(C.venue.name)}</h2>
+    <p style="font-style:italic;font-size:1.25rem">${esc(C.venue.address)}</p>
+    <p>The muhurtham is at ${esc(fmt({ hour: "numeric", minute: "2-digit" }))} on ${esc(DATE_LONG)}. Please arrive a little early; the best seats go to those who come for the baraat.</p>
+    <a class="btn" href="${esc(C.venue.map)}" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</section>
+
+<section class="page" id="guide" data-folio="24">
+  <div class="kick"><span class="label">The ${esc(C.city)} edit</span><span class="label">Travel · Stay · Eat</span></div>
+  <h2 class="h-xl split" style="margin-bottom:4rem">Your guide to <em>${esc(C.city)}</em></h2>
+  <div class="guide">${C.travel.map((t, i) => `<article><span class="g-n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(t.title)}</h3><p>${esc(t.text)}</p></article>`).join("")}</div>
+</section>
+
+<section class="vows" data-folio="28" aria-label="Seven vows"><div class="vow-track">${[...C.vows, ...C.vows].map(v => `<span>${esc(v.title)}</span>`).join("<span>·</span>")}</div></section>
+
+<section class="page" id="reply" data-folio="30">
+  <div class="kick"><span class="label">Reply card</span><span class="label">Detach &amp; return</span></div>
+  <div class="card">
+    <div class="left"><div class="stamp">${esc(fmt({ day: "numeric" }))}<small>${esc(fmt({ month: "short" }).toUpperCase())} ${esc(fmt({ year: "numeric" }))}</small></div>
+      <h2 class="h-l">Will you <em style="font-weight:400">join us?</em></h2>
+      <p style="margin-top:1rem">Kindly respond by ${esc(C.rsvp.by)}.</p></div>
+    <div><form>
+      <label><span class="label">Name</span><input name="guest" autocomplete="name"></label>
+      <label><span class="label">Number of guests</span><input name="count" type="number" min="1" max="10" value="1"></label>
+      <div class="row"><button class="btn yes" value="yes">Accepts with pleasure</button><button class="btn" value="no">Declines with regret</button></div>
+      <p class="rsvp-note" aria-live="polite"></p>
+    </form></div>
+  </div>
+</section>
+
+<footer class="colophon" data-folio="32">
+  <div><p class="label" style="margin-bottom:1rem">Colophon</p><p class="h-xl">${esc(C.hashtag)}</p></div>
+  <p class="label">Vivaah · Vol. 01 · ${esc(MONTH_YEAR)}<br>Printed with love in ${esc(C.city)}</p>
+</footer>`;
+
+wireRSVP(document.querySelector(".card form"));
+
+if (!reduced) document.fonts.ready.then(animate);
+
+function animate() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // cover: masthead drops in, then the whole cover is "picked up" and set down as you scroll
+  gsap.timeline()
+    .from(".cover > img", { scale: 1.25, duration: 2.2, ease: "expo.out" })
+    .from(".mast", { yPercent: -60, opacity: 0, duration: 1.2, ease: "expo.out" }, .2)
+    .from(".lines > div, .coverline-big > *, .barcode", { opacity: 0, y: 30, stagger: .1, duration: .8 }, .7);
+  gsap.to(".cover", { scale: .78, rotation: -4, borderRadius: 6, boxShadow: "0 40px 80px #000a", ease: "none",
+    scrollTrigger: { trigger: ".cover-wrap", start: "top top", end: "bottom top", scrub: true, pin: true, pinSpacing: false } });
+
+  // folio + running header page numbers
+  const folio = document.getElementById("folio");
+  document.querySelectorAll("[data-folio]").forEach(s => ScrollTrigger.create({ trigger: s, start: "top 50%", end: "bottom 50%",
+    onToggle: t => t.isActive && (folio.textContent = "p. " + s.dataset.folio) }));
+
+  document.querySelectorAll(".split").forEach(h => SplitText.create(h, { type: "lines", mask: "lines", autoSplit: true,
+    onSplit: s => gsap.from(s.lines, { yPercent: 105, stagger: .1, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: h, start: "top 85%" } }) }));
+
+  gsap.utils.toArray(".reveal").forEach(img => gsap.fromTo(img, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut",
+    scrollTrigger: { trigger: img, start: "top 85%" } }));
+
+  gsap.from(".pull q", { opacity: 0, scale: .94, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".pull", start: "top 80%" } });
+  ScrollTrigger.batch(".agenda li, .guide article", { start: "top 90%", once: true, onEnter: b => gsap.from(b, { y: 50, opacity: 0, stagger: .1, duration: .9, ease: "power3.out" }) });
+  gsap.fromTo(".spread .ph img", { yPercent: -10 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: ".spread", start: "top bottom", end: "bottom top", scrub: true } });
+
+  // vows marquee, speed nudged by scroll velocity
+  const track = document.querySelector(".vow-track");
+  const loop = gsap.to(track, { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
+  ScrollTrigger.create({ onUpdate: s => { gsap.to(loop, { timeScale: 1 + Math.min(Math.abs(s.getVelocity()) / 300, 6), duration: .2, overwrite: true });
+    gsap.to(loop, { timeScale: 1, duration: 1, delay: .3 }); } });
+
+  gsap.from(".card", { y: 80, rotation: 2, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".card", start: "top 85%" } });
+
+  // agenda: photo follows the cursor while hovering a row (desktop)
+  const follow = document.getElementById("follow");
+  if (matchMedia("(hover:hover) and (min-width:861px)").matches) {
+    const xTo = gsap.quickTo(follow, "x", { duration: .5, ease: "power3" }), yTo = gsap.quickTo(follow, "y", { duration: .5, ease: "power3" });
+    addEventListener("pointermove", e => { xTo(e.clientX + 24); yTo(e.clientY - follow.offsetHeight / 2); });
+    document.querySelectorAll(".agenda li").forEach(li => {
+      li.addEventListener("pointerenter", () => {
+        const img = new Image(); img.src = li.dataset.img; img.alt = "";
+        follow.append(img);
+        gsap.fromTo(img, { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: .5, ease: "expo.out",
+          onComplete: () => { while (follow.children.length > 1) follow.firstChild.remove(); } });
+        gsap.to(follow, { opacity: 1, scale: 1, duration: .4 });
+      });
+      li.addEventListener("pointerleave", () => gsap.to(follow, { opacity: 0, scale: .7, duration: .3 }));
+    });
+  }
+}
+</script>
+</body>
+</html>

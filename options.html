@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choose your website · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#1c0a0c;color:#f6e7c8;font:400 1.1rem/1.5 "Cormorant Garamond",serif;padding:4rem 5vw 6rem}
+h1{font:600 clamp(2rem,4vw,3.2rem)/1.1 Cinzel,serif;text-align:center;color:#e8c77a}
+.lead{text-align:center;max-width:46rem;margin:1rem auto 3rem;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:2rem}
+.card{background:#2a1215;border:1px solid #e8c77a33;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0008}
+.card img{width:100%;aspect-ratio:762/392;object-fit:cover;display:block}
+.body{padding:1.2rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
+.num{font:400 .8rem Cinzel,serif;letter-spacing:.2em;color:#e8c77a}
+h2{font:600 1.35rem Cinzel,serif}
+.desc{opacity:.8}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0}
+.tags li{font-size:.85rem;border:1px solid #e8c77a55;border-radius:99px;padding:.1rem .7rem}
+.actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.6rem}
+.actions a,.actions button{flex:1;text-align:center;font:600 .85rem Cinzel,serif;letter-spacing:.08em;padding:.7rem;border-radius:99px;cursor:pointer;text-decoration:none}
+.actions a{background:#e8c77a;color:#2a1215;border:0}
+.actions button{background:none;color:#e8c77a;border:1px solid #e8c77a}
+.how{max-width:46rem;margin:4rem auto 0;padding:1.5rem 2rem;border:1px solid #e8c77a33;border-radius:14px}
+.how h3{font:600 1.1rem Cinzel,serif;color:#e8c77a;margin-bottom:.5rem}
+.how ol{padding-left:1.2rem}
+code{font:.95rem Consolas,monospace;color:#e8c77a}
+.toast{position:fixed;left:50%;bottom:2rem;translate:-50% 0;background:#e8c77a;color:#2a1215;padding:.7rem 1.4rem;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<h1>Choose your website</h1>
+<p class="lead">Thirteen completely different invitation websites, all built from the same <code>config.js</code> details and photos. Open each one and scroll (or tap) through it.</p>
+<div class="grid sites">
+  <article class="card"><img src="assets/previews/1.jpg" alt=""><div class="body"><span class="num">Website 1</span><h2>The Royal Scroll</h2>
+    <p class="desc">A long, richly animated scrolling page: palace doors open, rangoli blooms, a doli travels the Hyderabad skyline, Saptapadi steps, scratch-card date, wishes wall.</p>
+    <ul class="tags"><li>Scroll</li><li>Most features</li><li>5 colour themes</li></ul>
+    <div class="actions"><a href="index.html" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-film.jpg" alt=""><div class="body"><span class="num">Website 2</span><h2>The Film</h2>
+    <p class="desc">Your wedding as a movie trailer: widescreen bars and film grain, "Starring" title cards, story chapters with subtitles, a release poster with countdown, events as cinema tickets, end credits.</p>
+    <ul class="tags"><li>Scroll</li><li>Dark &amp; cinematic</li><li>Bold type</li></ul>
+    <div class="actions"><a href="designs/film/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-book.jpg" alt=""><div class="body"><span class="num">Website 3</span><h2>The Storybook</h2>
+    <p class="desc">A 3D wedding book on a table. Scrolling turns the pages: velvet cover, invocation, the invitation, one chapter per memory, the celebrations, venue and a reply page.</p>
+    <ul class="tags"><li>Scroll = turn page</li><li>Traditional</li><li>Paper &amp; gold</li></ul>
+    <div class="actions"><a href="designs/storybook/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-stories.jpg" alt=""><div class="body"><span class="num">Website 4</span><h2>The Stories</h2>
+    <p class="desc">Like Instagram stories: full-screen slides that play by themselves; tap to skip, hold to pause. Stickers, a calendar, a fun poll, heart reactions, "reply to this story" RSVP. Made for phones and WhatsApp.</p>
+    <ul class="tags"><li>Tap, no scroll</li><li>Mobile first</li><li>Playful</li></ul>
+    <div class="actions"><a href="designs/stories/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-magazine.jpg" alt=""><div class="body"><span class="num">Website 5</span><h2>The Magazine</h2>
+    <p class="desc">A fashion-magazine wedding issue: cover with masthead and cover lines, contents page, the cover story with pull quotes, an agenda with photos following your cursor, a Hyderabad guide, a reply card.</p>
+    <ul class="tags"><li>Scroll</li><li>Editorial</li><li>Modern &amp; minimal</li></ul>
+    <div class="actions"><a href="designs/magazine/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-chat.jpg" alt=""><div class="body"><span class="num">Website 6</span><h2>The Group Chat</h2>
+    <p class="desc">The invitation arrives as a family group chat: messages pop in with typing dots, then photos, a calendar card, a live location, a voice note that really plays, a poll, and an RSVP form inside the chat.</p>
+    <ul class="tags"><li>Tap replies</li><li>Mobile first</li><li>Fun &amp; familiar</li></ul>
+    <div class="actions"><a href="designs/chat/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-game.jpg" alt=""><div class="body"><span class="num">Website 7</span><h2>The Game</h2>
+    <p class="desc">A pixel-art runner game: the groom runs through Hyderabad, jumping potholes, cows and autos and collecting marigolds. Each level is one event (Haldi to Reception) and reaching the bride unlocks the invite. Has a skip button for elders.</p>
+    <ul class="tags"><li>Play</li><li>Retro pixel</li><li>Sound effects</li></ul>
+    <div class="actions"><a href="designs/game/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-world.jpg" alt=""><div class="body"><span class="num">Website 8</span><h2>The Dream World</h2>
+    <p class="desc">A 3D night world: floating islands on a starlit lake, one per event, each with a glowing mandap, and lanterns rising into the sky. Scrolling flies the camera from island to island.</p>
+    <ul class="tags"><li>Scroll</li><li>3D (Three.js)</li><li>Heaviest to load</li></ul>
+    <div class="actions"><a href="designs/world/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-flight.jpg" alt=""><div class="body"><span class="num">Website 9</span><h2>The Boarding Pass</h2>
+    <p class="desc">“Shaadi Air”: a split-flap departure board of your events, a boarding pass with the guest’s name that tilts in 3D, a jet flying the itinerary, dress codes as baggage tags and a check-in RSVP.</p>
+    <ul class="tags"><li>Scroll</li><li>Travel theme</li><li>Great for out-of-town guests</li></ul>
+    <div class="actions"><a href="designs/flight/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-envelope.jpg" alt=""><div class="body"><span class="num">Website 10</span><h2>The Envelope</h2>
+    <p class="desc">Classic stationery: the guest breaks a wax seal, the envelope opens and five cards come out onto the table (letterpress invitation with gold foil, story, celebrations, venue, reply card). The cards tilt and shimmer as you move.</p>
+    <ul class="tags"><li>Click</li><li>Elegant</li><li>Closest to a paper invite</li></ul>
+    <div class="actions"><a href="designs/envelope/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-tv.jpg" alt=""><div class="body"><span class="num">Website 11</span><h2>The Retro TV</h2>
+    <p class="desc">A 1970s TV set in a retro room. Turn the knob or swipe to change channel, with static between channels: test card, breaking news with ticker, a love-story soap, one channel per event, teletext travel info and a call-in RSVP show.</p>
+    <ul class="tags"><li>Knob / swipe</li><li>Nostalgic</li><li>Funny</li></ul>
+    <div class="actions"><a href="designs/tv/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-album.jpg" alt=""><div class="body"><span class="num">Website 12</span><h2>The Album</h2>
+    <p class="desc">Your wedding as a vinyl record release: the record slides out of the sleeve and spins while a gentle melody plays. The tracklist is your story with lyrics lighting up word by word, events are tour dates, RSVP is the ticket.</p>
+    <ul class="tags"><li>Scroll + play</li><li>Music</li><li>Retro-modern</li></ul>
+    <div class="actions"><a href="designs/album/" target="_blank" rel="noopener">Open</a></div></div></article>
+  <article class="card"><img src="assets/previews/site-map.jpg" alt=""><div class="body"><span class="num">Website 13</span><h2>The Map</h2>
+    <p class="desc">A hand-drawn treasure-map of Hyderabad. Scrolling flies along a red dotted route from the airport past Charminar and Golconda to each event pin, with a note card at every stop. Ends at “X marks the spot”.</p>
+    <ul class="tags"><li>Scroll</li><li>Illustrated</li><li>Travel tips built in</li></ul>
+    <div class="actions"><a href="designs/map/" target="_blank" rel="noopener">Open</a></div></div></article>
+</div>
+<p class="lead" style="margin-top:2rem">Add <code>?to=Name</code> to any link for a personal invite, e.g. <code>designs/stories/?to=Ramesh Uncle</code>.</p>
+
+<h1 style="margin-top:6rem;font-size:clamp(1.6rem,3vw,2.4rem)">Website 1 · colour &amp; layout variations</h1>
+<p class="lead">If you pick The Royal Scroll, these are its ready-made looks. Press <b>Use this</b> and paste the copied lines into <code>config.js</code>.</p>
+<div class="grid" id="grid"></div>
+
+<div class="how">
+  <h3>How to apply a Royal Scroll variation</h3>
+  <ol>
+    <li>Press <b>Use this</b> on the design you like. Three lines are copied.</li>
+    <li>Open <code>config.js</code> and replace the <code>theme</code>, <code>layout</code> and <code>lang</code> lines with them.</li>
+    <li>Set <code>showCustomizer: false</code> so guests don't see the Customize button.</li>
+  </ol>
+  <p style="margin-top:.8rem;opacity:.8">You can also mix your own combination with the ✦ Customize button inside any preview.</p>
+</div>
+<div class="toast" id="toast">Copied, paste into config.js</div>
+
+<script>
+const OPTIONS = [
+  ["Royal Maroon", "Deep maroon and gold, big script names over the mandap. Timeless and grand.", "royal", "classic", "horizontal", "stack", "masonry", "en"],
+  ["Nizami Emerald", "Hyderabadi emerald and gold, couple photo in a palace arch, 3D story carousel.", "nizami", "arch", "carousel", "timeline", "slider", "en"],
+  ["Temple Kumkum", "Kumkum red and turmeric, photo collage hero, event tabs, polaroid stack gallery.", "temple", "collage", "horizontal", "tabs", "polaroid", "en"],
+  ["Pastel Blush", "Soft blush and sage on light paper, arch photo, gentle and modern.", "pastel", "arch", "carousel", "tabs", "polaroid", "en"],
+  ["Midnight Gold", "Black and gold luxe, elegant capitals, 3D carousel and endless slider.", "midnight", "classic", "carousel", "stack", "slider", "en"],
+  ["Telugu Traditional", "Temple colours with the whole interface in Telugu, events on a timeline.", "temple", "classic", "horizontal", "timeline", "masonry", "te"],
+  ["Midnight Arch", "Dark luxe with the couple framed in an arch, event tabs.", "midnight", "arch", "horizontal", "tabs", "masonry", "en"],
+  ["Pastel Garden", "Light pastel with a photo collage, timeline events and photo slider.", "pastel", "collage", "horizontal", "timeline", "slider", "en"],
+];
+const LABEL = { classic: "Classic hero", arch: "Arch hero", collage: "Collage hero", horizontal: "Sideways story", carousel: "3D carousel story",
+  stack: "Stacked events", timeline: "Timeline events", tabs: "Event tabs", masonry: "Photo grid", slider: "Photo slider", polaroid: "Polaroid stack",
+  en: "English", te: "Telugu", hi: "Hindi" };
+
+const grid = document.getElementById("grid");
+OPTIONS.forEach(([name, desc, theme, hero, story, events, gallery, lang], i) => {
+  const url = `index.html?open=1&theme=${theme}&hero=${hero}&story=${story}&events=${events}&gallery=${gallery}&lang=${lang}`;
+  const snippet = `  theme: "${theme}",\n  layout: { hero: "${hero}", story: "${story}", events: "${events}", gallery: "${gallery}" },\n  lang: "${lang}",`;
+  const card = document.createElement("article");
+  card.className = "card";
+  card.innerHTML = `<img src="assets/previews/${i + 1}.jpg" alt="" loading="lazy">
+    <div class="body"><span class="num">Option ${i + 1}</span><h2></h2><p class="desc"></p>
+    <ul class="tags">${[hero, story, events, gallery, lang].map(k => `<li>${LABEL[k]}</li>`).join("")}</ul>
+    <div class="actions"><a href="${url}" target="_blank" rel="noopener">Open</a><button type="button">Use this</button></div></div>`;
+  card.querySelector("h2").textContent = name;
+  card.querySelector(".desc").textContent = desc;
+  card.querySelector("button").onclick = async () => {
+    try { await navigator.clipboard.writeText(snippet); } catch { prompt("Copy these lines into config.js:", snippet); return; }
+    const t = document.getElementById("toast"); t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 1800);
+  };
+  grid.append(card);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Cheriyal Scroll · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Gotu&family=Noto+Serif+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3201b;--deep:#7d1410;--yellow:#f5c518;--ink:#1b1010;--cream:#fbeed3;--blue:#1f4e9c;--green:#2e7d32}
+*{box-sizing:border-box;margin:0}
+body{background:#3a1a0c;color:var(--ink);font:400 1rem/1.5 Gotu,sans-serif;overflow-x:hidden}
+.stage{height:100vh;overflow:hidden;position:relative;display:flex;align-items:center}
+.track{display:flex;height:84vh;padding:0 7vw;will-change:transform}
+/* the painted cloth */
+.cloth{display:flex;height:100%;background:var(--red);border-block:2.2vh solid var(--ink);position:relative;box-shadow:0 30px 60px #0008}
+.cloth::before,.cloth::after{content:"";position:absolute;left:0;right:0;height:3.2vh;z-index:2;
+  background:linear-gradient(135deg,var(--yellow) 25%,#0000 25%) 0 0/3.2vh 3.2vh,linear-gradient(225deg,var(--yellow) 25%,#0000 25%) 0 0/3.2vh 3.2vh,var(--green)}
+.cloth::before{top:0}.cloth::after{bottom:0;transform:scaleY(-1)}
+.panel{flex:0 0 auto;width:min(78vh,88vw);height:100%;padding:6vh 3.4vh;border-right:1.2vh solid var(--ink);display:grid;grid-template-rows:auto 1fr auto;gap:1.6vh;position:relative;text-align:center}
+.panel:nth-child(even){background:#c42a22}
+.panel .tag{font:400 clamp(.8rem,2vh,1.1rem) "Yatra One";color:var(--yellow);letter-spacing:.06em}
+.panel h2{font:400 clamp(1.6rem,5vh,3rem)/1.05 "Yatra One";color:var(--cream);text-shadow:.3vh .3vh 0 var(--ink)}
+.panel h2 small{display:block;font:600 clamp(.9rem,2.4vh,1.3rem) "Noto Serif Telugu";color:var(--yellow);margin-top:.6vh}
+.panel p{color:var(--cream);font-size:clamp(.85rem,2.1vh,1.05rem)}
+.frame{position:relative;border:1vh solid var(--yellow);outline:.5vh solid var(--ink);outline-offset:-1.6vh;border-radius:45% 45% 1vh 1vh/22% 22% 1vh 1vh;overflow:hidden;background:var(--blue);min-height:0}
+.frame img{width:100%;height:100%;object-fit:cover;filter:url(#folk)}
+.frame::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .5vh var(--ink);border-radius:inherit;pointer-events:none}
+.bead{display:flex;justify-content:center;gap:1vh}
+.bead i{width:1.4vh;height:1.4vh;border-radius:50%;background:var(--yellow);border:.3vh solid var(--ink)}
+.title{background:var(--deep);place-content:center;display:grid;grid-template-rows:none;gap:2.4vh}
+.title h1{font:400 clamp(2.6rem,9vh,5.4rem)/.95 "Yatra One";color:var(--yellow);text-shadow:.5vh .5vh 0 var(--ink)}
+.title h1 em{display:block;font-style:normal;font-size:.5em;color:var(--cream);margin:.8vh 0}
+.lamp{width:12vh;margin:auto}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:.5vh 1.4vh;text-align:left;color:var(--cream);font-size:clamp(.8rem,2vh,1rem);background:#0003;padding:1.6vh 2vh;border:.4vh dashed var(--yellow)}
+.info dt{color:var(--yellow);font-family:"Yatra One"}
+a{color:var(--yellow)}
+/* wooden rollers at the screen edges */
+.roller{position:fixed;top:4vh;bottom:4vh;width:5vh;z-index:5;border-radius:2.5vh;
+  background:repeating-linear-gradient(0deg,#5a2e12 0 1.2vh,#8a4b1f 1.2vh 2.4vh);box-shadow:inset -1vh 0 1.4vh #0008,0 0 2vh #000a}
+.roller.l{left:1.4vh}.roller.r{right:1.4vh}
+.roller::before,.roller::after{content:"";position:absolute;left:50%;translate:-50% 0;width:3vh;height:3vh;border-radius:50%;background:var(--yellow);border:.4vh solid var(--ink)}
+.roller::before{top:-1.5vh}.roller::after{bottom:-1.5vh}
+.hint{position:fixed;left:50%;bottom:1.6vh;translate:-50% 0;z-index:6;color:var(--yellow);font:400 1rem "Yatra One";text-shadow:0 2px 0 #000}
+form{display:grid;gap:1.4vh;text-align:left}
+form input{font:400 1rem Gotu;padding:1.2vh 1.4vh;border:.4vh solid var(--ink);background:var(--cream);border-radius:.6vh}
+form .row{display:flex;gap:1vh}
+form button{flex:1;font:400 1rem "Yatra One";padding:1.2vh;border:.4vh solid var(--ink);border-radius:.6vh;cursor:pointer;background:var(--cream)}
+form button.yes{background:var(--yellow)}
+.rsvp-note{color:var(--yellow);min-height:1.4em}
+@media (prefers-reduced-motion:reduce){.stage{height:auto;overflow:auto}.track{height:84vh}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- flattens photos into a few bold colours, like hand-painted scroll art -->
+  <filter id="folk"><feColorMatrix type="saturate" values="1.6"/>
+    <feComponentTransfer><feFuncR type="discrete" tableValues="0.1 0.55 0.85 1"/><feFuncG type="discrete" tableValues="0.05 0.35 0.7 0.95"/><feFuncB type="discrete" tableValues="0.1 0.3 0.6 0.85"/></feComponentTransfer></filter>
+</svg>
+<div class="roller l" id="rl"></div><div class="roller r" id="rr"></div>
+<section class="stage" id="stage"><div class="track" id="track"><div class="cloth" id="cloth"></div></div></section>
+<p class="hint" id="hint">scroll to unroll the story →</p>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride;
+const beads = `<div class="bead">${"<i></i>".repeat(5)}</div>`;
+const lamp = `<svg class="lamp" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 C60 24 60 36 50 42 C40 36 40 24 50 8Z" fill="#f5c518" stroke="#1b1010" stroke-width="3"/><path d="M14 52 H86 C80 72 66 80 50 80 C34 80 20 72 14 52Z" fill="#f5c518" stroke="#1b1010" stroke-width="3"/><path d="M38 80 L32 94 H68 L62 80" fill="#e0901c" stroke="#1b1010" stroke-width="3"/><circle cx="50" cy="64" r="5" fill="#b3201b"/></svg>`;
+const panels = [
+  `<article class="panel title">${lamp}<p class="tag">${GUEST ? "For " + esc(GUEST) + " · " : ""}A painted tale from ${esc(C.city)}</p><h1>${esc(G)}<em>weds</em>${esc(B)}</h1>${beads}<p>${esc(DATE_LONG)}</p></article>`,
+  `<article class="panel info"><p class="tag">With the blessings of elders</p><div style="display:grid;place-content:center;gap:2vh"><h2>Two families<small>${esc(C.groomParents)}</small><small>${esc(C.brideParents)}</small></h2><p>request the pleasure of your company as their children begin a new chapter.</p></div>${beads}</article>`,
+  ...C.story.map((s, i) => `<article class="panel"><p class="tag">Chapter ${i + 1} · ${esc(s.year)}</p><div class="frame"><img src="${A(s.img)}" alt=""></div><div><h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div></article>`),
+  ...C.events.map(e => `<article class="panel info"><p class="tag">${esc(e.date)}</p><div class="frame"><img src="${A(e.img)}" alt=""></div><div><h2>${esc(e.name)}<small>${esc(e.local)}</small></h2><dl><dt>Time</dt><dd>${esc(e.time)}</dd><dt>Place</dt><dd>${esc(e.place)}</dd><dt>Wear</dt><dd>${esc(e.dress)}</dd>${e.live ? `<dt>Live</dt><dd><a href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "Watch" : "Link soon"}</a></dd>` : ""}</dl></div></article>`),
+  `<article class="panel info"><p class="tag">The journey</p><div style="display:grid;align-content:center;gap:1.2vh"><h2>${esc(C.venue.name)}<small>${esc(C.venue.address)}</small></h2><dl>${C.travel.slice(0, 4).map(t => `<dt>${esc(t.title)}</dt><dd>${esc(t.text)}</dd>`).join("")}</dl><p><a href="${esc(C.venue.map)}" target="_blank" rel="noopener">Open the map →</a></p></div>${beads}</article>`,
+  `<article class="panel info"><p class="tag">The last panel is yours</p><div style="display:grid;align-content:center;gap:2vh"><h2>Will you come?<small>Reply by ${esc(C.rsvp.by)}</small></h2>
+    <form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">With joy</button><button value="no">Can't come</button></div><p class="rsvp-note" aria-live="polite"></p></form>
+    <p>${esc(C.hashtag)}</p></div>${lamp}</article>`,
+];
+document.getElementById("cloth").innerHTML = panels.join("");
+wireRSVP(document.querySelector("form"));
+
+gsap.registerPlugin(ScrollTrigger);
+const track = document.getElementById("track");
+const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+if (!reduced) {
+  // the cloth slides left while the page scrolls down; rollers spin with it
+  const slide = gsap.to(track, { x: () => -dist(), ease: "none",
+    scrollTrigger: { trigger: "#stage", pin: true, scrub: 1, end: () => "+=" + dist(), invalidateOnRefresh: true,
+      onUpdate: s => { gsap.set(".roller", { backgroundPositionY: -s.progress * 900 + "px" }); gsap.to("#hint", { autoAlpha: s.progress > .02 ? 0 : 1, duration: .3, overwrite: true }); } } });
+  // each panel's picture "paints in" as it reaches the middle of the screen
+  document.querySelectorAll(".panel").forEach(p => {
+    gsap.from(p.querySelectorAll(".frame, h2, dl, form"), { y: 40, opacity: 0, scale: .94, stagger: .08, duration: .7,
+      scrollTrigger: { trigger: p, containerAnimation: slide, start: "left 80%", toggleActions: "play none none reverse" } });
+  });
+  gsap.from("#cloth", { clipPath: "inset(0 100% 0 0)", duration: 1.6, ease: "power2.inOut" });
+} else {
+  document.getElementById("stage").style.overflowX = "auto";
+}
+</script>
+</body>
+</html>

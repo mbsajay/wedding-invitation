@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Stories · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font:400 1rem/1.4 Poppins,system-ui,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent;user-select:none}
+.backdrop{position:fixed;inset:-10%;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transition:background-image .6s}
+.phone{position:fixed;left:50%;top:50%;translate:-50% -50%;height:min(100dvh,940px);aspect-ratio:9/16;max-width:100vw;overflow:hidden;background:#111;border-radius:18px;box-shadow:0 30px 90px #000a;touch-action:manipulation}
+@media (max-width:600px){.phone{border-radius:0;width:100vw;height:100dvh;aspect-ratio:auto}}
+.slide{position:absolute;inset:0;visibility:hidden;container-type:inline-size;overflow:hidden}
+.slide.on{visibility:visible}
+.slide .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide .dim{position:absolute;inset:0;background:linear-gradient(#0008,#0000 25%,#0000 55%,#000c)}
+.content{position:absolute;inset:0;padding:22cqw 7cqw 20cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:3cqw}
+.content.center{justify-content:center;align-items:center;text-align:center}
+/* chrome */
+.bars{position:absolute;top:2.5cqw;left:2.5cqw;right:2.5cqw;display:flex;gap:1cqw;z-index:5;container-type:normal}
+.bars i{flex:1;height:3px;border-radius:2px;background:#fff5;overflow:hidden}
+.bars i b{display:block;height:100%;background:#fff;transform-origin:left;transform:scaleX(0)}
+.head{position:absolute;top:6cqw;left:3.5cqw;right:3.5cqw;display:flex;align-items:center;gap:2.5cqw;z-index:5;font-size:3.6cqw}
+.head img{width:9cqw;height:9cqw;border-radius:50%;object-fit:cover;border:2px solid #fff;outline:2px solid #e1306c}
+.head b{font-weight:600}.head span{opacity:.75}
+.head .x{margin-left:auto;font-size:6cqw;opacity:.9;background:none;border:0;color:#fff;cursor:pointer}
+.phone{container-type:inline-size}
+.hint-tap{position:absolute;inset:auto 0 5cqw;text-align:center;font-size:3.2cqw;opacity:.7;z-index:5;pointer-events:none}
+.react{position:absolute;right:4cqw;bottom:5cqw;z-index:6;display:flex;gap:2cqw}
+.react button{width:11cqw;height:11cqw;border-radius:50%;border:1px solid #fff6;background:#0004;backdrop-filter:blur(6px);font-size:5.5cqw;cursor:pointer}
+.float{position:absolute;z-index:7;font-size:9cqw;pointer-events:none}
+.nav{position:fixed;top:50%;translate:0 -50%;width:3rem;height:3rem;border-radius:50%;border:0;background:#fff2;color:#fff;font-size:1.4rem;cursor:pointer}
+.nav.p{left:calc(50% - min(100dvh,940px)*9/32 - 4.5rem)}.nav.n{right:calc(50% - min(100dvh,940px)*9/32 - 4.5rem)}
+@media (max-width:900px){.nav{display:none}}
+/* type + stickers */
+.kicker{font:600 3.4cqw Poppins;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.huge{font:800 15cqw/.9 Poppins;letter-spacing:-.03em}
+.script{font:400 17cqw/.9 "Great Vibes",cursive}
+.serif{font:italic 400 5.4cqw/1.35 "Playfair Display",serif}
+.title{font:700 9cqw/1 "Playfair Display",serif}
+.sticker{display:inline-block;align-self:flex-start;background:#fff;color:#111;font:800 4.4cqw Poppins;padding:1.6cqw 3.2cqw;border-radius:2.4cqw;rotate:-4deg;box-shadow:0 4px 14px #0005}
+.center .sticker{align-self:center}
+.sticker.pink{background:#ff3b7f;color:#fff}.sticker.gold{background:#ffd35c}
+.chip{display:inline-flex;gap:1.5cqw;align-items:center;background:#0006;backdrop-filter:blur(8px);border:1px solid #fff4;border-radius:99px;padding:1.4cqw 3.4cqw;font-size:3.6cqw;align-self:flex-start;color:inherit;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:2cqw}
+.cal{background:#fff;color:#111;border-radius:4cqw;width:52cqw;overflow:hidden;box-shadow:0 10px 30px #0006;text-align:center;rotate:-5deg}
+.cal .m{background:#ff3b5c;color:#fff;font:800 5cqw Poppins;padding:2cqw;letter-spacing:.2em}
+.cal .d{font:800 26cqw/1 Poppins;padding:2cqw 0 0}
+.cal .w{font:600 4cqw Poppins;padding:0 0 4cqw;color:#666}
+.cd{display:flex;gap:2cqw}
+.cd div{background:#fff2;backdrop-filter:blur(8px);border-radius:3cqw;padding:2cqw 3cqw;text-align:center;min-width:16cqw}
+.cd b{display:block;font:800 7.5cqw/1 Poppins}.cd span{font-size:2.8cqw;opacity:.8}
+.poll{background:#fff;color:#111;border-radius:4cqw;padding:4cqw;display:grid;gap:2.4cqw;width:80cqw;box-shadow:0 8px 24px #0005}
+.poll p{font:800 4.6cqw Poppins;text-align:center}
+.poll button{position:relative;overflow:hidden;border:1.5px solid #ddd;background:#fff;border-radius:2.4cqw;padding:2.8cqw;font:600 4.2cqw Poppins;cursor:pointer;text-align:left}
+.poll button i{position:absolute;inset:0 auto 0 0;width:0;background:linear-gradient(90deg,#ff3b7f55,#ffd35c55)}
+.poll button span{position:relative}
+.poll .res{font:600 3.6cqw Poppins;text-align:center;min-height:5cqw;color:#c2185b}
+.bg-grad{position:absolute;inset:0;background:linear-gradient(140deg,#ff3b7f,#7b2ff7 50%,#ffb347);background-size:300% 300%;animation:shift 8s ease infinite}
+@keyframes shift{50%{background-position:100% 100%}}
+.reply{display:grid;gap:3cqw;width:100%}
+.reply input{width:100%;background:#0005;border:1.5px solid #fff8;color:#fff;border-radius:99px;padding:3.4cqw 5cqw;font:400 4cqw Poppins;outline:none}
+.reply input::placeholder{color:#fffa}
+.reply .row{display:flex;gap:2.5cqw}
+.reply button{flex:1;border:0;border-radius:99px;padding:3.4cqw;font:600 4cqw Poppins;cursor:pointer}
+.reply .yes{background:#fff;color:#111}.reply .no{background:#fff3;color:#fff}
+.rsvp-note{font:600 4cqw Poppins;min-height:6cqw;text-align:center}
+.linkbtn{display:inline-flex;align-items:center;gap:2cqw;background:#fff;color:#111;border-radius:3cqw;padding:3cqw 5cqw;font:600 4cqw Poppins;text-decoration:none;align-self:flex-start;box-shadow:0 6px 18px #0005}
+.center .linkbtn{align-self:center}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<button class="nav p" id="prev" aria-label="Previous">‹</button>
+<div class="phone" id="phone">
+  <div class="bars" id="bars"></div>
+  <div class="head"><img id="avatar" alt=""><b id="handle"></b><span id="when"></span><button class="x" id="mute" aria-label="Pause">❚❚</button></div>
+  <div id="slides"></div>
+  <div class="react"><button data-e="❤️" aria-label="Send love">❤️</button><button data-e="🎉" aria-label="Celebrate">🎉</button></div>
+  <p class="hint-tap" id="hint">Tap to continue →</p>
+</div>
+<button class="nav n" id="next" aria-label="Next">›</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const handle = (C.groom + ".weds." + C.bride).toLowerCase().replace(/[^a-z.]/g, "");
+document.getElementById("handle").textContent = handle;
+document.getElementById("avatar").src = A(C.heroArch);
+const W = new Date(C.date);
+const month = new Intl.DateTimeFormat("en-IN", { month: "long", timeZone: "Asia/Kolkata" }).format(W);
+const day = new Intl.DateTimeFormat("en-IN", { day: "numeric", timeZone: "Asia/Kolkata" }).format(W);
+const wk = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "Asia/Kolkata" }).format(W);
+
+// {bg, when, html, center?, dur (s), stay (don't auto-advance)}
+const S = [
+  { grad: true, when: "now", center: true, dur: 5, html: `<p class="kicker">${GUEST ? "Psst… " + esc(GUEST) : "Psst…"}</p><p class="huge">You're<br>invited</p><span class="sticker pink">to something big ✨</span>` },
+  { bg: C.heroArch, when: "2027", dur: 6, html: `<p class="kicker">Together with their families</p><p class="script">${esc(C.groom)}</p><p class="serif">&amp;</p><p class="script">${esc(C.bride)}</p><span class="sticker gold">are getting married! 💍</span>` },
+  { grad: true, when: "save the date", center: true, dur: 7, html: `<p class="kicker">Save the date</p><div class="cal"><div class="m">${esc(month.toUpperCase())}</div><div class="d">${esc(day)}</div><div class="w">${esc(wk)}</div></div><div class="cd" id="cd"></div><p class="serif">${esc(C.city)}</p>` },
+  ...C.story.map((s, i) => ({ bg: s.img, when: s.year, dur: 6, html: `<span class="sticker">${esc(s.year)}</span><p class="title">${esc(s.title)}</p><p class="serif">${esc(s.text)}</p>` })),
+  { grad: true, when: "poll", center: true, dur: 9, html: `<div class="poll"><p>Who's more excited? 🤔</p><button data-v="g"><i></i><span>${esc(C.groom)}</span></button><button data-v="b"><i></i><span>${esc(C.bride)}</span></button><p class="res"></p></div>` },
+  ...C.events.map(e => ({ bg: e.img, when: e.date, dur: 6, html: `<span class="sticker gold">${esc(e.local)}</span><p class="huge">${esc(e.name)}</p><p class="serif">${esc(e.desc)}</p><div class="chips"><span class="chip">🗓 ${esc(e.date)} · ${esc(e.time)}</span><span class="chip">📍 ${esc(e.place)}</span><span class="chip">👗 ${esc(e.dress)}</span>${e.live ? `<a class="chip" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">🔴 ${C.livestream ? "Watch live" : "Live link soon"}</a>` : ""}</div>` })),
+  { bg: C.heroImage, when: "venue", dur: 7, html: `<p class="kicker">The venue</p><p class="title">${esc(C.venue.name)}</p><p class="serif">${esc(C.venue.address)}</p><a class="linkbtn" href="${esc(C.venue.map)}" target="_blank" rel="noopener">📍 Open in Maps</a>` },
+  { bg: C.zoomImage, when: "reply", stay: true, dur: 8, html: `<p class="kicker">Reply to this story</p><p class="title">Will you be there?</p><form class="reply"><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="yes" value="yes">Yes! 🎉</button><button class="no" value="no">Can't 😢</button></div><p class="rsvp-note" aria-live="polite"></p></form><p class="serif">Kindly reply by ${esc(C.rsvp.by)}</p>` },
+  { grad: true, when: "see you", center: true, stay: true, dur: 6, html: `<p class="script">See you there</p><span class="sticker">${esc(C.hashtag)}</span><button class="linkbtn" id="replay">↺ Watch again</button>` },
+];
+
+const slidesEl = document.getElementById("slides"), bars = document.getElementById("bars");
+S.forEach(s => {
+  const d = document.createElement("section");
+  d.className = "slide";
+  d.innerHTML = (s.grad ? `<div class="bg-grad"></div>` : `<img class="bg" src="${A(s.bg)}" alt=""><div class="dim"></div>`) + `<div class="content${s.center ? " center" : ""}">${s.html}</div>`;
+  slidesEl.append(d);
+  bars.insertAdjacentHTML("beforeend", "<i><b></b></i>");
+});
+const slides = [...slidesEl.children], fills = [...bars.querySelectorAll("b")];
+wireRSVP(slidesEl.querySelector(".reply"));
+
+// countdown on the save-the-date slide
+const cdEl = document.getElementById("cd");
+const tick = () => { const t = countdown(); cdEl.innerHTML = [["d", "days"], ["h", "hrs"], ["m", "min"], ["s", "sec"]].map(([k, l]) => `<div><b>${t[k]}</b><span>${l}</span></div>`).join(""); };
+tick(); setInterval(tick, 1000);
+
+// poll: no right answer, both win
+slidesEl.querySelectorAll(".poll button").forEach(b => b.addEventListener("click", () => {
+  const poll = b.closest(".poll");
+  poll.querySelectorAll("button i").forEach(i => gsap.to(i, { width: i.parentNode === b ? "62%" : "38%", duration: .8, ease: "power3.out" }));
+  poll.querySelector(".res").textContent = "Honestly? Both. Equally. 💛";
+}));
+
+let cur = -1, bar, anim, paused = false;
+function show(i) {
+  if (i < 0 || i >= S.length) return;
+  if (cur >= 0) slides[cur].classList.remove("on");
+  cur = i;
+  const s = S[i], el = slides[i];
+  el.classList.add("on");
+  document.getElementById("when").textContent = s.when;
+  document.getElementById("backdrop").style.backgroundImage = s.grad ? "linear-gradient(140deg,#ff3b7f,#7b2ff7)" : `url("${A(s.bg)}")`;
+  document.getElementById("hint").style.display = i === 0 ? "" : "none";
+  fills.forEach((f, j) => { gsap.killTweensOf(f); gsap.set(f, { scaleX: j < i ? 1 : 0 }); });
+  bar = gsap.to(fills[i], { scaleX: 1, duration: s.dur, ease: "none", onComplete: () => !s.stay && show(cur + 1) });
+  anim?.kill();
+  const parts = el.querySelectorAll(".content > *");
+  anim = gsap.timeline()
+    .fromTo(el.querySelector(".bg"), { scale: 1.15 }, { scale: 1, duration: s.dur + 1, ease: "none" }, 0)
+    .fromTo(parts, { y: 40, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, stagger: .14, duration: .7, ease: "back.out(1.6)" }, .1);
+  if (paused) { bar.pause(); anim.pause(); }
+}
+function setPaused(p) {
+  paused = p; p ? (bar.pause(), anim.pause()) : (bar.resume(), anim.resume());
+  document.getElementById("mute").textContent = p ? "▶" : "❚❚";
+}
+
+// tap left/right to navigate, hold to pause; buttons, links and inputs behave normally
+const phone = document.getElementById("phone");
+let downAt = 0;
+const interactive = e => e.target.closest("button, a, input, form, .poll");
+phone.addEventListener("pointerdown", e => { if (interactive(e)) return; downAt = Date.now(); bar.pause(); anim.pause(); });
+phone.addEventListener("pointerup", e => {
+  if (interactive(e) || !downAt) return;
+  const held = Date.now() - downAt > 300; downAt = 0;
+  if (held) { if (!paused) { bar.resume(); anim.resume(); } return; }
+  const r = phone.getBoundingClientRect();
+  (e.clientX - r.left < r.width / 3) ? show(Math.max(0, cur - 1)) : show(cur + 1);
+});
+document.getElementById("prev").onclick = () => show(cur - 1);
+document.getElementById("next").onclick = () => show(cur + 1);
+document.getElementById("mute").onclick = () => setPaused(!paused);
+document.getElementById("replay").onclick = () => show(0);
+addEventListener("keydown", e => {
+  if (e.target.matches("input")) return;
+  if (e.key === "ArrowRight") show(cur + 1);
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+});
+
+// floating reactions
+phone.querySelectorAll(".react button").forEach(b => b.addEventListener("click", () => {
+  const r = phone.getBoundingClientRect(), br = b.getBoundingClientRect();
+  for (let k = 0; k < 6; k++) {
+    const f = document.createElement("span"); f.className = "float"; f.textContent = b.dataset.e;
+    f.style.left = br.left - r.left + "px"; f.style.top = br.top - r.top + "px"; phone.append(f);
+    gsap.to(f, { y: -gsap.utils.random(200, 420), x: gsap.utils.random(-120, 40), rotation: gsap.utils.random(-40, 40), opacity: 0, scale: gsap.utils.random(.8, 1.6),
+      duration: gsap.utils.random(1.4, 2.2), delay: k * .07, ease: "power1.out", onComplete: () => f.remove() });
+  }
+}));
+
+if (reduced) gsap.globalTimeline.timeScale(20);   // animations finish instantly; slides still advance by tap
+show(0);
+if (reduced) setPaused(true);
+</script>
+</body>
+</html>

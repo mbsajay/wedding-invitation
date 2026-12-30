@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Storybook · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a2414;--gold:#b88a3e;--red:#7a1626;--paper:#f7efe0}
+*{box-sizing:border-box;margin:0}
+body{background:#1b0f0a;color:var(--ink);font:400 1rem/1.5 "Cormorant Garamond",serif;overflow-x:hidden}
+.stage{height:100vh;display:grid;place-items:center;overflow:hidden;perspective:2600px;
+  background:radial-gradient(ellipse 60% 55% at 50% 45%,#5a3420 0%,#2a160d 55%,#120905 100%)}
+.stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background:repeating-linear-gradient(90deg,#0000 0 3px,#0002 3px 4px),repeating-linear-gradient(0deg,#0000 0 40px,#0001 40px 41px)}
+.book{--pw:min(36vw,54vh);position:relative;width:calc(var(--pw)*2);height:calc(var(--pw)*1.38);transform-style:preserve-3d}
+.shadow{position:absolute;inset:6% -3% -6%;background:#0009;filter:blur(30px);transform:translateZ(-2px);border-radius:10px}
+.leaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d}
+.page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:inline-size;
+  background:linear-gradient(90deg,#0000002e,#0000 9%),var(--paper);padding:9% 8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3cqw;border-radius:0 6px 6px 0}
+.page::after{content:"";position:absolute;inset:4cqw;border:1px solid #b88a3e66;pointer-events:none}
+.back{transform:rotateY(180deg);background:linear-gradient(270deg,#0000002e,#0000 9%),var(--paper);border-radius:6px 0 0 6px}
+.page.img{padding:0}.page.img::after{display:none}
+.page.img img{width:100%;height:100%;object-fit:cover}
+.page.img figcaption{position:absolute;left:0;right:0;bottom:0;padding:14cqw 8cqw 7cqw;background:linear-gradient(transparent,#000a);color:#fff;font:italic 5cqw "Cormorant Garamond",serif}
+.cover,.backcover{background:radial-gradient(circle at 50% 40%,#9a2234,#5c0d1a 75%);color:#e9c983}
+.cover::after,.backcover::after{border:2px solid #e9c98399;inset:5cqw;outline:1px solid #e9c98355;outline-offset:-3cqw}
+.foil{background:linear-gradient(100deg,#b88a3e,#f7e3a3 35%,#b88a3e 55%,#f0d58b 80%,#b88a3e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mandala{width:46cqw;height:46cqw;color:#e9c983;opacity:.9}
+.label{font:600 3.4cqw "Cormorant Garamond";letter-spacing:.45em;text-transform:uppercase}
+.script{font:400 17cqw/.95 "Pinyon Script",cursive}
+.script.sm{font-size:12cqw}
+.deco{font:700 6.2cqw/1.15 "Cinzel Decorative",serif;letter-spacing:.05em}
+.body{font:400 5.2cqw/1.45 "Cormorant Garamond",serif}
+.ital{font-style:italic}
+.drop::first-letter{float:left;font:700 17cqw/.8 "Cinzel Decorative";color:var(--red);margin:1.5cqw 2.5cqw 0 0}
+.drop{text-align:left}
+.year{font:700 4cqw "Cinzel Decorative";color:var(--gold);letter-spacing:.3em}
+.rule{width:30cqw;height:1px;background:var(--gold);position:relative}
+.rule::after{content:"❖";position:absolute;left:50%;top:50%;translate:-50% -55%;background:var(--paper);padding:0 2cqw;color:var(--gold);font-size:3.6cqw}
+.cover .rule::after{background:#7a1626}
+.events{gap:4.5cqw;justify-content:center}
+.ev{display:grid;gap:.4cqw;width:100%}
+.ev .script{font-size:10.5cqw}
+.ev small{font:600 3.3cqw "Cormorant Garamond";letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.ev p{font:400 4.3cqw/1.35 "Cormorant Garamond"}
+.btn{font:600 3.4cqw "Cormorant Garamond";letter-spacing:.3em;text-transform:uppercase;border:1px solid var(--red);color:var(--red);background:none;padding:2.6cqw 5cqw;cursor:pointer;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover,.btn.fill{background:var(--red);color:var(--paper)}
+form{display:grid;gap:3cqw;width:100%;position:relative;z-index:2}
+form input{width:100%;background:none;border:0;border-bottom:1px solid #3a241466;font:italic 5.4cqw "Cormorant Garamond";color:var(--ink);padding:1cqw 0;text-align:center;outline:none}
+form input:focus{border-color:var(--red)}
+form .row{display:flex;gap:3cqw;justify-content:center}
+.rsvp-note{min-height:6cqw;font:italic 4.6cqw "Cormorant Garamond";color:var(--red)}
+.counter{position:fixed;left:50%;bottom:3vh;translate:-50% 0;color:#e9c983aa;font:600 .78rem "Cormorant Garamond";letter-spacing:.4em;text-transform:uppercase;z-index:5}
+.ribbon{position:absolute;left:calc(100% - 13%);top:-2%;width:5%;height:22%;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);transform:translateZ(30px)}
+@media (max-width:760px){ .book{--pw:min(84vw,64vh)} }
+/* reduced motion: pages laid out flat in a column */
+.static .stage{height:auto;display:block;perspective:none;padding:4vh 0}
+.static .book{width:auto;height:auto;display:grid;gap:3vh;justify-items:center}
+.static .leaf{position:relative;left:auto;width:var(--pw);height:auto;display:contents}
+.static .page{position:relative;width:var(--pw);aspect-ratio:1/1.38;transform:none;inset:auto}
+.static .shadow,.static .ribbon,.static .counter{display:none}
+</style>
+</head>
+<body>
+<section class="stage"><div class="book" id="book"><div class="shadow"></div></div></section>
+<p class="counter" id="counter">Scroll to open</p>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const mandala = `<svg class="mandala" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">${
+  Array.from({ length: 16 }, (_, i) => `<ellipse cx="100" cy="55" rx="11" ry="42" transform="rotate(${i * 22.5} 100 100)"/>`).join("")}
+  <circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="6" fill="currentColor"/></svg>`;
+const E = C.events, split = Math.ceil(E.length / 2);
+const evHTML = list => list.map(e => `<div class="ev"><span class="script">${esc(e.name)}</span><small>${esc(e.date)} · ${esc(e.time)}</small><p>${esc(e.place)}<br><span class="ital">${esc(e.dress)}</span></p></div>`).join("");
+
+// each leaf = [front (right-hand page), back (left-hand page of the next spread)]
+const leaves = [
+  [`<div class="page cover">${mandala}<p class="label">The wedding of</p><p class="script foil">${esc(C.groom)} &amp; ${esc(C.bride)}</p><div class="rule"></div><p class="label">${esc(C.city)} · ${new Date(C.date).getFullYear()}</p></div>`,
+   `<div class="page back"><p class="deco">॥ శ్రీ గణేశాయ నమః ॥</p><div class="rule"></div><p class="body ital">With the blessings of our elders,</p><p class="body">${esc(C.groomParents)}</p><p class="body ital">and</p><p class="body">${esc(C.brideParents)}</p><p class="body ital">${GUEST ? "warmly invite <b>" + esc(GUEST) + "</b>" : "warmly invite you"} to the wedding of their children</p></div>`],
+  [`<div class="page"><p class="label">Together with their families</p><p class="script">${esc(C.groom)}</p><p class="deco">&amp;</p><p class="script">${esc(C.bride)}</p><div class="rule"></div><p class="body">${esc(DATE_LONG)}</p><p class="body ital">${esc(C.venue.name)}, ${esc(C.city)}</p></div>`, null],
+];
+C.story.forEach((s, i) => {
+  leaves[leaves.length - 1][1] = `<figure class="page back img"><img src="${A(s.img)}" alt=""><figcaption>${esc(s.year)}</figcaption></figure>`;
+  leaves.push([`<div class="page"><p class="year">Chapter ${i + 1} · ${esc(s.year)}</p><p class="script sm">${esc(s.title)}</p><div class="rule"></div><p class="body drop">${esc(s.text)}</p></div>`, null]);
+});
+leaves[leaves.length - 1][1] = `<div class="page back events"><p class="label">The celebrations</p>${evHTML(E.slice(0, split))}</div>`;
+leaves.push([`<div class="page events"><p class="label">Continued</p>${evHTML(E.slice(split))}</div>`,
+  `<div class="page back"><p class="label">The venue</p><p class="script sm">${esc(C.venue.name)}</p><div class="rule"></div><p class="body">${esc(C.venue.address)}</p><p class="body ital">Muhurtham at ${fmt({ hour: "numeric", minute: "2-digit" })}</p><a class="btn" href="${esc(C.venue.map)}" target="_blank" rel="noopener">Open map</a></div>`]);
+leaves.push([`<div class="page"><p class="label">Will you join us?</p><p class="script sm">Kindly reply</p><form><input name="guest" placeholder="Your name" autocomplete="name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests"><div class="row"><button class="btn fill" value="yes">Joyfully accept</button><button class="btn" value="no">Regretfully decline</button></div><p class="rsvp-note" aria-live="polite"></p></form><p class="body ital">by ${esc(C.rsvp.by)}</p></div>`,
+  `<div class="page back backcover">${mandala}<p class="script foil">${esc(C.hashtag)}</p><p class="label">See you in ${esc(C.city)}</p></div>`]);
+
+const book = document.getElementById("book");
+const n = leaves.length;
+leaves.forEach(([f, b], i) => {
+  const leaf = document.createElement("div");
+  leaf.className = "leaf";
+  leaf.style.zIndex = n - i;
+  leaf.innerHTML = f + b + (i === 0 ? `<div class="ribbon"></div>` : "");
+  book.append(leaf);
+});
+wireRSVP(book.querySelector("form"));
+
+if (reduced) document.body.classList.add("static");
+else document.fonts.ready.then(turnPages);
+
+function turnPages() {
+  gsap.registerPlugin(ScrollTrigger);
+  const els = gsap.utils.toArray(".leaf");
+  const narrow = matchMedia("(max-width:760px)").matches;   // phones: camera pans to whichever page is being read
+  const counter = document.getElementById("counter");
+  gsap.set(book, { xPercent: -25, rotateX: 18, scale: .86 });
+
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: {
+    trigger: ".stage", pin: true, scrub: 1, start: "top top", end: "+=" + n * (narrow ? 130 : 100) + "%",
+    snap: { snapTo: "labels", duration: { min: .2, max: .7 }, delay: .1, directional: false, inertia: false },
+    onUpdate: s => { const k = Math.round(s.progress * n); counter.textContent = k === 0 ? "Scroll to open" : k >= n ? "The end · scroll back to reread" : `Pages ${k * 2} – ${k * 2 + 1}`; } } });
+
+  tl.addLabel("p0");
+  let t = 0;
+  els.forEach((leaf, i) => {
+    const last = i === n - 1;
+    tl.to(leaf, { rotateY: -180, duration: 1 }, t);
+    tl.set(leaf, { zIndex: i + 1 }, t + .5);                       // flipped leaves stack on the left
+    if (i === 0) tl.to(book, { xPercent: narrow ? 25 : 0, rotateX: 0, scale: 1, duration: 1 }, t);
+    else if (last) tl.to(book, { xPercent: 25, scale: .86, rotateX: 18, duration: 1 }, t);
+    else if (narrow) tl.to(book, { xPercent: 25, duration: 1 }, t);
+    t += 1;
+    if (narrow && !last) { tl.to(book, { xPercent: -25, duration: .8 }, t + .4); t += 1.2; }   // pan to the right-hand page
+    tl.addLabel("p" + (i + 1), t);
+  });
+}
+</script>
+</body>
+</html>

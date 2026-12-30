@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Film · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#d9b46a;--sub:#ffe45c}
+*{box-sizing:border-box;margin:0}
+html,body{background:#000}
+body{color:#eee;font:400 1rem/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+img{display:block}
+/* projector furniture */
+.bar{position:fixed;left:0;right:0;height:7vh;background:#000;z-index:50;pointer-events:none}
+.bar.t{top:0}.bar.b{bottom:0}
+.grain{position:fixed;inset:-50%;z-index:49;pointer-events:none;opacity:.09;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}}
+.vignette{position:fixed;inset:0;z-index:48;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,#000c 100%)}
+.timecode{position:fixed;right:3vw;bottom:calc(7vh + 1rem);z-index:51;font:500 .75rem/1 Inter;letter-spacing:.2em;color:#fff8;mix-blend-mode:difference}
+.rec{position:fixed;left:3vw;bottom:calc(7vh + 1rem);z-index:51;font:500 .75rem/1 Inter;letter-spacing:.3em;color:#fff8}
+.rec::before{content:"";display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:#e33;margin-right:.6rem;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* scenes */
+.scene{position:relative;height:100vh;overflow:hidden}
+.frame{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.2rem;padding:0 8vw;text-align:center}
+.small{font:500 .78rem/1.6 Inter;letter-spacing:.55em;text-transform:uppercase;color:#bbb}
+.big{font:400 clamp(4.5rem,15vw,14rem)/.85 "Bebas Neue",sans-serif;letter-spacing:.02em;color:#fff}
+.mid{font:400 clamp(2.2rem,6vw,5rem)/.95 "Bebas Neue",sans-serif;letter-spacing:.06em}
+.and{font:italic 400 clamp(1.6rem,3vw,2.6rem) "Cormorant Garamond",serif;color:var(--gold)}
+.serif{font:italic 400 clamp(1.2rem,2.2vw,1.8rem)/1.4 "Cormorant Garamond",serif;color:#ddd;max-width:38rem}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.shade{position:absolute;inset:0;background:linear-gradient(#0009,#0003 40%,#000d)}
+.hint{position:absolute;bottom:calc(7vh + 2.5rem);left:50%;translate:-50% 0;font:500 .72rem Inter;letter-spacing:.4em;color:#fff9;animation:hint 2s ease-in-out infinite}
+@keyframes hint{50%{opacity:.3}}
+
+/* story chapters */
+.chapter{position:absolute;top:calc(7vh + 2rem);left:4vw;text-align:left}
+.chapter b{display:block;font:400 clamp(3rem,7vw,6rem)/.9 "Bebas Neue";color:var(--gold)}
+.ch-title{position:absolute;left:4vw;bottom:calc(7vh + 7rem);font:400 clamp(3rem,9vw,8rem)/.9 "Bebas Neue";text-align:left;max-width:70vw}
+.subtitle{position:absolute;left:50%;bottom:calc(7vh + 1.8rem);translate:-50% 0;width:min(46rem,86vw);text-align:center;
+  font:500 clamp(1rem,1.6vw,1.3rem)/1.45 Inter;color:var(--sub);text-shadow:0 2px 4px #000,0 0 2px #000}
+
+/* poster */
+.poster{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw;padding:12vh 7vw}
+.poster-img{position:relative;aspect-ratio:2/3;overflow:hidden;box-shadow:0 30px 80px #000;max-height:76vh;justify-self:center;width:100%;max-width:30rem}
+.poster-img img{width:100%;height:100%;object-fit:cover}
+.poster-img .ptitle{position:absolute;inset:auto 0 0;padding:2rem 1.2rem 1.4rem;background:linear-gradient(transparent,#000e);text-align:center}
+.poster-img .ptitle b{display:block;font:400 clamp(2.4rem,4vw,3.6rem)/.9 "Bebas Neue";letter-spacing:.04em}
+.billing{font:500 .62rem/1.5 Inter;letter-spacing:.12em;text-transform:uppercase;color:#aaa;margin-top:.7rem}
+.coming .small{color:var(--gold)}
+.coming .big{font-size:clamp(4rem,9vw,8.5rem);margin:.6rem 0}
+.cd{display:flex;gap:1.6rem;margin:1.8rem 0}
+.cd div{text-align:center}
+.cd b{display:block;font:400 clamp(2.6rem,4.5vw,4rem)/1 "Bebas Neue";color:#fff}
+.cd span{font:500 .65rem Inter;letter-spacing:.3em;color:#999}
+
+/* showtimes */
+.shows{padding:14vh 6vw;text-align:center}
+.shows h2,.rsvp h2,.loc h2{font:400 clamp(3rem,8vw,6.5rem)/.9 "Bebas Neue";margin:.6rem 0 3rem}
+.tickets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.6rem;text-align:left;max-width:80rem;margin:auto}
+.ticket{display:grid;grid-template-columns:1fr auto;background:var(--gold);color:#1a1206;border-radius:10px;position:relative;
+  -webkit-mask:radial-gradient(circle at calc(100% - 4.2rem) 0,#0000 .7rem,#000 .72rem) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 4.2rem) 100%,#0000 .7rem,#000 .72rem) bottom/100% 51% no-repeat;
+          mask:radial-gradient(circle at calc(100% - 4.2rem) 0,#0000 .7rem,#000 .72rem) top/100% 51% no-repeat,radial-gradient(circle at calc(100% - 4.2rem) 100%,#0000 .7rem,#000 .72rem) bottom/100% 51% no-repeat}
+.ticket .main{padding:1.3rem 1.4rem}
+.ticket .stub{width:4.2rem;border-left:2px dashed #1a120666;display:grid;place-items:center}
+.ticket .stub span{writing-mode:vertical-rl;font:400 1.3rem "Bebas Neue";letter-spacing:.2em}
+.ticket h3{font:400 2.4rem/.9 "Bebas Neue";letter-spacing:.04em}
+.ticket .loc-te{font:italic 1.05rem "Cormorant Garamond",serif;opacity:.8}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem .8rem;margin-top:.9rem;font-size:.82rem}
+.ticket dt{font-weight:700;letter-spacing:.15em;font-size:.65rem;padding-top:.15rem}
+.live{display:inline-block;margin-top:.8rem;font:700 .65rem Inter;letter-spacing:.2em;color:#1a1206;border:1px solid;padding:.25rem .6rem;border-radius:99px;text-decoration:none}
+
+/* location + rsvp */
+.loc{min-height:100vh;display:grid;place-content:center;justify-items:center;text-align:center;padding:12vh 6vw;position:relative;overflow:hidden}
+.loc .bg{opacity:.35}
+.loc > *:not(.bg){position:relative}
+.btn{display:inline-block;font:700 .78rem Inter;letter-spacing:.25em;text-transform:uppercase;padding:1rem 1.8rem;border:1px solid var(--gold);color:var(--gold);background:none;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover,.btn.fill{background:var(--gold);color:#000}
+.rsvp{padding:14vh 6vw;display:grid;justify-items:center;text-align:center}
+.seat{width:min(40rem,100%);background:#111;border:1px solid #333;padding:2.2rem;display:grid;gap:1.2rem;text-align:left}
+.seat label{display:grid;gap:.4rem;font:700 .65rem Inter;letter-spacing:.3em;color:#999}
+.seat input{background:#000;border:0;border-bottom:1px solid #555;color:#fff;font:400 1.3rem "Cormorant Garamond",serif;padding:.4rem 0;outline:none}
+.seat input:focus{border-color:var(--gold)}
+.seat .row{display:flex;gap:1rem;flex-wrap:wrap}
+.seat .row .btn{flex:1}
+.rsvp-note{min-height:1.5em;color:var(--gold);font:italic 1.2rem "Cormorant Garamond",serif}
+.by{margin-top:1rem;color:#888;font-size:.85rem}
+
+/* credits */
+.credits-scene{height:100vh;position:relative;overflow:hidden}
+.credits{position:absolute;left:0;right:0;top:100%;display:grid;gap:3.2rem;justify-items:center;text-align:center;padding-bottom:30vh}
+.credits div{display:grid;gap:.3rem}
+.credits .small{color:#888}
+.credits p{font:400 clamp(1.6rem,3vw,2.4rem)/1.1 "Bebas Neue";letter-spacing:.08em}
+.fin{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1rem;opacity:0}
+.fin .big{font-size:clamp(3.5rem,11vw,10rem)}
+
+@media (max-width:800px){
+  .poster{grid-template-columns:1fr}
+  .ch-title{max-width:92vw;bottom:calc(7vh + 8.5rem)}
+}
+/* reduced motion: everything visible, nothing pinned */
+.static .frame{position:relative;min-height:60vh}
+.static .scene{height:auto;min-height:100vh}
+.static .credits{position:relative;top:0;padding:10vh 0}
+.static .fin{position:relative;opacity:1;padding:10vh 0}
+.static .credits-scene{height:auto}
+</style>
+</head>
+<body>
+<div class="bar t"></div><div class="bar b"></div><div class="grain"></div><div class="vignette"></div>
+<div class="rec">REC</div><div class="timecode" id="tc">00:00:00:00</div>
+<main id="film"></main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const ev = C.events;
+
+document.getElementById("film").innerHTML = `
+<section class="scene" id="open">
+  <div class="frame f1"><p class="small">${GUEST ? "A private screening for " + esc(GUEST) : "A private screening"}</p></div>
+  <div class="frame f2"><p class="small">The families of</p><p class="serif">${esc(C.groomParents)}<br>&amp;<br>${esc(C.brideParents)}</p><p class="small">present</p></div>
+  <div class="frame f3"><p class="small">A ${esc(C.city)} love story</p></div>
+  <p class="hint">Scroll to play ▶</p>
+</section>
+
+<section class="scene" id="star">
+  <img class="bg" src="${A(C.heroImage)}" alt="">
+  <div class="shade"></div>
+  <div class="frame f1"><p class="small">Starring</p></div>
+  <div class="frame f2"><h1 class="big">${esc(C.groom)}</h1><p class="and">and</p><h1 class="big">${esc(C.bride)}</h1></div>
+</section>
+
+${C.story.map((s, i) => `
+<section class="scene story">
+  <img class="bg" src="${A(s.img)}" alt="">
+  <div class="shade"></div>
+  <p class="chapter small">Chapter<b>${roman[i] || i + 1}</b>${esc(s.year)}</p>
+  <h2 class="ch-title">${esc(s.title)}</h2>
+  <p class="subtitle">${esc(s.text)}</p>
+</section>`).join("")}
+
+<section class="poster">
+  <div class="poster-img">
+    <img src="${A(C.zoomImage)}" alt="${esc(C.groom)} and ${esc(C.bride)}">
+    <div class="ptitle"><b>${esc(C.groom)} &amp; ${esc(C.bride)}</b>
+      <p class="billing">The families of ${esc(C.groomParents)} and ${esc(C.brideParents)} present · a ${esc(C.city)} production · ${ev.length} events · one muhurtham · ${esc(C.hashtag)}</p></div>
+  </div>
+  <div class="coming">
+    <p class="small">Coming to ${esc(C.city)}</p>
+    <p class="big">${DATE_DOTS}</p>
+    <p class="serif">${esc(DATE_LONG)} · ${esc(C.venue.name)}</p>
+    <div class="cd" id="cd"></div>
+    <a class="btn fill" href="#rsvp">Reserve your seat</a>
+  </div>
+</section>
+
+<section class="shows">
+  <p class="small">Now showing</p>
+  <h2>Showtimes</h2>
+  <div class="tickets">${ev.map((e, i) => `
+    <article class="ticket">
+      <div class="main">
+        <h3>${esc(e.name)}</h3><p class="loc-te">${esc(e.local)}</p>
+        <dl><dt>DATE</dt><dd>${esc(e.date)}</dd><dt>TIME</dt><dd>${esc(e.time)}</dd><dt>SCREEN</dt><dd>${esc(e.place)}</dd><dt>DRESS</dt><dd>${esc(e.dress)}</dd></dl>
+        ${e.live ? `<a class="live" href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">● ${C.livestream ? "Watch live" : "Live link soon"}</a>` : ""}
+      </div>
+      <div class="stub"><span>ADMIT ALL · 0${i + 1}</span></div>
+    </article>`).join("")}</div>
+</section>
+
+<section class="loc">
+  <img class="bg" src="${A(C.heroImage)}" alt="">
+  <p class="small">Filmed on location</p>
+  <h2>${esc(C.venue.name)}</h2>
+  <p class="serif">${esc(C.venue.address)}</p><br>
+  <a class="btn" href="${esc(C.venue.map)}" target="_blank" rel="noopener">Get directions</a>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <p class="small">Premiere night</p>
+  <h2>Reserve your seat</h2>
+  <form class="seat">
+    <label>NAME<input name="guest" autocomplete="name" required></label>
+    <label>SEATS<input name="count" type="number" min="1" max="10" value="1"></label>
+    <div class="row"><button class="btn fill" value="yes">I'll be there</button><button class="btn" value="no">Can't make it</button></div>
+    <p class="rsvp-note" aria-live="polite"></p>
+  </form>
+  <p class="by">Kindly respond by ${esc(C.rsvp.by)}</p>
+</section>
+
+<section class="credits-scene">
+  <div class="credits">
+    <div><p class="small">Directed by</p><p>Destiny</p></div>
+    <div><p class="small">Produced by</p><p>${esc(C.groomParents)}</p><p>${esc(C.brideParents)}</p></div>
+    <div><p class="small">Leading roles</p><p>${esc(C.groom)}</p><p>${esc(C.bride)}</p></div>
+    <div><p class="small">Musical score</p><p>Nadaswaram &amp; dhol</p></div>
+    <div><p class="small">Catering</p><p>Hyderabadi dum biryani</p></div>
+    <div><p class="small">Filmed on location</p><p>${esc(C.venue.name)}, ${esc(C.city)}</p></div>
+    <div><p class="small">Special thanks</p><p>${GUEST ? esc(GUEST) : "You"}</p></div>
+  </div>
+  <div class="fin"><p class="small">${esc(C.hashtag)}</p><p class="big">The beginning</p></div>
+</section>`;
+
+const cd = document.getElementById("cd");
+const tick = () => { const t = countdown(); cd.innerHTML = [["d", "Days"], ["h", "Hours"], ["m", "Min"], ["s", "Sec"]].map(([k, l]) => `<div><b>${String(t[k]).padStart(2, "0")}</b><span>${l}</span></div>`).join(""); };
+tick(); setInterval(tick, 1000);
+wireRSVP(document.querySelector(".seat"));
+
+if (reduced) document.body.classList.add("static");
+else document.fonts.ready.then(play);
+
+function play() {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  // running timecode = scroll position as film time
+  const tc = document.getElementById("tc");
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: s => {
+    const f = Math.round(s.progress * 24 * 60 * 3); // three-minute "reel"
+    const p = n => String(n).padStart(2, "0");
+    tc.textContent = `00:${p(Math.floor(f / 1440))}:${p(Math.floor(f / 24) % 60)}:${p(f % 24)}`;
+  } });
+
+  // projector flicker on load
+  gsap.fromTo("#open .f1", { opacity: 0 }, { keyframes: { opacity: [0, .7, .1, .9, .3, 1] }, duration: 1.6, ease: "none" });
+
+  // frames that fade one after another inside a pinned scene
+  function sequence(scene, extra) {
+    const frames = scene.querySelectorAll(".frame");
+    const tl = gsap.timeline({ scrollTrigger: { trigger: scene, pin: true, scrub: 1, start: "top top", end: "+=" + frames.length * 90 + "%" } });
+    frames.forEach((f, i) => {
+      if (i > 0) tl.fromTo(f, { opacity: 0, y: 30, letterSpacing: "0.4em" }, { opacity: 1, y: 0, letterSpacing: "0em", duration: 1 });
+      tl.to({}, { duration: .8 });                                   // hold
+      if (i < frames.length - 1) tl.to(f, { opacity: 0, y: -30, duration: .7 });
+    });
+    if (extra) extra(tl);
+    return tl;
+  }
+  gsap.set("#open .frame:not(.f1), #star .frame:not(.f1)", { opacity: 0 });
+  sequence(document.getElementById("open"), tl => tl.to("#open .hint", { opacity: 0, duration: .3 }, 0));
+  sequence(document.getElementById("star"), tl => tl.fromTo("#star .bg", { scale: 1.35, filter: "brightness(.3)" }, { scale: 1, filter: "brightness(.8)", duration: tl.duration(), ease: "none" }, 0));
+
+  // story chapters: Ken Burns + title + subtitles that type in
+  gsap.utils.toArray(".story").forEach(sc => {
+    const title = SplitText.create(sc.querySelector(".ch-title"), { type: "chars", mask: "chars" });
+    const sub = SplitText.create(sc.querySelector(".subtitle"), { type: "chars" });
+    gsap.timeline({ scrollTrigger: { trigger: sc, pin: true, scrub: 1, start: "top top", end: "+=160%" } })
+      .fromTo(sc.querySelector(".bg"), { scale: 1.25, xPercent: -3 }, { scale: 1.02, xPercent: 3, ease: "none", duration: 4 }, 0)
+      .from(sc.querySelector(".chapter"), { opacity: 0, x: -40, duration: .6 }, .2)
+      .from(title.chars, { yPercent: 110, stagger: .04, duration: .6 }, .4)
+      .from(sub.chars, { opacity: 0, stagger: .012, duration: .01, ease: "none" }, 1.3)
+      .to([sc.querySelector(".chapter"), sc.querySelector(".ch-title"), sc.querySelector(".subtitle")], { opacity: 0, duration: .5 }, 3.5);
+  });
+
+  // poster slides in like a lightbox
+  gsap.timeline({ scrollTrigger: { trigger: ".poster", start: "top 70%" } })
+    .from(".poster-img", { clipPath: "inset(50% 0 50% 0)", duration: 1.2, ease: "expo.inOut" })
+    .from(".poster-img img", { scale: 1.4, duration: 1.6, ease: "expo.out" }, "<.3")
+    .from(".coming > *", { opacity: 0, y: 40, stagger: .12, duration: .8 }, "<");
+
+  ScrollTrigger.batch(".ticket", { start: "top 88%", once: true,
+    onEnter: b => gsap.from(b, { y: 120, rotation: () => gsap.utils.random(-8, 8), opacity: 0, stagger: .12, duration: 1, ease: "back.out(1.4)" }) });
+
+  gsap.from(".loc h2", { scale: 2.2, opacity: 0, ease: "power2.out", scrollTrigger: { trigger: ".loc", start: "top 80%", end: "center center", scrub: 1 } });
+  gsap.from(".seat", { y: 80, opacity: 0, duration: 1, scrollTrigger: { trigger: ".rsvp", start: "top 70%" } });
+
+  // end credits roll, then "The beginning"
+  const credits = document.querySelector(".credits");
+  gsap.timeline({ scrollTrigger: { trigger: ".credits-scene", pin: true, scrub: 1, start: "top top", end: () => "+=" + (credits.offsetHeight + innerHeight), invalidateOnRefresh: true } })
+    .to(credits, { y: () => -(credits.offsetHeight + innerHeight), ease: "none", duration: 5 })
+    .to(".fin", { opacity: 1, duration: .8 }, 4.4)
+    .from(".fin .big", { letterSpacing: "0.5em", duration: .8 }, 4.4);
+}
+</script>
+</body>
+</html>

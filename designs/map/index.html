@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Map · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3e7cc;--ink:#4a3423;--red:#a3271f;--water:#9fc7cf}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.1rem/1.5 "IM Fell English",serif;overflow-x:hidden}
+.mapsec{height:100vh;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 50%,#0000 55%,#7a5a3540 100%),var(--paper)}
+svg#map{position:absolute;inset:0;width:100%;height:100%}
+.hand{font-family:Caveat,cursive}
+.card{position:absolute;right:4vw;top:50%;translate:0 -50%;width:min(24rem,86vw);background:#fbf4e2;border:1px solid #4a342355;padding:1.6rem 1.6rem 1.4rem;box-shadow:6px 8px 0 #4a34231f,0 20px 40px #0002;opacity:0;visibility:hidden;rotate:1deg}
+.card::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;translate:-50% 0;background:#e9d7a7cc;rotate:-3deg;box-shadow:0 1px 2px #0002}
+.card .no{font:700 1rem Caveat;color:var(--red)}
+.card h2{font:400 2.2rem/1 "IM Fell English SC";margin:.2rem 0 .1rem}
+.card h2 small{font:500 1.3rem Caveat;color:var(--red);margin-left:.4rem}
+.card p{font-size:1.02rem}
+.card img{width:100%;height:9.5rem;object-fit:cover;filter:sepia(.35);margin:.7rem 0;border:4px solid #fff;box-shadow:0 2px 6px #0003}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;font-size:.98rem;margin-top:.5rem}
+.card dt{font:700 1.05rem Caveat;color:var(--red)}
+.card a{color:var(--red)}
+.title{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;background:#fbf4e2ee;border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:5px;padding:2rem 3rem;box-shadow:0 20px 50px #0003}
+.title p{font:400 1rem "IM Fell English SC";letter-spacing:.25em}
+.title h1{font:700 clamp(2.6rem,6vw,4.6rem)/1 Caveat;color:var(--red);margin:.4rem 0}
+.title i{display:block;margin-top:.4rem}
+.scroll-hint{position:absolute;left:50%;bottom:4vh;translate:-50% 0;font:700 1.3rem Caveat;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{translate:-50% 8px}}
+.legend{position:absolute;left:3vw;bottom:3vh;font:500 1.1rem Caveat;background:#fbf4e2cc;padding:.5rem .9rem;border:1px solid #4a342344}
+.after{padding:14vh 6vw;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;max-width:72rem;margin:auto}
+.after h2{font:700 clamp(2.6rem,5vw,4rem)/1 Caveat;color:var(--red)}
+.after .names{font:400 clamp(1.8rem,3.4vw,2.6rem)/1.1 "IM Fell English SC"}
+form{background:#fbf4e2;border:1px solid #4a342355;padding:2rem;display:grid;gap:1rem;box-shadow:6px 8px 0 #4a34231f;rotate:-1deg}
+form label{display:grid;gap:.2rem;font:700 1.2rem Caveat}
+form input{background:none;border:0;border-bottom:1.5px dashed var(--ink);font:400 1.3rem "IM Fell English";color:var(--ink);padding:.3rem 0;outline:none}
+form .row{display:flex;gap:.8rem;flex-wrap:wrap}
+form button{flex:1;font:700 1.3rem Caveat;padding:.6rem 1rem;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+form button.yes{background:var(--red);border-color:var(--red);color:#fbf4e2}
+.rsvp-note{min-height:1.5em;font:700 1.2rem Caveat;color:var(--red)}
+@media (max-width:760px){
+  .card{right:50%;translate:50% 0;top:auto;bottom:3vh;rotate:0deg;padding:1.1rem 1.2rem}
+  .card img{height:6.5rem}
+  .after{grid-template-columns:1fr}
+  .legend{display:none}
+}
+</style>
+</head>
+<body>
+<section class="mapsec" id="mapsec">
+  <svg id="map" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated map of the wedding route">
+    <defs>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="8" stroke="#4a342314" stroke-width="2"/></pattern>
+      <pattern id="waves" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 q6 -4 12 0 t12 0" fill="none" stroke="#ffffff88" stroke-width="1.2"/></pattern>
+      <filter id="rough"><feTurbulence baseFrequency=".04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    </defs>
+    <rect x="-500" y="-500" width="2000" height="1800" fill="#efe0bd"/>
+    <rect x="-500" y="-500" width="2000" height="1800" fill="url(#hatch)"/>
+    <g id="world" filter="url(#rough)"></g>
+    <g id="routes" fill="none" stroke="#a3271f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"></g>
+    <g id="pins"></g>
+  </svg>
+  <div class="title" id="title"></div>
+  <p class="scroll-hint hand" id="hint">scroll to follow the route ↓</p>
+  <p class="legend">♥ events &nbsp; ✦ places to see &nbsp; ✈ airport &nbsp;·&nbsp; not to scale</p>
+  <div id="cards"></div>
+</section>
+
+<section class="after" id="reply">
+  <div>
+    <h2>X marks the spot</h2>
+    <p class="names" id="anames"></p>
+    <p id="adetail"></p>
+    <p style="margin-top:1rem"><a id="amap" target="_blank" rel="noopener" style="color:var(--red)">Open the real map →</a></p>
+  </div>
+  <form><label>Your name<input name="guest" autocomplete="name"></label><label>Travelling party<input name="count" type="number" min="1" max="10" value="1"></label>
+    <div class="row"><button class="yes" value="yes">We'll be there</button><button value="no">Can't make the trip</button></div><p class="rsvp-note" aria-live="polite"></p></form>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+const G = C.groom, B = C.bride, E = C.events, T = C.travel;
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; parent?.append(n); return n; };
+
+// ---- the illustrated city (stylised, not to scale) ----
+const world = document.getElementById("world");
+el("path", { d: "M-100 520 C150 500 330 575 500 535 S820 470 1100 505", fill: "none", stroke: "#9fc7cf", "stroke-width": 16, "stroke-linecap": "round" }, world);
+el("path", { d: "M-100 520 C150 500 330 575 500 535 S820 470 1100 505", fill: "none", stroke: "url(#waves)", "stroke-width": 16 }, world);
+el("ellipse", { cx: 575, cy: 345, rx: 52, ry: 78, transform: "rotate(-18 575 345)", fill: "#9fc7cf", stroke: "#4a3423", "stroke-width": 1.5 }, world);
+el("ellipse", { cx: 575, cy: 345, rx: 52, ry: 78, transform: "rotate(-18 575 345)", fill: "url(#waves)" }, world);
+["M120 300 C300 320 420 380 600 420 S860 430 1000 400", "M460 100 C470 300 480 500 520 800", "M200 650 C380 640 600 640 900 600", "M300 120 C330 260 380 360 470 410"].forEach(d =>
+  el("path", { d, fill: "none", stroke: "#d9c08a", "stroke-width": 6, "stroke-linecap": "round" }, world));
+const labels = [["HITEC City", 220, 225], ["Jubilee Hills", 330, 300], ["Banjara Hills", 420, 440], ["Secunderabad", 680, 230], ["Old City", 610, 640], ["Hussain Sagar", 575, 450], ["Musi", 760, 470]];
+labels.forEach(([t, x, y]) => el("text", { x, y, "text-anchor": "middle", class: "hand", "font-size": 22, fill: "#4a3423b0" }, world, t));
+// landmarks (little drawings)
+function charminar(x, y) { const g = el("g", { transform: `translate(${x} ${y})`, fill: "#e8d2a0", stroke: "#4a3423", "stroke-width": 1.6 }, world);
+  el("rect", { x: -18, y: -16, width: 36, height: 22 }, g); el("path", { d: "M-7 6 v-9 a7 7 0 0 1 14 0 v9", fill: "#4a342333" }, g);
+  [-18, -7, 7, 18].forEach(m => { el("rect", { x: m - 2.5, y: -42, width: 5, height: 28 }, g); el("circle", { cx: m, cy: -44, r: 3.5 }, g); }); }
+function fort(x, y) { const g = el("g", { transform: `translate(${x} ${y})`, fill: "#dcc795", stroke: "#4a3423", "stroke-width": 1.6 }, world);
+  el("path", { d: "M-45 10 Q0 -45 45 10 Z" }, g); el("path", { d: "M-22 -12 h44 v-8 h-6 v4 h-6 v-4 h-6 v4 h-6 v-4 h-6 v4 h-6 v-4 h-8 Z" }, g); }
+function plane(x, y) { el("text", { x, y, "text-anchor": "middle", "font-size": 34, fill: "#4a3423" }, world, "✈"); el("text", { x, y: y + 26, "text-anchor": "middle", class: "hand", "font-size": 20, fill: "#4a3423" }, world, "Airport (HYD)"); }
+function buddha(x, y) { const g = el("g", { transform: `translate(${x} ${y})`, fill: "#f6f0e0", stroke: "#4a3423", "stroke-width": 1.3 }, world);
+  el("rect", { x: -6, y: -2, width: 12, height: 5 }, g); el("path", { d: "M-4 -2 v-14 a4 4 0 0 1 8 0 v14 Z" }, g); el("circle", { cx: 0, cy: -19, r: 3 }, g); }
+charminar(600, 600); fort(230, 430); plane(600, 745); buddha(575, 348);
+// compass
+const comp = el("g", { transform: "translate(905 110)", stroke: "#4a3423", "stroke-width": 1.4 }, world);
+el("circle", { r: 34, fill: "#fbf4e2" }, comp); el("path", { d: "M0 -44 L8 0 L0 44 L-8 0 Z", fill: "#a3271f" }, comp); el("path", { d: "M-44 0 L0 8 L44 0 L0 -8 Z", fill: "#4a3423" }, comp);
+el("text", { y: -50, "text-anchor": "middle", "font-size": 18, class: "hand", fill: "#4a3423", stroke: "none" }, comp, "N");
+// sea-serpent-free border
+el("rect", { x: 10, y: 10, width: 980, height: 780, fill: "none", stroke: "#4a3423", "stroke-width": 3 }, world);
+el("rect", { x: 20, y: 20, width: 960, height: 760, fill: "none", stroke: "#4a3423", "stroke-width": 1 }, world);
+
+// ---- stops: travel tips at landmarks, then every event ----
+const venueRing = (i, n) => [470 + Math.cos(i / n * 6.283) * 26, 410 + Math.sin(i / n * 6.283) * 20];
+const stops = [
+  { x: 600, y: 735, z: 3, icon: "✈", no: "Arrive", title: T[0]?.title || "Getting here", text: T[0]?.text || "" },
+  { x: 600, y: 590, z: 3.4, icon: "✦", no: "Stop", title: T[3]?.title || "Charminar", text: T[3]?.text || "", extra: "Charminar & Laad Bazaar" },
+  { x: 230, y: 420, z: 3, icon: "✦", no: "Stop", title: T[4]?.title || "Explore", text: T[4]?.text || "", extra: "Golconda Fort" },
+  ...E.map((e, i) => {
+    const [x, y] = i === 0 ? [345, 318] : venueRing(i - 1, Math.max(1, E.length - 1));
+    return { x, y, z: i === 0 ? 4 : 6, icon: "♥", ev: e, no: `Event ${i + 1}` };
+  }),
+];
+const pins = document.getElementById("pins"), routes = document.getElementById("routes");
+stops.forEach((s, i) => {
+  const g = el("g", { transform: `translate(${s.x} ${s.y}) scale(.6)`, class: "pin" }, el("g", {}, pins));
+  if (s.ev) { el("path", { d: "M0 0 C-10 -12 -10 -22 0 -22 C10 -22 10 -12 0 0 Z", fill: "#a3271f", stroke: "#4a3423", "stroke-width": 1 }, g); el("circle", { cy: -15, r: 3.6, fill: "#fbf4e2" }, g); }
+  else el("circle", { r: 6, fill: "#fbf4e2", stroke: "#a3271f", "stroke-width": 2.5 }, g);
+  if (i > 0) {
+    const p = stops[i - 1], mx = (p.x + s.x) / 2 + (s.y - p.y) * .25, my = (p.y + s.y) / 2 - (s.x - p.x) * .25;
+    el("path", { d: `M${p.x} ${p.y} Q${mx} ${my} ${s.x} ${s.y}`, "vector-effect": "non-scaling-stroke" }, routes);
+  }
+});
+
+// ---- cards ----
+document.getElementById("title").innerHTML = `<p>${GUEST ? "A map for " + esc(GUEST) : "A map to the wedding of"}</p><h1>${esc(G)} &amp; ${esc(B)}</h1><p>${esc(C.city)} · ${esc(DATE_LONG)}</p><i>Follow the red dotted line.</i>`;
+document.getElementById("cards").innerHTML = stops.map(s => s.ev
+  ? `<article class="card"><span class="no">${esc(s.no)} ${s.icon}</span><h2>${esc(s.ev.name)}<small>${esc(s.ev.local)}</small></h2><img src="${A(s.ev.img)}" alt=""><p>${esc(s.ev.desc)}</p>
+     <dl><dt>When</dt><dd>${esc(s.ev.date)} · ${esc(s.ev.time)}</dd><dt>Where</dt><dd>${esc(s.ev.place)}</dd><dt>Wear</dt><dd>${esc(s.ev.dress)}</dd>${s.ev.live ? `<dt>Live</dt><dd><a href="${esc(C.livestream || "#")}" target="_blank" rel="noopener">${C.livestream ? "Watch the stream" : "Link coming soon"}</a></dd>` : ""}</dl></article>`
+  : `<article class="card"><span class="no">${esc(s.no)} ${s.icon}</span><h2>${esc(s.extra || s.title)}</h2>${s.extra ? `<p><b>${esc(s.title)}:</b> ${esc(s.text)}</p>` : `<p>${esc(s.text)}</p>`}</article>`).join("");
+document.getElementById("anames").innerHTML = `${esc(G)} &amp; ${esc(B)}`;
+document.getElementById("adetail").textContent = `${DATE_LONG} · ${C.venue.name}, ${C.venue.address}. Kindly reply by ${C.rsvp.by}.`;
+document.getElementById("amap").href = C.venue.map;
+wireRSVP(document.querySelector("#reply form"));
+
+// ---- camera: tween the SVG viewBox from stop to stop while the route draws ----
+const svg = document.getElementById("map");
+const vb = (x, y, z) => { const w = 1000 / z, h = 800 / z; return `${x - w / 2} ${y - h / 2} ${w} ${h}`; };
+const cards = [...document.querySelectorAll(".card")], segs = [...routes.children], pinEls = [...pins.children];  // outer <g> per pin, so the GSAP scale keeps the inner position
+if (reduced) {
+  document.getElementById("hint").remove();
+  cards.forEach(c => Object.assign(c.style, { position: "relative", opacity: 1, visibility: "visible", translate: "none", right: "auto", top: "auto", margin: "2rem auto" }));
+  document.getElementById("mapsec").style.height = "auto";
+} else {
+  gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin);
+  gsap.set(segs, { drawSVG: "0%" });
+  gsap.set(pinEls, { scale: 0, transformOrigin: "50% 100%" });
+  const tl = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: "#mapsec", pin: true, scrub: 1, start: "top top", end: "+=" + stops.length * 110 + "%" } });
+  tl.to("#title", { opacity: 0, scale: .9, duration: .5 }).to("#hint", { opacity: 0, duration: .3 }, 0);
+  stops.forEach((s, i) => {
+    const at = tl.duration();
+    if (i > 0) { tl.to(cards[i - 1], { autoAlpha: 0, y: -20, duration: .3 }, at); tl.to(segs[i - 1], { drawSVG: "100%", duration: 1, ease: "none" }, at); }
+    tl.to(svg, { attr: { viewBox: vb(s.x + (innerWidth > 760 ? 1000 / s.z * .18 : 0), s.y + (innerWidth > 760 ? 0 : 800 / s.z * .2), s.z) }, duration: 1 }, at);
+    tl.to(pinEls[i], { scale: 1, duration: .4, ease: "back.out(3)" }, at + .8);
+    tl.fromTo(cards[i], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .4 }, at + .9);
+    tl.to({}, { duration: .9 });
+  });
+  tl.to(cards[cards.length - 1], { autoAlpha: 0, duration: .3 }).to(svg, { attr: { viewBox: vb(500, 420, 1.05) }, duration: 1.2 }, "<");
+}
+</script>
+</body>
+</html>
