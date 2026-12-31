@@ -9,12 +9,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-body{background:#1c0a0c;color:#f6e7c8;font:400 1.1rem/1.5 "Cormorant Garamond",serif;padding:4rem 5vw 6rem}
+body{background:radial-gradient(ellipse 80% 50% at 50% 0,#5a1a2244,#0000 70%) no-repeat,#1c0a0c;color:#f6e7c8;font:400 1.1rem/1.5 "Cormorant Garamond",serif;padding:4rem 5vw 6rem}
 h1{font:600 clamp(2rem,4vw,3.2rem)/1.1 Cinzel,serif;text-align:center;color:#e8c77a}
 .lead{text-align:center;max-width:46rem;margin:1rem auto 3rem;opacity:.85}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr));gap:2rem}
 .card{background:#2a1215;border:1px solid #e8c77a33;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px #0008}
+.card:hover{transform:translateY(-6px);box-shadow:0 24px 50px #000a,0 0 0 1px #e8c77a66;border-color:#e8c77a66}
+.card img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.card:hover img{transform:scale(1.04)}
 .card img{width:100%;aspect-ratio:762/392;object-fit:cover;display:block}
 .body{padding:1.2rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:.6rem;flex:1}
 .num{font:400 .8rem Cinzel,serif;letter-spacing:.2em;color:#e8c77a}
@@ -33,6 +35,7 @@ code{font:.95rem Consolas,monospace;color:#e8c77a}
 .toast{position:fixed;left:50%;bottom:2rem;translate:-50% 0;background:#e8c77a;color:#2a1215;padding:.7rem 1.4rem;border-radius:99px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.show{opacity:1}
 </style>
+<link rel="stylesheet" href="designs/polish.css">
 </head>
 <body>
 <h1>Choose your website</h1>
@@ -190,5 +193,6 @@ OPTIONS.forEach(([name, desc, theme, hero, story, events, gallery, lang], i) => 
   grid.append(card);
 });
 </script>
+<div class="grain" aria-hidden="true"></div>
 </body>
 </html>

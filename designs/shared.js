@@ -1,5 +1,9 @@
 /* Small helpers shared by every design in /designs. Content comes from ../../config.js */
 const C = window.CONFIG;
+/* shared finishing layer (typography, focus rings, film grain) */
+document.head.insertAdjacentHTML("beforeend", '<link rel="stylesheet" href="../polish.css">');
+const addGrain = () => document.body.insertAdjacentHTML("beforeend", '<div class="grain" aria-hidden="true"></div>');
+document.body ? addGrain() : document.addEventListener("DOMContentLoaded", addGrain);
 const A = p => (/^(https?:|data:|\/)/.test(p) ? p : "../../" + p);          // asset path from a design folder
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const WED = new Date(C.date);

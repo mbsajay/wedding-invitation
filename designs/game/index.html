@@ -8,9 +8,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+Telugu:wght@600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
-html,body{height:100%;background:#120b1e;overflow:hidden}
+html,body{height:100%;background:radial-gradient(ellipse at 50% 40%,#3a1f5c 0%,#120b1e 60%,#07040c 100%);overflow:hidden}
 body{font:400 12px/1.8 "Press Start 2P","Noto Sans Telugu",monospace;color:#fff;display:grid;place-items:center;user-select:none;-webkit-tap-highlight-color:transparent}
-.wrap{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;touch-action:manipulation}
+.wrap{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;touch-action:manipulation;box-shadow:0 0 0 3px #000,0 0 0 7px #ffd35c,0 0 0 10px #000,0 30px 80px -10px #000c,0 0 120px #ff8f0033}
+.wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#0000 0 2px,#00000022 2px 3px),radial-gradient(ellipse at center,#0000 60%,#0006 100%);z-index:1}
+.hud,.overlay{z-index:2}
+@media (max-aspect-ratio:16/9){.wrap{box-shadow:none}}
 canvas{width:100%;height:100%;image-rendering:pixelated;display:block;cursor:pointer}
 .hud{position:absolute;top:2.2%;left:2.5%;right:2.5%;display:flex;justify-content:space-between;align-items:center;font-size:clamp(8px,1.4vw,14px);text-shadow:2px 2px 0 #000;pointer-events:none}
 .hud .btns{display:flex;gap:.6em;pointer-events:auto}
@@ -150,20 +153,38 @@ function update(dt) {
   }
 }
 
+function mix(a, b, f) {   // blend two #rrggbb colours
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), B = p(b);
+  return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * f).toString(16).padStart(2, "0")).join("");
+}
 function draw() {
   const night = NIGHT[level % 5], [s1, s2] = SKIES[level % 5];
   ctx.save();
   if (shake) ctx.translate((Math.random() - .5) * 4, (Math.random() - .5) * 3);
-  const g = ctx.createLinearGradient(0, 0, 0, GROUND); g.addColorStop(0, s1); g.addColorStop(1, s2);
-  ctx.fillStyle = g; ctx.fillRect(-4, -4, 328, 188);
-  if (night) { ctx.fillStyle = "#fff"; stars.forEach(s => (Math.sin(t * 3 + s.x) > -.3) && ctx.fillRect(s.x, s.y, 1, 1)); ctx.fillStyle = "#fff8e1"; ctx.beginPath(); ctx.arc(270, 30, 10, 0, 7); ctx.fill(); }
-  else { ctx.fillStyle = "#fff6"; ctx.beginPath(); ctx.arc(260, 34, 16, 0, 7); ctx.fill(); }
-  // far skyline (parallax .3) + landmark (parallax .45)
-  ctx.fillStyle = night ? "#1a1033" : "#00000022";
-  skyline.forEach(b => { const x = b.x - dist * .3; if (x > -30 && x < 330) ctx.fillRect(x, GROUND - b.h, b.w, b.h); });
-  drawLandmark(LANDMARKS[level % 5], 230 - dist * .45 + LEVEL_LEN * .25, night ? "#2b1d4d" : "#00000033");
-  // road
+  // banded pixel sky (8 flat steps reads more "16-bit" than a smooth gradient)
+  for (let k = 0; k < 8; k++) { ctx.fillStyle = mix(s1, s2, k / 7); ctx.fillRect(-4, -4 + k * (GROUND + 4) / 8, 328, (GROUND + 4) / 8 + 1); }
+  if (night) { stars.forEach((s, i) => { const on = Math.sin(t * 3 + s.x) > -.3; ctx.fillStyle = i % 7 ? "#fff" : "#ffd35c"; on && ctx.fillRect(s.x, s.y, i % 9 ? 1 : 2, i % 9 ? 1 : 2); });
+    ctx.fillStyle = "#fff8e133"; ctx.beginPath(); ctx.arc(270, 30, 15, 0, 7); ctx.fill(); ctx.fillStyle = "#fff8e1"; ctx.beginPath(); ctx.arc(270, 30, 10, 0, 7); ctx.fill(); ctx.fillStyle = "#e8dcc0"; ctx.fillRect(266, 27, 3, 3); ctx.fillRect(273, 33, 2, 2); }
+  else { [22, 16, 11].forEach((r, i) => { ctx.fillStyle = ["#ffffff22", "#ffffff44", "#fff8d0"][i]; ctx.beginPath(); ctx.arc(260, 34, r, 0, 7); ctx.fill(); }); }
+  // drifting clouds (parallax .1)
+  ctx.fillStyle = night ? "#ffffff10" : "#ffffffaa";
+  for (let k = 0; k < 5; k++) { const x = ((k * 83 - dist * .1 - t * 3) % 400 + 400) % 400 - 40, y = 18 + (k * 23) % 50; ctx.fillRect(x, y, 26, 4); ctx.fillRect(x + 5, y - 3, 14, 3); ctx.fillRect(x + 3, y + 4, 20, 2); }
+  // distant hills (parallax .15)
+  ctx.fillStyle = night ? "#1c1238" : mix(s2, "#6d4c41", .35);
+  for (let x = 0; x < 324; x += 2) { const w = x + dist * .15; ctx.fillRect(x, GROUND - 22 - Math.round(8 * Math.sin(w / 37) + 5 * Math.sin(w / 13)), 2, 40); }
+  // far skyline (parallax .3) with lit windows + landmark (parallax .45)
+  skyline.forEach((b, i) => { const x = Math.round(b.x - dist * .3); if (x < -30 || x > 330) return;
+    ctx.fillStyle = night ? "#1a1033" : mix(s2, "#4e342e", .45); ctx.fillRect(x, GROUND - b.h, b.w, b.h);
+    ctx.fillStyle = night ? "#ffd35c" : "#ffffff55";
+    for (let wy = GROUND - b.h + 3; wy < GROUND - 4; wy += 5) for (let wx = x + 2; wx < x + b.w - 2; wx += 4) if (((wx * 7 + wy * 3 + i) % 5) < (night ? 2 : 1)) ctx.fillRect(wx, wy, 1, 2); });
+  drawLandmark(LANDMARKS[level % 5], 230 - dist * .45 + LEVEL_LEN * .25, night ? "#2b1d4d" : mix(s2, "#3e2723", .55));
+  // marigold bunting strung across the top (parallax .6)
+  for (let k = 0; k < 2; k++) { const off = ((-dist * .6 + k * 160) % 320 + 320) % 320 - 160;
+    for (let x = 0; x < 160; x += 4) { const y = 22 + Math.round(10 * Math.sin(Math.PI * x / 160)); ctx.fillStyle = (x / 4) % 3 ? "#ff8f00" : "#ffd35c"; ctx.fillRect(off + x, y, 3, 3); if (x % 16 === 8) { ctx.fillStyle = "#2e7d32"; ctx.fillRect(off + x + 1, y + 3, 1, 3); } } }
+  // road: kerb, grass lip, cobbles, lane dashes
+  ctx.fillStyle = night ? "#1b5e20" : "#558b2f"; ctx.fillRect(0, GROUND - 2, 320, 3);
   ctx.fillStyle = "#5b4636"; ctx.fillRect(0, GROUND, 320, 30);
+  ctx.fillStyle = "#4a382b"; for (let x = -(dist % 8); x < 320; x += 8) { ctx.fillRect(x, GROUND + 4, 6, 1); ctx.fillRect(x + 4, GROUND + 22, 6, 1); }
   ctx.fillStyle = "#3e2f24"; ctx.fillRect(0, GROUND, 320, 2);
   ctx.fillStyle = "#e8d9a8"; for (let x = -(dist % 24); x < 320; x += 24) ctx.fillRect(x, GROUND + 14, 12, 2);
   const ox = -dist;   // world to screen

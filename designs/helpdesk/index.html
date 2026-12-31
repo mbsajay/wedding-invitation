@@ -9,11 +9,11 @@
 <style>
 :root{--bg:#f4efe6;--card:#fff;--ink:#1d1b18;--mute:#6f675c;--acc:#0f766e;--acc2:#e76f51}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.55 Inter,sans-serif;min-height:100vh}
-header{background:var(--acc);color:#fff;padding:7vh 6vw 12vh;text-align:center;position:relative;overflow:hidden}
+body{background:var(--bg) radial-gradient(#1d1b180d 1px,#0000 1.4px) 0 0/18px 18px;color:var(--ink);font:400 1rem/1.55 Inter,sans-serif;min-height:100vh}
+header{background:linear-gradient(180deg,#0f766ee6,#115e59f2 70%),radial-gradient(circle at 50% 50%,#ffffff1a 2px,#0000 2.5px) 0 0/22px 22px,url(../../assets/mandap.jpg) center 40%/cover,var(--acc);color:#fff;padding:9vh 6vw 13vh;text-align:center;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;inset:auto -10% -60px;height:120px;background:var(--bg);border-radius:50% 50% 0 0}
 header .k{font:600 .78rem Inter;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-header h1{font:800 clamp(2.2rem,6vw,3.8rem)/1.05 Fraunces;margin:.4rem 0}
+header h1{font:800 clamp(2.4rem,6.4vw,4.2rem)/1.02 Fraunces;margin:.5rem 0;text-shadow:0 6px 30px #0005;letter-spacing:-.01em}
 header p{opacity:.9}
 .wrap{max-width:46rem;margin:-4.5rem auto 0;padding:0 5vw 6rem;position:relative;z-index:1}
 form.ask{display:flex;gap:.5rem;background:var(--card);border-radius:18px;padding:.5rem;box-shadow:0 18px 40px #1d1b1822}
@@ -21,10 +21,11 @@ form.ask input{flex:1;font:500 1.1rem Inter;border:0;padding:.8rem 1rem;outline:
 form.ask button{font:600 1rem Inter;border:0;border-radius:12px;background:var(--acc2);color:#fff;padding:0 1.3rem;cursor:pointer;min-height:48px}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.6rem}
 .chips button{font:500 .9rem Inter;border:1px solid #1d1b1826;background:var(--card);border-radius:99px;padding:.45rem .9rem;cursor:pointer;min-height:40px}
-.chips button:hover{border-color:var(--acc);color:var(--acc)}
+.chips button{transition:transform .15s,box-shadow .15s,border-color .15s}
+.chips button:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px);box-shadow:0 6px 14px #0f766e22}
 #thread{display:grid;gap:1rem}
 .q{justify-self:end;background:var(--ink);color:#fff;padding:.6rem 1rem;border-radius:16px 16px 4px 16px;max-width:80%}
-.a{background:var(--card);border-radius:4px 18px 18px 18px;padding:1.1rem 1.3rem;box-shadow:0 6px 18px #1d1b1812;max-width:94%}
+.a{background:var(--card);border-radius:4px 18px 18px 18px;padding:1.1rem 1.3rem;box-shadow:0 1px 2px #1d1b1810,0 10px 30px #1d1b1814;border-left:3px solid var(--acc);max-width:94%}
 .a h3{font:800 1.4rem/1.2 Fraunces;margin-bottom:.3rem}
 .a h3 small{font:600 .95rem Inter;color:var(--acc2);margin-left:.4rem}
 .a p+p{margin-top:.4rem}
