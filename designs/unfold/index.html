@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unfold · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;500;600&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3ebe0;--ink:#2a1414;--mut:#2a141499;--acc:#9e1f2c;--gold:#b88a3e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);overflow-x:clip}
+body{color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--acc);color:#fff}
+#track{height:800svh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 64% 52%,#fffaf2 0,#f3ebe0 60%,#e9dccb 100%)}
+#poster{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px;letter-spacing:.2em;text-transform:uppercase;transition:opacity .8s}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s;touch-action:pan-y}
+canvas.on{opacity:1}
+.nav{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:24px clamp(20px,4vw,56px)}
+.nav .mark{font:400 24px/1 Gloock,serif;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 24px;border-radius:99px;border:1.5px solid var(--ink);font:600 12.5px/1 Jost;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:none;cursor:pointer;color:var(--ink)}
+.pill.solid{background:var(--ink);color:var(--bg)}
+.pill svg{width:20px;height:12px}
+.blk{position:absolute;z-index:4;opacity:0;will-change:opacity,transform;pointer-events:none}
+.blk.on{pointer-events:auto}
+.eb{font:600 12.5px/1 Jost;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+h1,h2{font:400 clamp(46px,6.4vw,104px)/.98 Gloock,serif;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4vw,62px)}
+h1 i,h2 i{font-style:normal;color:var(--acc)}
+.blk p{color:var(--mut);margin:20px 0 26px;max-width:380px;font-size:17px}
+#b1{left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%)}
+#b2{left:50%;top:11vh;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#b3{left:clamp(20px,6vw,96px);top:50%;transform:translateY(-50%)}
+#b4{left:clamp(20px,6vw,96px);bottom:9vh}
+.lab{position:absolute;z-index:4;display:flex;align-items:center;gap:12px;opacity:0;white-space:nowrap;font:600 13.5px/1.2 Jost;letter-spacing:.14em;text-transform:uppercase}
+.lab i{display:block;height:1.5px;background:var(--ink);transform-origin:left}
+.lab small{display:block;font:400 13px/1.3 Jost;letter-spacing:.02em;text-transform:none;color:var(--mut)}
+.lab .te{font-family:"Noto Sans Telugu",sans-serif;letter-spacing:0;text-transform:none;color:var(--acc);font-weight:500}
+.after{background:var(--bg);position:relative;z-index:2;padding:clamp(80px,12vw,150px) clamp(20px,6vw,96px)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px)}
+.ev{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;padding:18px 0;border-top:1px solid #2a141433}
+.ev .sw{width:18px;height:18px;border-radius:5px;margin-top:6px;grid-row:span 2}
+.ev b{font:400 26px/1.1 Gloock,serif}
+.ev span{color:var(--mut)}
+form{display:grid;gap:14px;margin-top:26px;max-width:460px}
+input{font:inherit;color:var(--ink);background:#fffaf2;border:1.5px solid #2a141455;border-radius:12px;padding:12px 16px;min-height:48px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.rsvp-note{min-height:1.5em;color:var(--acc)}
+footer{text-align:center;padding:30px 20px 50px;font-size:14px;color:var(--mut)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+@media (max-width:760px){
+  #b1,#b3{top:auto;bottom:7vh;transform:none}
+  #b2{white-space:normal;width:90vw;top:auto;bottom:6vh}
+  .lab{font-size:11.5px;letter-spacing:.1em}.lab small{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){canvas{transition:none}}
+</style>
+</head>
+<body>
+<div id="track">
+  <div id="stage">
+    <div id="poster">Unfolding…</div>
+    <canvas id="cv" role="img" aria-label="A lacquered wedding invitation box that opens into five ceremony cards"></canvas>
+    <nav class="nav"><a class="mark" href="#top" id="mark"></a><a class="pill" href="#reply">RSVP</a></nav>
+    <div class="blk" id="b1"><div class="eb" id="eb1">An invitation, in layers</div><h1 id="names"></h1><p id="p1"></p>
+      <a class="pill solid" href="#" id="open">Open it <svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+    <div class="blk" id="b2"><div class="eb">The wedding week</div><h2>Five ceremonies, <i>one box.</i></h2></div>
+    <div class="blk" id="b3"><div class="eb">Sealed with blessings</div><h2>From two families,<br><i>to yours.</i></h2><p id="p3"></p></div>
+    <div class="blk" id="b4"><div class="eb" id="eb4">You are invited</div><h2 id="d4"></h2><p id="p4"></p>
+      <div class="row"><a class="pill solid" href="#reply">RSVP</a><a class="pill" id="dir" target="_blank" rel="noopener">Directions</a></div></div>
+    <div id="labs"></div>
+  </div>
+</div>
+<section class="after split" id="reply">
+  <div><div class="eb">Inside the box</div><h2>The wedding <i>week</i></h2><div id="evs" style="margin-top:30px"></div></div>
+  <div><div class="eb">Kindly reply</div><h2 id="by"></h2><p style="color:var(--mut);margin-top:14px" id="va"></p>
+    <form><input name="guest" placeholder="Your name" autocomplete="name" aria-label="Your name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests">
+      <div class="row"><button class="pill solid" value="yes">Joyfully accept</button><button class="pill" value="no">Regretfully decline</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>
+</section>
+<footer><a href="../../index.html">← All invitation designs</a></footer>
+
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script>
+/* words (plain script, so the page reads even without WebGL) */
+const $ = id => document.getElementById(id);
+const EVC = ["#e8b923", "#4f8a3c", "#b0306f", "#b3122b", "#1f3a6b", "#7a4f9a", "#2f7f7a"];
+$("mark").textContent = C.groom[0] + " · " + C.bride[0];
+if (GUEST) $("eb1").textContent = "For " + GUEST;
+$("names").innerHTML = `${esc(C.groom)}<br><i>&amp;</i> ${esc(C.bride)}`;
+$("p1").textContent = `${DATE_LONG} · ${C.city}. Scroll to open the box.`;
+$("p3").innerHTML = `${esc(C.groomParents)}<br>${esc(C.brideParents)}`;
+$("d4").textContent = DATE_LONG;
+$("p4").textContent = `${C.venue.name}, ${C.venue.address}`;
+$("dir").href = C.venue.map;
+$("by").textContent = "Reply by " + C.rsvp.by;
+$("va").textContent = `${C.venue.name} · ${C.venue.address}`;
+$("evs").innerHTML = C.events.map((e, i) => `<div class="ev"><span class="sw" style="background:${EVC[i % 7]}"></span><b>${esc(e.name)}</b><span>${esc(e.date)} · ${esc(e.time)} · ${esc(e.place)} · ${esc(e.dress)}</span></div>`).join("");
+$("labs").innerHTML = C.events.map(e => `<div class="lab"><i></i><div>${esc(e.name)} <span class="te">${esc(e.local)}</span><small>${esc(e.date)} · ${esc(e.time)}</small></div></div>`).join("");
+$("open").onclick = ev => { ev.preventDefault(); scrollTo({ top: innerHeight * 2.1, behavior: reduced ? "auto" : "smooth" }); };
+wireRSVP(document.querySelector("form"));
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const cv = document.getElementById("cv"), stage = document.getElementById("stage");
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); }
+catch (e) { document.getElementById("poster").textContent = ""; throw e; }
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+renderer.shadowMap.enabled = false;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture;
+const camera = new THREE.PerspectiveCamera(26, 1, .1, 100);
+scene.add(new THREE.HemisphereLight(0xfff4e6, 0x6b4a3a, .5));
+const key = new THREE.DirectionalLight(0xfff0dc, 2.4); key.position.set(3, 6, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xff7a8a, 2.2); rim.position.set(-5, 2, -4); scene.add(rim);
+
+/* textures drawn in code */
+function tex(w, h, draw) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+function motif(g, w, h, col, bg) {
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.strokeStyle = col; g.lineWidth = 6; g.strokeRect(28, 28, w - 56, h - 56); g.lineWidth = 2; g.strokeRect(46, 46, w - 92, h - 92);
+  g.save(); g.translate(w / 2, h / 2); g.lineWidth = 3;
+  for (const r of [70, 130, 190]) { g.beginPath(); g.arc(0, 0, r, 0, 6.2832); g.stroke(); }
+  for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.ellipse(0, -160, 20, 34, 0, 0, 6.2832); g.stroke(); }
+  g.restore();
+  g.fillStyle = col; for (const [x, y] of [[90, 90], [w - 90, 90], [90, h - 90], [w - 90, h - 90]]) { g.beginPath(); g.arc(x, y, 14, 0, 6.2832); g.fill(); }
+}
+const LIDTEX = tex(1024, 1024, (g, w, h) => {
+  motif(g, w, h, "#e3bd6b", "#7d1522");
+  g.fillStyle = "#f0d38c"; g.font = "400 210px Gloock, Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(C.groom[0] + C.bride[0], w / 2, h / 2 + 10);
+});
+const gold = new THREE.MeshPhysicalMaterial({ color: 0xc99a45, metalness: 1, roughness: .28, clearcoat: .4 });
+const lacq = new THREE.MeshPhysicalMaterial({ color: 0x5a0c16, roughness: .35, envMapIntensity: .55, clearcoat: 1, clearcoatRoughness: .08, sheen: .4, sheenColor: new THREE.Color(0xff9aa8) });
+
+/* the object: lid, five cards, base. All parts sit on one vertical line */
+const box = new THREE.Group(); scene.add(box);
+const S = 2.2, parts = [];
+function part(mesh, closedY, openY) { box.add(mesh); parts.push({ mesh, closedY, openY }); mesh.position.y = closedY; return mesh; }
+const baseG = new THREE.Group();
+const tray = new THREE.Mesh(new RoundedBoxGeometry(S + .16, .36, S + .16, 4, .05), lacq);
+const trim = new THREE.Mesh(new RoundedBoxGeometry(S + .2, .05, S + .2, 2, .02), gold); trim.position.y = .2;
+baseG.add(tray, trim); part(baseG, 0, -.5);
+const EV = C.events.slice(0, 7), n = EV.length;
+const EVC = ["#e8b923", "#4f8a3c", "#b0306f", "#b3122b", "#1f3a6b", "#7a4f9a", "#2f7f7a"];
+EV.forEach((e, i) => {
+  const c = EVC[i % 7];
+  const top = new THREE.MeshPhysicalMaterial({ map: tex(512, 512, (g, w, h) => motif(g, w, h, "rgba(255,240,205,.85)", c)), roughness: .5, clearcoat: .6, clearcoatRoughness: .2 });
+  const side = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(c).multiplyScalar(.75), roughness: .6 });
+  const m = new THREE.Mesh(new RoundedBoxGeometry(S - .1 - i * .02, .07, S - .1 - i * .02, 2, .02), [side, side, top, side, side, side]);
+  const edge = new THREE.Mesh(new RoundedBoxGeometry(S - .06 - i * .02, .018, S - .06 - i * .02, 1, .006), gold);
+  const g = new THREE.Group(); g.add(m, edge); edge.position.y = -.045;
+  part(g, .22 + (n - 1 - i) * .016, .5 + (n - 1 - i) * .5);
+});
+const lidG = new THREE.Group();
+const lidBody = new THREE.Mesh(new RoundedBoxGeometry(S + .22, .3, S + .22, 4, .06), [lacq, lacq, new THREE.MeshPhysicalMaterial({ map: LIDTEX, roughness: .32, clearcoat: 1, clearcoatRoughness: .06 }), lacq, lacq, lacq]);
+const lidTrim = new THREE.Mesh(new RoundedBoxGeometry(S + .26, .05, S + .26, 2, .02), gold); lidTrim.position.y = -.14;
+const knob = new THREE.Mesh(new THREE.SphereGeometry(.09, 24, 16), gold); knob.position.set(0, .17, 0); knob.scale.y = .6;
+lidG.add(lidBody, lidTrim, knob); part(lidG, .45, .75 + n * .5);
+// soft contact shadow
+const sh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tex(256, 256, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, "rgba(60,30,20,.55)"); r.addColorStop(1, "rgba(60,30,20,0)"); g.fillStyle = r; g.fillRect(0, 0, w, w); }) }));
+sh.rotation.x = -Math.PI / 2; sh.scale.set(4.4, 4.4, 1); scene.add(sh);
+// a few marigold petals drifting
+const petG = new THREE.CircleGeometry(.05, 8), pets = [];
+for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(petG, new THREE.MeshStandardMaterial({ color: i % 3 ? 0xf2911b : 0xe03a3a, side: THREE.DoubleSide, roughness: .7 })); m.scale.y = .6; m.userData = { x: (Math.random() - .5) * 9, y: Math.random() * 6 - 1, z: (Math.random() - .5) * 5, v: .1 + Math.random() * .2, r: Math.random() * 6 }; scene.add(m); pets.push(m); }
+
+/* sizing and framing */
+let mobile = false;
+function size() {
+  const w = stage.clientWidth, h = stage.clientHeight; mobile = w < 760;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+size(); addEventListener("resize", size);
+
+/* keyframes over s (screens): every pose reads the same eased value */
+const sm = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const K = (s, pts) => { if (s <= pts[0][0]) return pts[0][1]; for (let i = 1; i < pts.length; i++) if (s <= pts[i][0]) { const [a, va] = pts[i - 1], [b, vb] = pts[i]; return va + (vb - va) * sm((s - a) / (b - a)); } return pts[pts.length - 1][1]; };
+const OPEN = [[.4, 0], [1.9, 1], [3.6, 1], [4.7, 0]];
+const OBJX = [[0, 1.55], [1.2, 0], [3.6, 0], [4.6, 1.5], [5.6, 1.5], [6.4, .85]];
+const YAW = [[0, -.55], [1.9, -.2], [3.6, .15], [4.7, .9], [5.6, 1.15], [6.4, Math.PI * 2 - .02]];
+const TILT = [[0, .5], [1.9, .38], [3.6, .38], [4.7, .5], [5.6, .5], [6.4, 1.32]];
+const DIST = [[0, 11.5], [1.9, 15.5], [3.6, 15.5], [4.7, 11.5], [5.6, 11.5], [6.4, 9.2]];
+const labs = [...document.querySelectorAll(".lab")], v3 = new THREE.Vector3();
+const blocks = [["b1", -1, 0, .3, .9], ["b2", 1.6, 2.0, 3.3, 3.7], ["b3", 4.4, 4.8, 5.4, 5.8], ["b4", 6.1, 6.5, 99, 99]].map(([id, ...w]) => ({ el: document.getElementById(id), w }));
+const ease = x => 1 - Math.pow(1 - x, 3);
+const win = (s, a, b, c, d) => s < a || s > d ? 0 : s < b ? ease((s - a) / (b - a)) : s <= c ? 1 : ease((d - s) / (d - c));
+
+let s = 0, last = performance.now(), mx = 0, my = 0, tmx = 0, tmy = 0, first = true;
+addEventListener("pointermove", e => { tmx = e.clientX / innerWidth - .5; tmy = e.clientY / innerHeight - .5; });
+document.addEventListener("visibilitychange", () => { last = performance.now(); });
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const goal = Math.min(7, scrollY / innerHeight);
+  s = reduced ? goal : s + (goal - s) * (1 - Math.exp(-dt / .12));
+  mx += (tmx - mx) * (1 - Math.exp(-dt * 3)); my += (tmy - my) * (1 - Math.exp(-dt * 3));
+  const t = now / 1000, idle = reduced ? 0 : 1;
+  const o = K(s, OPEN);
+  parts.forEach((p, i) => { const k = sm(o * 1.25 - (parts.length - 1 - i) / parts.length * .25); p.mesh.position.y = p.closedY + (p.openY - p.closedY) * k + (k > .02 ? Math.sin(t * 1.3 + i) * .02 * idle : 0); p.mesh.rotation.y = k * (i - parts.length / 2) * .05; });
+  // phones: the object sits in the upper half, without sliding sideways
+  const ox = mobile ? 0 : K(s, OBJX), oy = mobile ? 1.1 : 0;
+  box.position.set(ox, oy - o * 1.9, 0);
+  box.rotation.y = K(s, YAW) + mx * .25 + Math.sin(t * .5) * .03 * idle;
+  box.rotation.x = s > 5.6 ? -K(s, TILT) + .5 : 0;
+  sh.position.set(ox, oy - o * 1.9 - .2 - o * .5, 0); sh.material.opacity = 1 - o * .6;
+  const tilt = K(s, TILT) + my * .08, dist = K(s, DIST) * (mobile ? 1.5 : 1);
+  camera.position.set(0, Math.sin(tilt) * dist, Math.cos(tilt) * dist);
+  camera.lookAt(mobile ? 0 : 0, mobile ? -.2 : 0, 0);
+  if (mobile) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * .16, innerWidth, innerHeight); else camera.clearViewOffset();
+  pets.forEach(m => { const u = m.userData; m.position.set(u.x + Math.sin(t * .4 + u.r) * .3, ((u.y - t * u.v * idle) % 7 + 7) % 7 - 2, u.z); m.rotation.set(t * u.v * 3 + u.r, t * .7 + u.r, 0); });
+  renderer.render(scene, camera);
+  if (first) { first = false; cv.classList.add("on"); document.getElementById("poster").style.opacity = 0; }
+  ui(o);
+  requestAnimationFrame(frame);
+}
+function ui(o) {
+  for (const b of blocks) { const [a, bb, c, d] = b.w, v = win(s, a, bb, c, d), y = s < bb ? (1 - v) * 30 : -(1 - v) * 30;
+    const base = b.el.id === "b2" ? (mobile ? "" : "translateX(-50%) ") : (b.el.id === "b4" || mobile ? "" : "translateY(-50%) ");
+    b.el.style.opacity = v; b.el.style.transform = base + `translateY(${y}px)`; b.el.classList.toggle("on", v > .5); }
+  // labels: one straight column to the right, leader lines to each card's right edge
+  const lv = win(s, 1.7, 2.1, 3.3, 3.6), W = innerWidth, H = innerHeight;
+  labs.forEach((l, i) => {
+    if (lv <= 0) { l.style.opacity = 0; return; }
+    const p = parts[i + 1].mesh; v3.set((S - .1) / 2, 0, 0).applyMatrix4(p.matrixWorld).project(camera);
+    const px = (v3.x * .5 + .5) * W, py = (-v3.y * .5 + .5) * H, col = mobile ? W * .62 : W * .5 + Math.min(W * .2, 330);
+    const k = sm(lv * 1.4 - i * .08);
+    l.style.left = px + "px"; l.style.top = py - 10 + "px"; l.style.opacity = k;
+    l.firstChild.style.width = Math.max(10, col - px) + "px"; l.firstChild.style.transform = `scaleX(${k})`;
+  });
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

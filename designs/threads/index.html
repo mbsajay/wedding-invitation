@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threads of Light · Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600&family=Noto+Sans+Telugu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0606;--gold:#e7bd64;--hi:#f7e6c4;--rose:#e88aa0;--text:#f6f1ea;--mut:rgba(246,241,234,.66)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--text);font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+#track{height:1100svh;position:relative}
+#stage{position:sticky;top:0;height:100svh;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,56px);z-index:5;font:600 12px/1 Manrope;letter-spacing:.16em;text-transform:uppercase}
+.nav .mark{font:500 22px/1 "Cormorant Garamond",serif;letter-spacing:.04em;text-transform:none}
+.nav .pill{border:1px solid #f6f1ea55;border-radius:99px;padding:11px 18px;text-decoration:none;background:#1a0f0dcc}
+.cap{position:absolute;z-index:3;max-width:min(560px,86vw);opacity:0;will-change:transform,opacity;pointer-events:none}
+.cap.on{pointer-events:auto}
+.eb{display:flex;align-items:center;gap:10px;font:600 11.5px/1 Manrope;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+.eb::before{content:"";width:12px;height:12px;border:1.5px solid var(--gold);border-radius:50%}
+h1,h2{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:-.015em;line-height:1.02}
+h1{font-size:clamp(54px,8.4vw,132px)}
+h1 em,h2 em{font-style:italic;color:var(--hi)}
+h2{font-size:clamp(36px,4.6vw,72px)}
+.cap p{color:var(--mut);margin-top:18px;max-width:440px}
+.te{font-family:"Noto Sans Telugu",sans-serif;color:var(--gold)}
+#hero{left:clamp(20px,5vw,80px);top:50%;transform:translateY(-50%)}
+#c2{left:50%;bottom:9vh;text-align:center;transform:translateX(-50%)}
+#c2 .eb,#c4 .eb,#c5 .eb{justify-content:center}#c2 p,#c5 p{margin-inline:auto}
+#c3{left:clamp(20px,5vw,80px);top:15vh}
+#c4{left:50%;bottom:7vh;transform:translateX(-50%);text-align:center;max-width:min(900px,92vw)}
+#c5{left:50%;top:13vh;transform:translateX(-50%);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
+.chips span{border:1px solid #e7bd6466;border-radius:99px;padding:8px 16px;font-size:14px;background:#1a0f0d99}
+#card{position:absolute;left:50%;top:50%;z-index:4;width:min(620px,90vw);padding:clamp(28px,4vw,48px);text-align:center;background:linear-gradient(#1b100dee,#120a09f2);border:1px solid #e7bd6455;border-radius:18px;box-shadow:0 0 0 6px #e7bd6410,0 40px 120px #000c;opacity:0;transform-origin:50% 0;pointer-events:none}
+#card.on{pointer-events:auto}
+#card h2{font-size:clamp(44px,6vw,76px)}
+#card .d{font:500 clamp(20px,2.2vw,26px)/1.3 "Cormorant Garamond",serif;color:var(--hi);margin-top:14px}
+#card .v{color:var(--mut);margin-top:6px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:99px;font:600 12px/1 Manrope;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--gold);color:var(--text);background:none;cursor:pointer}
+.btn.solid{background:var(--hi);color:#1a0f0d;border-color:var(--hi)}
+.cue{position:absolute;right:clamp(20px,4vw,56px);bottom:5vh;z-index:3;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:10px}
+.cue i{width:1px;height:44px;background:var(--mut);transform-origin:top;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+/* after the film */
+.after{position:relative;z-index:2;background:var(--bg);padding:clamp(80px,12vw,160px) clamp(20px,6vw,96px)}
+.after h2{max-width:14ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1px;background:#e7bd6433;border:1px solid #e7bd6433;margin-top:56px}
+.ev{background:var(--bg);padding:28px 24px}
+.ev h3{font:500 34px/1 "Cormorant Garamond",serif}
+.ev .te{font-size:14px;margin:6px 0 16px;display:block}
+.ev p{color:var(--mut);font-size:14.5px}
+.ev b{color:var(--text);font-weight:600}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(40px,6vw,96px);align-items:start}
+form{display:grid;gap:14px;margin-top:28px;max-width:460px}
+input{font:inherit;color:var(--text);background:#1a0f0d;border:1px solid #e7bd6455;border-radius:10px;padding:14px 16px;min-height:48px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.rsvp-note{min-height:1.5em;color:var(--hi)}
+footer{text-align:center;color:var(--mut);padding:40px 20px 60px;font-size:14px;background:var(--bg);position:relative;z-index:2}
+:focus-visible{outline:2px solid var(--hi);outline-offset:4px;border-radius:4px}
+@media (max-width:760px){
+  #hero{top:auto;bottom:8vh;transform:none}
+  #c3{top:auto;bottom:8vh}
+  .nav .links{display:none}
+  .cue{display:none}
+}
+</style>
+</head>
+<body>
+<div id="track">
+  <div id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <nav class="nav"><a class="mark" href="#top" id="mark"></a><a class="pill" href="#rsvp">RSVP</a></nav>
+    <div class="cap" id="hero"><div class="eb" id="heb">Together with their families</div><h1 id="names"></h1><p id="hp"></p></div>
+    <div class="cap" id="c2"><div class="eb">Two families</div><h2>Two threads of light,<br><em>from two homes.</em></h2><p id="parents"></p></div>
+    <div class="cap" id="c3"><div class="eb">The muhurtham</div><h2>Woven together,<br><em>knot by knot.</em></h2><p id="mu"></p></div>
+    <div class="cap" id="c4"><div class="eb">The celebrations</div><h2>Every turn, <em>a ceremony.</em></h2><div class="chips" id="chips"></div></div>
+    <div class="cap" id="c5"><div class="eb">Ever after</div><h2>A loop <em>with no end.</em></h2><p id="tag"></p></div>
+    <div id="card" role="group" aria-label="Invitation"><div class="eb" style="justify-content:center">You are invited</div><h2 id="cn"></h2><div class="d" id="cd"></div><div class="v" id="cv"></div>
+      <div class="btns"><a class="btn solid" href="#rsvp">RSVP</a><a class="btn" id="dir" target="_blank" rel="noopener">Directions</a></div></div>
+    <div class="cue" id="cue">scroll<i></i></div>
+  </div>
+</div>
+
+<section class="after" id="events"><div class="eb">The wedding week</div><h2>Five evenings, <em>one story.</em></h2><div class="grid" id="grid"></div></section>
+<section class="after split" id="rsvp">
+  <div><div class="eb">Where</div><h2 id="vn"></h2><p style="color:var(--mut);margin-top:16px" id="va"></p><div class="btns" style="justify-content:flex-start"><a class="btn" id="dir2" target="_blank" rel="noopener">Open in Maps</a></div></div>
+  <div><div class="eb">Will you join us?</div><h2>Kindly reply</h2><p style="color:var(--mut);margin-top:12px" id="by"></p>
+    <form><input name="guest" placeholder="Your name" autocomplete="name" aria-label="Your name"><input name="count" type="number" min="1" max="10" value="1" aria-label="Number of guests">
+      <div class="row"><button class="btn solid" value="yes">Joyfully accept</button><button class="btn" value="no">Regretfully decline</button></div><p class="rsvp-note" aria-live="polite"></p></form></div>
+</section>
+<footer><a href="../../index.html">← All invitation designs</a></footer>
+
+<script src="../../config.js"></script>
+<script src="../shared.js"></script>
+<script>
+/* ---------- content ---------- */
+const $ = id => document.getElementById(id);
+$("mark").textContent = C.groom[0] + " & " + C.bride[0];
+if (GUEST) $("heb").textContent = "Dear " + GUEST;
+$("names").innerHTML = `${esc(C.groom)}<br><em>&amp; ${esc(C.bride)}</em>`;
+$("hp").textContent = `invite you to celebrate their wedding in ${C.city}, ${DATE_LONG}.`;
+$("parents").innerHTML = `${esc(C.groom)}, ${esc(C.groomParents)}<br>${esc(C.bride)}, ${esc(C.brideParents)}`;
+const wed = C.events.find(e => e.live) || C.events[0];
+$("mu").textContent = `${wed.desc} ${wed.date}, ${wed.time}, at ${C.venue.name}.`;
+$("chips").innerHTML = C.events.map(e => `<span>${esc(e.name)} · ${esc(e.date)}</span>`).join("");
+$("tag").textContent = C.hashtag;
+$("cn").innerHTML = `${esc(C.groom)} <em>&amp;</em> ${esc(C.bride)}`;
+$("cd").textContent = DATE_LONG;
+$("cv").textContent = `${C.venue.name} · ${C.venue.address}`;
+$("dir").href = $("dir2").href = C.venue.map;
+$("vn").textContent = C.venue.name; $("va").textContent = C.venue.address;
+$("by").textContent = `Please reply by ${C.rsvp.by}.`;
+$("grid").innerHTML = C.events.map(e => `<div class="ev"><h3>${esc(e.name)}</h3><span class="te">${esc(e.local)}</span>
+  <p><b>${esc(e.date)}</b> · ${esc(e.time)}</p><p>${esc(e.place)}</p><p>Dress: ${esc(e.dress)}</p></div>`).join("");
+wireRSVP(document.querySelector("form"));
+
+/* ---------- fibre engine (canvas 2D, additive) ---------- */
+const cv = $("gl"), cx = cv.getContext("2d");
+const g1 = document.createElement("canvas"), g1x = g1.getContext("2d");   // 1/4 glow
+const g2 = document.createElement("canvas"), g2x = g2.getContext("2d");   // 1/8 glow
+const small = Math.min(innerWidth, innerHeight) < 700 || (navigator.hardwareConcurrency || 8) <= 4;
+const NA = small ? 90 : 150, NB = NA, N = NA + NB, P = small ? 24 : 32;
+let R = 1; const rnd = () => (R = (R * 16807) % 2147483647) / 2147483647;
+const S = Array.from({ length: N }, (_, i) => ({
+  g: i < NA ? 0 : 1, a: rnd(), b: rnd(), c: rnd(), d: rnd(), e: rnd(),
+  w: .5 + rnd() * 1.1, al: .22 + rnd() * .5
+}));
+const COL = [["231,189,100", "247,230,196", "165,110,54"], ["232,138,160", "255,214,223", "160,70,96"]];
+S.forEach(s => s.down = (s.c < .55 ? Math.round(s.a * 6) / 6 : s.a) < .36);
+S.forEach(s => s.col = COL[s.g][s.c < .18 ? 1 : s.c > .8 ? 2 : 0]);
+const bok = Array.from({ length: small ? 14 : 26 }, () => ({ x: rnd(), y: rnd(), r: 10 + rnd() ** 2 * 140, v: .2 + rnd(), g: rnd() < .5 ? 0 : 1 }));
+
+let W = 0, H = 0, asp = 1, dpr = 1, portrait = false;
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, small ? 1.25 : 1.6);
+  W = cv.width = Math.round(cv.clientWidth * dpr); H = cv.height = Math.round(cv.clientHeight * dpr);
+  g1.width = W >> 2; g1.height = H >> 2; g2.width = W >> 3; g2.height = H >> 3;
+  asp = W / H; portrait = asp < 1;
+}
+size(); addEventListener("resize", size);
+
+const sm = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const tmp = [0, 0, 0];
+
+/* shapes: each writes x,y,z for strand s at u (0..1) into out; screen units y in [-1,1], x in [-asp,asp] */
+function braid(s, u, t, o) {
+  const span = portrait ? 1.35 : asp * 1.15, r = portrait ? .14 : .2;
+  const ph = (s.g ? Math.PI : 0) + 2 * Math.PI * 3.2 * u - t * .7;
+  const ro = .02 + s.a * .1, p2 = s.b * 6.28 + u * 18;
+  o[0] = (u - .5) * 2 * span;
+  o[1] = -.24 + r * Math.cos(ph) + ro * Math.cos(p2);
+  o[2] = r * Math.sin(ph) + ro * Math.sin(p2);
+}
+function hourglass(s, i, u, t, o) {
+  const a = 6.2832 * (i / N) + (s.g ? .02 : 0), tw = 2.7, R0 = portrait ? .4 : .5, Hh = portrait ? .48 : .56;
+  const rot = t * .25, a1 = a + rot, a2 = a + tw + rot;
+  const x1 = R0 * Math.cos(a1), z1 = R0 * Math.sin(a1), x2 = R0 * Math.cos(a2), z2 = R0 * Math.sin(a2);
+  o[0] = lerp(x1, x2, u); o[1] = .24 + lerp(Hh, -Hh, u); o[2] = lerp(z1, z2, u);
+}
+function infinity(s, u, t, o) {
+  const A = portrait ? .74 : Math.min(asp * .55, 1.0), w = 6.2832 * (u * .985 + s.e * .015) + t * .35 + (s.g ? Math.PI : 0);
+  const sn = Math.sin(w), cs = Math.cos(w), den = 1 + sn * sn;
+  const ro = .02 + s.a * .11, p = s.b * 6.28 + w * 7;
+  o[0] = A * cs / den; o[1] = -.16 + A * sn * cs / den + ro * Math.cos(p); o[2] = .35 * sn + ro * Math.sin(p);
+}
+function iris(s, i, u, t, o) {
+  const a = 6.2832 * (i / N) + Math.sin(t * .4 + s.a * 6) * .01, r0 = .04, r1 = (portrait ? .5 : .72) * (.85 + .3 * s.b) * (1 + .03 * Math.sin(t + s.c * 9));
+  const r = lerp(r0, r1, u);
+  o[0] = r * Math.cos(a); o[1] = .22 + r * Math.sin(a) * .62; o[2] = -u * .25 + r * Math.sin(a) * .2;
+}
+
+/* story: scroll in screens (0..10) -> shape weights */
+const STEPS = [[2.5, 3.7], [4.9, 5.9], [6.8, 7.6], [8.5, 9.2]];      // morph windows: fan->braid->hourglass->infinity->iris
+function stageOf(s) {
+  for (let k = 0; k < STEPS.length; k++) { const [a, b] = STEPS[k]; if (s < a) return [k, 0]; if (s < b) return [k, (s - a) / (b - a)]; }
+  return [STEPS.length, 0];
+}
+function shapeAt(k, st, i, u, t, o, fanPts, j) {
+  if (k === 0) { o[0] = fanPts[j * 3]; o[1] = fanPts[j * 3 + 1]; o[2] = fanPts[j * 3 + 2]; return; }
+  if (k === 1) return braid(st, u, t, o);
+  if (k === 2) return hourglass(st, i, u, t, o);
+  if (k === 3) return infinity(st, u, t, o);
+  return iris(st, i, u, t, o);
+}
+
+const fanPts = new Float32Array(64 * 3), pa = [0, 0, 0], pb = [0, 0, 0], xs = new Float32Array(64), ys = new Float32Array(64), zs = new Float32Array(64);
+function buildFan(st, t) {
+  const side = st.g ? -1 : 1, oy = portrait ? .38 : .14;
+  const spread = portrait ? 1.5 : 1.6, L = (portrait ? 1.7 : 1.32) * Math.max(asp, .8);
+  const layer = st.c < .55 ? Math.round(st.a * 6) / 6 : st.a;               // loose layers
+  const th0 = (layer - .5) * spread, curl = (st.b - .5) * .9 + .35 * st.d;
+  const amp = .06 + st.e * .14, fq = 1.6 + st.b * 2, sp = .5 + st.d;
+  let x = side * asp * 1.03, y = oy, z = 0;
+  const ds = L / (P - 1);
+  for (let j = 0; j < P; j++) {
+    const u = j / (P - 1);
+    fanPts[j * 3] = x; fanPts[j * 3 + 1] = y; fanPts[j * 3 + 2] = z;
+    const h = th0 * (1 - Math.exp(-u * 3)) + curl * u * u + amp * Math.min(1, u / .35) * Math.sin(u * fq * 3 + st.e * 6 - t * sp * 1.4);
+    x += -side * Math.cos(h) * ds; y += Math.sin(h) * ds - .08 * u * ds; z += (st.a - .5) * .9 * ds / L;
+  }
+}
+
+let s = 0, goal = 0, last = performance.now(), T0 = last;
+const FOV = 3.2;
+function frame(now) {
+  const dt = Math.min(64, now - last); last = now;
+  goal = Math.min(10, scrollY / innerHeight);
+  s = reduced ? goal : s + (goal - s) * (1 - Math.exp(-dt / 120));
+  const t = (now - T0) / 1000, intro = reduced ? 1 : sm(t / 2.2);
+  const [k, m0] = stageOf(s);
+
+  cx.globalCompositeOperation = "source-over"; cx.fillStyle = "#0d0606"; cx.fillRect(0, 0, W, H);
+  cx.globalCompositeOperation = "lighter"; cx.lineCap = "round";
+  const sc = H / 2, X = x => W / 2 + x * sc, Y = y => H / 2 - y * sc;
+  const growA = intro, growB = sm((s - .8) / 1.2), dim = k === 0 ? sm((t - 1.6) / 1.2) * (reduced ? 0 : 1) : 0;
+
+  // bokeh
+  const bA = (1 - sm((s - .4) / 1.2)) * intro;
+  if (bA > .01) for (const b of bok) {
+    const bx = ((b.x - t * .006 * b.v) % 1 + 1) % 1 * W, by = (b.y + Math.sin(t * .3 + b.r) * .02 - s * .05 * b.v) * H, r = b.r * dpr;
+    const gr = cx.createRadialGradient(bx, by, 0, bx, by, r); gr.addColorStop(0, `rgba(${COL[b.g][0]},${.11 * bA})`); gr.addColorStop(1, "rgba(0,0,0,0)");
+    cx.fillStyle = gr; cx.fillRect(bx - r, by - r, r * 2, r * 2);
+  }
+
+  for (let i = 0; i < N; i++) {
+    const st = S[i];
+    const m = sm((m0 * 1.35 - st.a * .35));
+    let grow = 1;
+    if (k === 0) { buildFan(st, t); grow = lerp(st.g ? growB : growA, 1, m); }
+    if (grow < .02) continue;
+    const jMax = Math.max(2, Math.round(grow * (P - 1)) + 1);
+    for (let j = 0; j < jMax; j++) {
+      const u = j / (P - 1);
+      shapeAt(k, st, i, u, t, pa, fanPts, j);
+      if (m > 0 && k < 4) { shapeAt(k + 1, st, i, u, t, pb, fanPts, j); pa[0] = lerp(pa[0], pb[0], m); pa[1] = lerp(pa[1], pb[1], m); pa[2] = lerp(pa[2], pb[2], m); }
+      const f = FOV / (FOV + pa[2]); xs[j] = X(pa[0] * f); ys[j] = Y(pa[1] * f); zs[j] = f;
+    }
+    // brightness: hero fan dims on the far side once the left fan arrives (the soft "wall")
+    const AL = [1, .3, .42, .2, .8], ka = lerp(AL[k], AL[Math.min(4, k + 1)], m);
+    let al = st.al * ka;
+    if (k === 0 && !st.g) al *= 1 - dim * .55 * sm((st.a - .3) * 3);
+    if (k === 0 && st.down) al *= 1 - .8 * win(s, 1.0, 1.6, 2.4, 2.9);
+    const zf = zs[jMax >> 1], wpx = st.w * dpr * zf * (k === 2 ? .8 : 1);
+    cx.beginPath(); cx.moveTo(xs[0], ys[0]);
+    for (let j = 1; j < jMax; j++) cx.lineTo(xs[j], ys[j]);
+    cx.strokeStyle = `rgba(${st.col},${al * .35})`; cx.lineWidth = wpx * 3.2; cx.stroke();
+    cx.strokeStyle = `rgba(${st.col},${al})`; cx.lineWidth = wpx; cx.stroke();
+    // a travelling spark on a third of the strands
+    if (st.d < .34) {
+      const q = ((st.e + t * (.05 + st.b * .08)) % 1) * (jMax - 1), j = q | 0, fr = q - j, j2 = Math.min(jMax - 1, j + 1);
+      const bx = lerp(xs[j], xs[j2], fr), by = lerp(ys[j], ys[j2], fr), r = (1.4 + st.c * 2.4) * dpr * zf;
+      cx.fillStyle = `rgba(255,240,220,${.55 * al + .25})`; cx.beginPath(); cx.arc(bx, by, r, 0, 6.2832); cx.fill();
+    }
+  }
+  // iris core glow
+  if (k >= 3) {
+    const a = k === 4 ? 1 : m0, cxp = X(0), cyp = Y(.22), r = H * .25 * a;
+    if (r > 1) { const gr = cx.createRadialGradient(cxp, cyp, 0, cxp, cyp, r); gr.addColorStop(0, `rgba(255,236,210,${.5 * a})`); gr.addColorStop(1, "rgba(0,0,0,0)"); cx.fillStyle = gr; cx.fillRect(cxp - r, cyp - r, 2 * r, 2 * r); }
+  }
+  // two-level bloom
+  g1x.globalCompositeOperation = "copy"; g1x.drawImage(cv, 0, 0, g1.width, g1.height);
+  g2x.globalCompositeOperation = "copy"; g2x.drawImage(g1, 0, 0, g2.width, g2.height);
+  cx.globalAlpha = .45; cx.drawImage(g1, 0, 0, W, H); cx.globalAlpha = .55; cx.drawImage(g2, 0, 0, W, H); cx.globalAlpha = 1;
+
+  ui(s);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- captions: every block reads the same s ---------- */
+const ease = x => 1 - Math.pow(1 - x, 3);
+function win(s, a, b, c, d) { return s < a || s > d ? 0 : s < b ? ease((s - a) / (b - a)) : s <= c ? 1 : ease((d - s) / (d - c)); }
+const CAPS = [
+  ["hero", -1, 0, .35, 1.1, ""], ["c2", 1.2, 1.7, 2.3, 2.75, "translateX(-50%) "], ["c3", 3.5, 3.95, 4.6, 5.05, ""],
+  ["c4", 5.7, 6.1, 6.6, 7.0, "translateX(-50%) "], ["c5", 7.4, 7.8, 8.3, 8.7, "translateX(-50%) "]
+].map(([id, ...r]) => ({ el: $(id), r }));
+const card = $("card"), cue = $("cue");
+function ui(s) {
+  for (const c of CAPS) {
+    const [a, b, cc, d, base] = c.r, v = win(s, a, b, cc, d);
+    const y = s < b ? (1 - v) * 40 : -(1 - v) * 40;
+    const extra = c.el.id === "hero" && innerWidth > 760 ? "translateY(-50%) " : "";
+    c.el.style.opacity = v; c.el.style.transform = `${base}${extra}translateY(${y}px)`; c.el.classList.toggle("on", v > .5);
+  }
+  const v = ease(Math.min(1, Math.max(0, (s - 9.0) / 1)));
+  card.style.opacity = v;
+  card.style.transform = `translate(-50%,-50%) translateY(${(1 - v) * 40}vh) perspective(1400px) rotateX(${(1 - v) * 48}deg)`;
+  card.classList.toggle("on", v > .6);
+  cue.style.opacity = 1 - Math.min(1, s * 3);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
