@@ -68,6 +68,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 const G = C.groom, B = C.bride, E = C.events, n = E.length;
 const ui = document.getElementById("ui");
@@ -116,7 +117,7 @@ function build() {
   const softTex = glowTex([[0, "rgba(255,255,255,1)"], [.4, "rgba(255,255,255,.35)"], [1, "rgba(255,255,255,0)"]]);
   const pts = (arr, size, color = "#ffffff", tex = dotTex, extra = {}) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3)); const p = new THREE.Points(g, new THREE.PointsMaterial({ size, color, map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, ...extra })); return p; };
   const dummy = new THREE.Object3D();
-  const inst = (geo, mat, items) => { const m = new THREE.InstancedMesh(geo, mat, items.length); items.forEach((it, k) => { dummy.position.set(...it.p); dummy.rotation.set(it.rx || 0, it.ry || 0, it.rz || 0); dummy.scale.setScalar(it.s || 1); dummy.updateMatrix(); m.setMatrixAt(k, dummy.matrix); if (it.c) m.setColorAt(k, new THREE.Color(it.c)); }); return m; };
+  const inst = (geo, mat, items) => { const m = new THREE.InstancedMesh(geo, mat, items.length); items.forEach((it, k) => { dummy.position.set(...it.p); dummy.rotation.set(it.rx || 0, it.ry || 0, it.rz || 0); dummy.scale.setScalar(it.s || 1); dummy.updateMatrix(); m.setMatrixAt(k, dummy.matrix); if (it.c) m.setColorAt(k, it.c.isColor ? it.c : new THREE.Color(it.c)); }); return m; };
 
   // ---------- lights ----------
   scene.add(new THREE.HemisphereLight("#9a8cff", "#2a1040", .85));
@@ -210,7 +211,17 @@ function build() {
   const frontGap = a => Math.abs(Math.atan2(Math.sin(a - PI / 2), Math.cos(a - PI / 2))) < .45;
   const beadGeo = new THREE.IcosahedronGeometry(.1, 0), beadMat = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#ff7a00", emissiveIntensity: .35, flatShading: true });
   const flowerGeo = new THREE.IcosahedronGeometry(.11, 0), flowerMat = new THREE.MeshStandardMaterial({ color: "#ffffff", emissive: "#331100", flatShading: true, roughness: .6 });
-  const tuftGeo = new THREE.ConeGeometry(.07, .42, 3), tuftMat = new THREE.MeshStandardMaterial({ color: "#ffffff", flatShading: true });
+  const tuftGeo = new THREE.ConeGeometry(.045, .5, 3).translate(0, .25, 0), tuftMat = new THREE.MeshStandardMaterial({ color: "#ffffff", flatShading: true, roughness: .85 });
+  const windT = { value: 0 };
+  tuftMat.onBeforeCompile = sh => {
+    sh.uniforms.uT = windT;
+    sh.vertexShader = "uniform float uT; varying float vH;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      float h = clamp(position.y / .5, 0., 1.); vH = h;
+      vec4 wp = modelMatrix * instanceMatrix * vec4(0., 0., 0., 1.);
+      float w = sin(uT * 1.6 + wp.x * .55 + wp.z * .35) * .6 + sin(uT * 3.1 + wp.x * 1.7 - wp.z) * .25;
+      transformed.xz += vec2(w, w * .5) * h * h * .16;`);
+    sh.fragmentShader = "varying float vH;\n" + sh.fragmentShader.replace("#include <color_fragment>", "#include <color_fragment>\n diffuseColor.rgb *= mix(.45, 1.3, vH);");
+  };
   const leafGeo = new THREE.ConeGeometry(.28, 2.4, 3); leafGeo.scale(1, 1, .22); leafGeo.translate(0, 1.2, 0);
   const diyaGeo = new THREE.CylinderGeometry(.13, .08, .1, 7), diyaMat = M("#b5552b");
 
@@ -336,7 +347,14 @@ function build() {
     const flowers = [], tufts = [];
     for (let k = 0; k < 7; k++) { const a = R() * TAU; if (frontGap(a)) continue; const r = RR(4.5, 6.4), bx = Math.cos(a) * r, bz = Math.sin(a) * r, by = hAt(bx, bz, i); add(g, new THREE.IcosahedronGeometry(RR(.35, .55), 0), M(k % 2 ? "#2f7d44" : "#3a8f4c"), bx, by + .2, bz); for (let j = 0; j < 5; j++) flowers.push({ p: [bx + RR(-.35, .35), by + RR(.3, .6), bz + RR(-.35, .35)], c: th.acc[j % 3] }); }
     for (let k = 0; k < 90 * Q + 30; k++) { const a = R() * TAU; if (frontGap(a)) continue; const r = RR(4.2, 6.8), fx = Math.cos(a) * r, fz = Math.sin(a) * r; flowers.push({ p: [fx, hAt(fx, fz, i) + .08, fz], c: R() < .5 ? th.acc[k % 3] : ["#ff9f1c", "#ff5f8f", "#ffffff"][k % 3], s: RR(.7, 1.3) }); }
-    for (let k = 0; k < 160 * Q + 40; k++) { const a = R() * TAU, r = RR(4.1, 6.9), fx = Math.cos(a) * r, fz = Math.sin(a) * r; tufts.push({ p: [fx, hAt(fx, fz, i) + .15, fz], c: R() < .5 ? "#2f7d44" : "#4c9a55", ry: R() * 3, rz: RR(-.3, .3), s: RR(.7, 1.4) }); }
+    // procedural meadow: area-uniform scatter, noise drives density, height and hue (dry patches, lush clumps, island tint)
+    const gDark = new THREE.Color("#24643a"), gLush = new THREE.Color("#5cb45e"), gDry = new THREE.Color("#a7a24a").lerp(new THREE.Color(th.tint), .35);
+    for (let k = 0; k < 1100 * Q + 250; k++) {
+      const a = R() * TAU, r = Math.sqrt(RR(3.95 ** 2, 6.95 ** 2)), fx = Math.cos(a) * r, fz = Math.sin(a) * r, nz = noise(fx * .9 + i * 5, fz * .9), dry = noise(fx * .35 - i, fz * .35 + 7);
+      if (nz < -.55 && R() < .7) continue;
+      const c = gDark.clone().lerp(gLush, .5 + nz * .5).lerp(gDry, Math.max(0, dry) * .6).offsetHSL(RR(-.02, .02), 0, RR(-.04, .04));
+      tufts.push({ p: [fx, hAt(fx, fz, i) - .03, fz], c, ry: R() * TAU, rx: RR(-.15, .15), rz: RR(-.25, .25), s: (.75 + nz * .3) * RR(.7, 1.35) });
+    }
     g.add(inst(flowerGeo, flowerMat, flowers), inst(tuftGeo, tuftMat, tufts));
     [4.9, 5.6, 6.3].forEach((r, k) => add(g, new THREE.CylinderGeometry(.42, .45, .1, 8), M("#cfc3b0"), (k - 1) * .12, hAt(0, r, i) + .03, r));
     // diyas around the rim
@@ -389,12 +407,61 @@ function build() {
   petals.forEach((_, k) => petalMesh.setColorAt(k, new THREE.Color(["#ff6f9f", "#ff9f1c", "#ffd23f", "#e8304a"][k % 4])));
   petalMesh.frustumCulled = false; scene.add(petalMesh);
 
+  // ---------- GPU particles: rising embers and pollen, all motion in the vertex shader (no per-frame CPU work) ----------
+  const GP = Math.round(16000 * Q), gpPos = new Float32Array(GP * 3), gpSeed = new Float32Array(GP * 4), SPAN = 58;
+  for (let k = 0; k < GP; k++) {
+    const c = centers[k % n], near = R() < .6;
+    gpPos.set(near ? [c.x + RR(-16, 16), RR(0, SPAN), c.z + RR(-16, 16)] : [RR(-80, 80), RR(0, SPAN), RR(-n * 30 - 40, 35)], k * 3);
+    gpSeed.set([R(), RR(.35, 1.3), R() * TAU, R() ** 3], k * 4);
+  }
+  const gpGeo = new THREE.BufferGeometry();
+  gpGeo.setAttribute("position", new THREE.BufferAttribute(gpPos, 3)); gpGeo.setAttribute("aSeed", new THREE.BufferAttribute(gpSeed, 4));
+  const gpMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { uT: { value: 0 }, uPr: { value: renderer.getPixelRatio() }, uSpan: { value: SPAN }, uBase: { value: WATER_Y } },
+    vertexShader: `attribute vec4 aSeed; uniform float uT, uPr, uSpan, uBase; varying vec3 vC; varying float vA;
+      void main(){
+        float sp = aSeed.y, life = fract((position.y + uT * sp) / uSpan);
+        vec3 p = vec3(position.x, uBase + life * uSpan, position.z);
+        float sw = uT * .35 * sp + aSeed.z;
+        p.xz += vec2(sin(sw), cos(sw * 1.3)) * (1. + life * 2.5);
+        vec4 mv = modelViewMatrix * vec4(p, 1.);
+        float c = aSeed.x;
+        vC = c < .4 ? vec3(1., .68, .28) : c < .65 ? vec3(1., .42, .68) : c < .85 ? vec3(.62, .72, 1.) : vec3(1., .95, .82);
+        vA = smoothstep(0., .08, life) * smoothstep(1., .7, life) * (.5 + .5 * sin(uT * 2.4 * sp + aSeed.z * 9.)) * smoothstep(170., 25., -mv.z);
+        gl_PointSize = min(48., (.9 + aSeed.w * 3.) * uPr * 34. / max(1., -mv.z));
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `varying vec3 vC; varying float vA; void main(){ float d = length(gl_PointCoord - .5), a = smoothstep(.5, 0., d); gl_FragColor = vec4(vC * 1.7, a * a * vA); }`
+  });
+  const gpu = new THREE.Points(gpGeo, gpMat); gpu.frustumCulled = false; scene.add(gpu);
+
   // ---------- post: bloom glow ----------
   const composer = new EffectComposer(renderer);
   composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(innerWidth, innerHeight);
   composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), small ? .6 : .72, .5, .85);
   composer.addPass(bloom); composer.addPass(new OutputPass());
+  // colour grade (display space, after tone mapping): split-tone, S-curve, vibrance, per-island tint, vignette
+  const grade = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uTint: { value: new THREE.Color(1, 1, 1) } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uTint; varying vec2 vUv;
+      void main(){
+        vec3 c = texture2D(tDiffuse, vUv).rgb;
+        float l = dot(c, vec3(.2126, .7152, .0722));
+        c *= mix(vec3(.88, .92, 1.12), vec3(1.07, 1., .88), smoothstep(.1, .75, l));
+        c *= mix(vec3(1.), uTint, .2 * (1. - abs(l - .45) * 1.6));
+        c = mix(c, c * c * (3. - 2. * c), .3);
+        float l2 = dot(c, vec3(.2126, .7152, .0722)), sat = max(c.r, max(c.g, c.b)) - min(c.r, min(c.g, c.b));
+        c = mix(vec3(l2), c, 1. + .25 * (1. - sat));
+        vec2 q = vUv - .5; c *= 1. - dot(q, q) * .6;
+        gl_FragColor = vec4(clamp(c, 0., 1.), 1.);
+      }`
+  });
+  composer.addPass(grade);
+  const white = new THREE.Color(1, 1, 1), gradeTarget = white.clone();
+  const gradeTints = Object.fromEntries(Object.entries(themes).map(([k, v]) => [k, new THREE.Color(v.tint).lerp(white, .35)]));
 
   // ---------- camera paths: intro high and far, a stop beside each island, then a pull-back overview ----------
   const camPts = [new THREE.Vector3(0, 16, 42)], lookPts = [new THREE.Vector3(0, 4, 0)];
@@ -411,6 +478,7 @@ function build() {
   const setActive = k => {
     if (k === active) return; active = k;
     dots.forEach((d, j) => d.classList.toggle("on", j === k));
+    gradeTarget.copy(k >= 1 && k <= n ? gradeTints[islands[k - 1].kind] : white);
     gsap.to("#intro, #hint", { autoAlpha: k === 0 ? 1 : 0, duration: .5 });
     panels.forEach((p, j) => gsap.to(p, { autoAlpha: j === k - 1 ? 1 : 0, y: j === k - 1 ? 0 : 20, duration: .5, overwrite: true }));
   };
@@ -431,7 +499,9 @@ function build() {
     look.copy(lookCurve.getPoint(state.p)); camera.lookAt(look);
     sky.position.copy(cp);
     starMat.uniforms.t.value = t;
+    grade.uniforms.uTint.value.lerp(gradeTarget, Math.min(1, dt * 2));
     if (!reduced) {
+      windT.value = gpMat.uniforms.uT.value = t;
       for (let k = 0; k < wPos.count; k++) wPos.setY(k, wave(wPos.getX(k), wPos.getZ(k) + wz0, t));
       wPos.needsUpdate = true;
       islands.forEach((r, i) => {
