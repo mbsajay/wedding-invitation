@@ -14,13 +14,13 @@ window.CONFIG = {
   lang: "en",                  // en | te | hi  (guests can switch too)
 
   /* ---- couple ---- */
-  groom: "Ayyo",
-  bride: "Diyyo",
+  groom: "Vinay",
+  bride: "Rajasri",
   groomParents: "S/o Mrs. Lakshmi & Mr. Ravi Kumar",
   brideParents: "D/o Mrs. Padma & Mr. Srinivas Rao",
   date: "2027-02-12T10:30:00+05:30",      // muhurtham, IST
   city: "Hyderabad",
-  hashtag: "#AyyoWedsDiyyo",
+  hashtag: "#VinayWedsRajasri",
 
   /* ---- images (replace with your own, keep paths or change them) ---- */
   heroImage: "assets/mandap.jpg",
