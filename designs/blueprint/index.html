@@ -10,7 +10,9 @@
 :root{--bp:#0b3d91;--line:#e8f1ff;--dim:#9cc2ff;--red:#ff6b6b}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bp);color:var(--line);font:400 1.05rem/1.5 "Architects Daughter",cursive;overflow-x:hidden}
-.grid{background-color:var(--bp);background-image:linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px),linear-gradient(#ffffff08 1px,#0000 1px),linear-gradient(90deg,#ffffff08 1px,#0000 1px);background-size:100px 100px,100px 100px,20px 20px,20px 20px}
+.grid{background-color:var(--bp);background-image:radial-gradient(ellipse 60% 50% at 50% 45%,#2f6fd633,#0000 70%),radial-gradient(ellipse at 50% 50%,#0000 50%,#021a4a99 100%),radial-gradient(40% 30% at 15% 80%,#ffffff08,#0000),radial-gradient(35% 25% at 85% 20%,#00000022,#0000),linear-gradient(#ffffff14 1px,#0000 1px),linear-gradient(90deg,#ffffff14 1px,#0000 1px),linear-gradient(#ffffff08 1px,#0000 1px),linear-gradient(90deg,#ffffff08 1px,#0000 1px);background-size:100% 100%,100% 100%,100% 100%,100% 100%,100px 100px,100px 100px,20px 20px,20px 20px;background-attachment:fixed}
+.plan::after{content:"";position:absolute;inset:14px;border:1.5px solid #e8f1ff55;outline:1px solid #e8f1ff22;outline-offset:6px;pointer-events:none}
+svg#plan .w{filter:drop-shadow(0 0 3px #bcd8ff66)}
 .plan{height:100vh;position:relative;overflow:hidden}
 svg#plan{position:absolute;inset:0;width:100%;height:100%}
 svg#plan .w{fill:none;stroke:var(--line);stroke-width:2.4}
@@ -20,7 +22,10 @@ svg#plan text{fill:var(--line);font-family:"Architects Daughter"}
 svg#plan .mono{font-family:"Share Tech Mono";fill:var(--dim)}
 svg#plan .room-label{font-size:20px}
 svg#plan .hot{fill:#ff6b6b22;stroke:var(--red);stroke-width:2;stroke-dasharray:6 5;opacity:0}
-.title{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;border:2px solid var(--line);padding:2rem 3rem;background:#0b3d91e6;outline:1px solid var(--line);outline-offset:6px}
+.title{position:absolute;left:50%;top:50%;translate:-50% -50%;text-align:center;border:2px solid var(--line);padding:2.2rem 3.4rem;background:#0b3d91e6;backdrop-filter:blur(3px);outline:1px solid var(--line);outline-offset:6px;box-shadow:0 20px 60px #01123a99}
+.title::before,.title::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--red)}
+.title::before{left:-14px;top:-14px;border-right:0;border-bottom:0}.title::after{right:-14px;bottom:-14px;border-left:0;border-top:0}
+.title h1{text-shadow:0 0 18px #bcd8ff55}
 .title p{font:400 .95rem "Share Tech Mono";color:var(--dim);letter-spacing:.2em}
 .title h1{font:400 clamp(2.4rem,6vw,4.4rem)/1.05 "Architects Daughter";margin:.5rem 0}
 .callout{position:absolute;right:4vw;top:50%;translate:0 -50%;width:min(23rem,88vw);border:2px solid var(--line);background:#0b3d91f0;padding:1.4rem 1.6rem;opacity:0;visibility:hidden}
@@ -33,7 +38,7 @@ svg#plan .hot{fill:#ff6b6b22;stroke:var(--red);stroke-width:2;stroke-dasharray:6
 .hint{position:absolute;left:50%;bottom:4vh;translate:-50% 0;font:400 .85rem "Share Tech Mono";color:var(--dim);letter-spacing:.2em}
 /* the sheet's title block, used as the reply form */
 .sheet{padding:10vh 5vw;display:grid;place-items:center}
-.block{width:min(56rem,100%);border:3px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.block{width:min(56rem,100%);border:3px solid var(--line);background:#0b3d9166;box-shadow:0 30px 70px #01123a88;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .block>div{border:1px solid var(--line);padding:.7rem .9rem;min-height:4.2rem}
 .block .lab{display:block;font:400 .72rem "Share Tech Mono";color:var(--dim);letter-spacing:.12em}
 .block .span2{grid-column:span 2}.block .span4{grid-column:span 4}
